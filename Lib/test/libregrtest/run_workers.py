@@ -486,8 +486,8 @@ class WorkerThread(threading.Thread):
         return get_process_memory_usage(popen.pid)
 
 
-def get_running(workers: list[WorkerThread]) -> str | None:
-    running: list[str] = []
+def get_running(workers: list[WorkerThread]) -> list[tuple[float, str]] | None:
+    running: list[tuple[float, str]] = []
     for worker in workers:
         test_name = worker.test_name
         if test_name == _NOT_RUNNING:
