@@ -67,6 +67,17 @@ class Regrtest:
         self.results: TestResults = TestResults()
         self.first_state: str | None = None
 
+        # Apply --color to all output, including re-executed and worker
+        # processes, via the env vars checked by _colorize.can_colorize().
+        # NO_COLOR and FORCE_COLOR survive -E; PYTHON_COLORS wins otherwise.
+        if ns.color == 'always':
+            os.environ.pop('NO_COLOR', None)
+            os.environ['FORCE_COLOR'] = '1'
+            os.environ['PYTHON_COLORS'] = '1'
+        elif ns.color == 'never':
+            os.environ['NO_COLOR'] = '1'
+            os.environ['PYTHON_COLORS'] = '0'
+
         # Logger
         self.logger = create_logger(self.results, ns)
         self.reporter = get_reporter()

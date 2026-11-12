@@ -38,8 +38,11 @@ class Logger:
         self._quiet: bool = ns.quiet
         self._pgo: bool = ns.pgo
         self.get_mem_usage: Callable[[], int | None] | None = None
-        self.color = ns.color
-        if self.color is None:
+        if ns.color == 'always':
+            self.color = True
+        elif ns.color == 'never':
+            self.color = False
+        else:
             self.color = _colorize.can_colorize()
         self.load_threshold = os.process_cpu_count()
 

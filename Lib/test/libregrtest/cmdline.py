@@ -192,7 +192,7 @@ class Namespace(argparse.Namespace):
         self.threshold = None
         self.fail_rerun = False
         self.tempdir = None
-        self.color: bool | None = None
+        self.color: str = 'auto'
         self.progress_reporter: str = 'detect'
         self.fancy_report_skip_reason = False
         self._add_python_opts = True
@@ -281,8 +281,9 @@ def _create_parser():
                        help='print the peak memory usage')
     group.add_argument('--header', action='store_true',
                        help='print header with interpreter info')
-    group.add_argument('--color', action=argparse.BooleanOptionalAction,
-                       help='use color in the progress reports')
+    group.add_argument('--color', choices=['auto', 'always', 'never'],
+                       default='auto',
+                       help='when to use color in the output (default: auto)')
     group.add_argument('--progress_reporter',
                        choices=['plain', 'fancy', 'detect'], default='detect')
     group.add_argument('--fancy_report_skip_reason', action='store_true',
