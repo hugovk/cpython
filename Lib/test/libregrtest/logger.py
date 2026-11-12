@@ -1,4 +1,4 @@
-import _colorize
+import _colorize  # type: ignore[import-not-found]
 import io
 import os
 import signal
@@ -43,22 +43,22 @@ class Logger:
             self.color = _colorize.can_colorize()
         self.load_threshold = os.process_cpu_count()
 
-    def error(self, s) -> str:
+    def error(self, s: str) -> str:
         if not self.color:
             return s
         return f'{self.ERROR_COLOR}{s}{self.RESET_COLOR}'
 
-    def warning(self, s) -> str:
+    def warning(self, s: str) -> str:
         if not self.color:
             return s
         return f'{self.INFO_COLOR}{s}{self.RESET_COLOR}'
 
-    def good(self, s) -> str:
+    def good(self, s: str) -> str:
         if not self.color:
             return s
         return f'{self.GOOD_COLOR}{s}{self.RESET_COLOR}'
 
-    def load_color(self, load_avg: float):
+    def load_color(self, load_avg: float) -> str:
         load = f"{load_avg:.2f}"
         if load_avg < self.load_threshold:
             load = self.good(load)
@@ -68,7 +68,7 @@ class Logger:
             load = self.error(load)
         return load
 
-    def state_color(self, text: str, state: str | None):
+    def state_color(self, text: str, state: State | str | None) -> str:
         if state is None or not self.color:
             return text
         if state in STATE_OK:
@@ -78,7 +78,7 @@ class Logger:
         else:
             return self.error(text)
 
-    def log(self, line: str = '') -> int:
+    def log(self, line: str = '') -> None:
         empty = not line
 
         # Add the memory usage: "mem: 1 GiB "
@@ -121,22 +121,22 @@ class Logger:
         return None
 
     def display_progress(self, test_index: int, text: str,
-                         stdout: str|None = None) -> None:
+                         stdout: str | None = None) -> None:
         results = self._results
         # "[ 51/405/1] test_tcl passed"
         passed = self.good(f"{test_index:{self.test_count_width}}")
         line = f"{passed}{self.test_count_text}"
         fails = len(results.bad) + len(results.env_changed)
         if fails and not self._pgo:
-            line = f"{line}/{self.error(fails)}"
+            line = f"{line}/{self.error(str(fails))}"
         self.log(f"[{line}] {text}")
         if stdout:
             print(stdout, flush=True)
 
-    def update_progress(self, test_index: int, result: TestResult|None,
-                         error_text: str|None = None,
-                         running: list[tuple[float, str]]|None = None,
-                         stdout: str|None = None) -> None:
+    def update_progress(self, test_index: int, result: TestResult | None,
+                         error_text: str | None = None,
+                         running: list[tuple[float, str]] | None = None,
+                         stdout: str | None = None) -> None:
         if self._quiet:
             return
         text = ''
@@ -195,7 +195,7 @@ class Logger:
 class StatusRemovingWrapper(io.TextIOWrapper):
     # Set status_size here to avoid having to override __init__.
     status_size = 0
-    def write(self, msg):
+    def write(self, msg: str) -> int:
         if self.status_size:
             # Clear the last status report, by moving up the number of lines
             # of the status report and clearing the screen below it. This
@@ -206,10 +206,10 @@ class StatusRemovingWrapper(io.TextIOWrapper):
             # in isolation.
             super().write(f'\033[{self.status_size}A' + '\033[0J')
         self.status_size = 0
-        super().write(msg)
+        return super().write(msg)
 
 
-def replace_stdout():
+def replace_stdout() -> None:
     assert type(sys.stdout) is io.TextIOWrapper
     old = sys.stdout
     new = StatusRemovingWrapper(old.buffer, encoding=old.encoding,
@@ -229,7 +229,7 @@ class FancyLogger(Logger):
         run_workers.PROGRESS_UPDATE = 5
         super().__init__(results, ns)
 
-    def setup_terminal(self):
+    def setup_terminal(self) -> None:
         import termios
         def set_columns(unused_sig, unused_frame):
             self.lines, self.columns = termios.tcgetwinsize(sys.stdout.fileno())
@@ -237,10 +237,10 @@ class FancyLogger(Logger):
         signal.signal(signal.SIGWINCH, set_columns)
         replace_stdout()
 
-    def update_progress(self, test_index: int, result: TestResult|None,
-                        error_text: str|None = None,
-                        running: list[tuple[float, str]]|None = None,
-                        stdout: str|None = None) -> None:
+    def update_progress(self, test_index: int, result: TestResult | None,
+                        error_text: str | None = None,
+                        running: list[tuple[float, str]] | None = None,
+                        stdout: str | None = None) -> None:
         if self._quiet:
             return
 
@@ -316,10 +316,10 @@ class FancyLogger(Logger):
                 lines.append(line)
         report = '\n'.join(lines)
         self.display_progress(test_index, report)
-        sys.stdout.status_size = report.count('\n') + 1  # type: ignore[attr-defined]
+        sys.stdout.status_size = report.count('\n') + 1  # type: ignore[union-attr]
 
 
-def detect_vt100_capability():
+def detect_vt100_capability() -> bool:
     """Rough, "good enough" vt100 detection."""
     if not sys.stdout.isatty():
         return False
@@ -331,7 +331,7 @@ def detect_vt100_capability():
         termios.tcgetwinsize(sys.stdout.fileno())
     except termios.error:
         return False
-    term = os.environ.get('TERM')
+    term = os.environ.get('TERM', '')
     if not term.startswith(('vt100', 'xterm', 'screen')):
         # Should we parse terminfo capabilities? Or just add terminals to
         # the list as they come up? We don't want too many dependencies.
