@@ -349,7 +349,12 @@ def create_logger(results: TestResults, ns: Namespace) -> Logger:
         detect_vt100_capability()):
         logger_class = FancyLogger
     elif reporter == 'fancy':
-        logger_class = FancyLogger
+        if detect_vt100_capability():
+            logger_class = FancyLogger
+        else:
+            print_warning('the fancy progress reporter needs a VT100 '
+                          'terminal: using the plain reporter')
+            logger_class = Logger
     else:
         logger_class = Logger
     return logger_class(results, ns)
