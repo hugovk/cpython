@@ -193,7 +193,7 @@ class Namespace(argparse.Namespace):
         self.fail_rerun = False
         self.tempdir = None
         self.color: bool | None = None
-        self.progress_reporter: str | None = None
+        self.progress_reporter: str = 'detect'
         self.fancy_report_skip_reason = False
         self._add_python_opts = True
         self.xmlpath = None
