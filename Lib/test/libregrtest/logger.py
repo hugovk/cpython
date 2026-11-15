@@ -21,14 +21,6 @@ STATE_OK = (State.PASSED,)
 STATE_SKIP = (State.SKIPPED, State.RESOURCE_DENIED)
 
 class Logger:
-    # Bold red for errors and high load.
-    ERROR_COLOR = _colorize.ANSIColors.BOLD_RED
-    # Regular yellow for info/warnings and expected load.
-    INFO_COLOR = _colorize.ANSIColors.YELLOW
-    # Bold green for passing tests and low load.
-    GOOD_COLOR = _colorize.ANSIColors.BOLD_GREEN
-    RESET_COLOR = _colorize.ANSIColors.RESET
-
     def __init__(self, results: TestResults, ns: Namespace):
         self.start_time = time.perf_counter()
         self.test_count_text = ''
@@ -38,28 +30,19 @@ class Logger:
         self._quiet: bool = ns.quiet
         self._pgo: bool = ns.pgo
         self.get_mem_usage: Callable[[], int | None] | None = None
-        if ns.color == 'always':
-            self.color = True
-        elif ns.color == 'never':
-            self.color = False
-        else:
-            self.color = _colorize.can_colorize()
+        # --color is applied through the environment in Regrtest.__init__,
+        # so this agrees with the rest of regrtest.
+        self.ansi = _colorize.get_colors()
         self.load_threshold = os.process_cpu_count()
 
     def error(self, s: str) -> str:
-        if not self.color:
-            return s
-        return f'{self.ERROR_COLOR}{s}{self.RESET_COLOR}'
+        return f'{self.ansi.BOLD_RED}{s}{self.ansi.RESET}'
 
     def warning(self, s: str) -> str:
-        if not self.color:
-            return s
-        return f'{self.INFO_COLOR}{s}{self.RESET_COLOR}'
+        return f'{self.ansi.YELLOW}{s}{self.ansi.RESET}'
 
     def good(self, s: str) -> str:
-        if not self.color:
-            return s
-        return f'{self.GOOD_COLOR}{s}{self.RESET_COLOR}'
+        return f'{self.ansi.BOLD_GREEN}{s}{self.ansi.RESET}'
 
     def load_color(self, load_avg: float) -> str:
         load = f"{load_avg:.2f}"
@@ -70,16 +53,6 @@ class Logger:
         else:
             load = self.error(load)
         return load
-
-    def state_color(self, text: str, state: State | str | None) -> str:
-        if state is None or not self.color:
-            return text
-        if state in STATE_OK:
-            return self.good(text)
-        elif state in STATE_SKIP:
-            return self.warning(text)
-        else:
-            return self.error(text)
 
     def log(self, line: str = '') -> None:
         empty = not line
@@ -143,11 +116,8 @@ class Logger:
         if self._quiet:
             return
         text = ''
-        state = None
         if result is not None:
             text = str(result)
-            state = result.state
-        text = self.state_color(text, state)
         if (result is not None and not self._pgo and
             result.duration is not None and
             result.duration >= PROGRESS_MIN_TIME):
@@ -257,8 +227,7 @@ class FancyLogger(Logger):
         # its own line. The logging process probably adds no more than 35
         # visible characters, or just 4 characters of indentation when
         # printed on its own.
-        linelen = len(text)
-        text = self.state_color(text, state)
+        linelen = len(_colorize.decolor(text))
         # If the test is skipped, extra info might be in the test output. We
         # want to display just the skip reason, though, so that needs to be
         # extracted.
