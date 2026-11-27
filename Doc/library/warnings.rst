@@ -387,7 +387,7 @@ results.
 
 When testing multiple operations that raise the same kind of warning, it
 is important to test them in a manner that confirms each operation is raising
-a new warning (e.g. set warnings to be raised as exceptions and check the
+a new warning (for example, set warnings to be raised as exceptions and check the
 operations raise exceptions, check that the length of the warning list
 continues to increase after each operation, or else delete the previous
 entries from the warnings list before each new operation).
@@ -416,7 +416,7 @@ interfaces by passing :option:`-Wd <-W>` to the Python interpreter (this is
 shorthand for :option:`!-W default`) or setting ``PYTHONWARNINGS=default`` in
 the environment. This enables default handling for all warnings, including those
 that are ignored by default. To change what action is taken for encountered
-warnings you can change what argument is passed to :option:`-W` (e.g.
+warnings you can change what argument is passed to :option:`-W` (for example,
 :option:`!-W error`). See the :option:`-W` flag for more details on what is
 possible.
 
