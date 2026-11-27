@@ -583,7 +583,7 @@ Available functions
 
    When this decorator is applied to an object,
    deprecation warnings may be emitted at runtime when the object is used.
-   :term:`static type checkers <static type checker>`
+   :term:`Static type checkers <static type checker>`
    will also generate a diagnostic on usage of the deprecated object.
 
    Usage::
