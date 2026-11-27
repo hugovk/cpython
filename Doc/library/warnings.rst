@@ -47,7 +47,7 @@ custom implementations.
 
 .. _warning-categories:
 
-Warning Categories
+Warning categories
 ------------------
 
 There are a number of built-in exceptions that represent warning categories.
@@ -123,7 +123,7 @@ The following warnings category classes are currently defined:
 
 .. _warning-filter:
 
-The Warnings Filter
+The warnings filter
 -------------------
 
 The warnings filter controls whether warnings are ignored, displayed, or turned
@@ -194,7 +194,7 @@ If a warning is reported and doesn't match any registered filter then the
 
 .. _repeated-warning-suppression-criteria:
 
-Repeated Warning Suppression Criteria
+Repeated warning suppression criteria
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The filters that suppress repeated warnings apply the following criteria to determine if a warning is considered a repeat:
@@ -206,7 +206,7 @@ The filters that suppress repeated warnings apply the following criteria to dete
 
 .. _describing-warning-filters:
 
-Describing Warning Filters
+Describing warning filters
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The warnings filter is initialized by :option:`-W` options passed to the Python
@@ -243,7 +243,7 @@ Some examples::
 
 .. _default-warning-filter:
 
-Default Warning Filter
+Default warning filter
 ~~~~~~~~~~~~~~~~~~~~~~
 
 By default, Python installs several warning filters, which can be overridden by
@@ -315,7 +315,7 @@ messages are made visible by default, using code like the following (where
 
 .. _warning-suppress:
 
-Temporarily Suppressing Warnings
+Temporarily suppressing warnings
 --------------------------------
 
 If you are using code that you know will raise a warning, such as a deprecated
@@ -345,7 +345,7 @@ of deprecated code.
 
 .. _warning-testing:
 
-Testing Warnings
+Testing warnings
 ----------------
 
 To test warnings raised by code, use the :class:`catch_warnings` context
@@ -395,7 +395,7 @@ entries from the warnings list before each new operation).
 
 .. _warning-ignored:
 
-Updating Code For New Versions of Dependencies
+Updating code for new versions of dependencies
 ----------------------------------------------
 
 Warning categories that are primarily of interest to Python developers (rather
@@ -423,7 +423,7 @@ possible.
 
 .. _warning-functions:
 
-Available Functions
+Available functions
 -------------------
 
 
@@ -627,7 +627,7 @@ Available Functions
       See :pep:`702`.
 
 
-Available Context Managers
+Available context managers
 --------------------------
 
 .. class:: catch_warnings(*, record=False, module=None, action=None, category=Warning, lineno=0, append=False)
@@ -686,7 +686,7 @@ Available Context Managers
 
 .. _warning-concurrent-safe:
 
-Concurrent safety of Context Managers
+Concurrent safety of context managers
 -------------------------------------
 
 The behavior of :class:`catch_warnings` context manager depends on the
