@@ -70,6 +70,7 @@ class Test_Exceptions(unittest.TestCase):
         else:
             self.assertTrue(False)
 
+    @force_not_colorized
     def test_warn_with_stacklevel(self):
         code = textwrap.dedent('''\
             import _testcapi

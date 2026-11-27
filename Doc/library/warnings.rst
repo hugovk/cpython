@@ -533,6 +533,12 @@ Available Functions
    message; if *line* is not supplied, :func:`showwarning` will
    try to read the line specified by *filename* and *lineno*.
 
+   .. versionchanged:: next
+      The default implementation now highlights the warning with color
+      by default, unless ``warnings.formatwarning`` has been replaced.
+      This can be controlled by :ref:`environment variables
+      <using-on-controlling-color>`.
+
 
 .. function:: formatwarning(message, category, filename, lineno, line=None)
 

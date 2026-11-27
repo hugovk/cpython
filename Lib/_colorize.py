@@ -459,6 +459,15 @@ class Unittest(ThemeSection):
 
 
 @dataclass(frozen=True, kw_only=True)
+class Warnings(ThemeSection):
+    category: str = ANSIColors.BOLD_YELLOW
+    filename: str = ANSIColors.MAGENTA
+    line_no: str = ANSIColors.MAGENTA
+    message: str = ANSIColors.YELLOW
+    reset: str = ANSIColors.RESET
+
+
+@dataclass(frozen=True, kw_only=True)
 class Theme:
     """A suite of themes for all sections of Python.
 
@@ -479,6 +488,7 @@ class Theme:
     tokenize: Tokenize = field(default_factory=Tokenize)
     traceback: Traceback = field(default_factory=Traceback)
     unittest: Unittest = field(default_factory=Unittest)
+    warnings: Warnings = field(default_factory=Warnings)
 
     def copy_with(
         self,
@@ -497,6 +507,7 @@ class Theme:
         tokenize: Tokenize | None = None,
         traceback: Traceback | None = None,
         unittest: Unittest | None = None,
+        warnings: Warnings | None = None,
     ) -> Self:
         """Return a new Theme based on this instance with some sections replaced.
 
@@ -518,6 +529,7 @@ class Theme:
             tokenize=tokenize or self.tokenize,
             traceback=traceback or self.traceback,
             unittest=unittest or self.unittest,
+            warnings=warnings or self.warnings,
         )
 
     @classmethod
@@ -543,6 +555,7 @@ class Theme:
             tokenize=Tokenize.no_colors(),
             traceback=Traceback.no_colors(),
             unittest=Unittest.no_colors(),
+            warnings=Warnings.no_colors(),
         )
 
 

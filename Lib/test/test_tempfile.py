@@ -2042,6 +2042,7 @@ class TestTemporaryDirectory(BaseTestCase):
                 sys.platform.startswith("win"),
                 f"TemporaryDirectory {temp_path!s} existence state unexpected")
 
+    @support.force_not_colorized
     def test_del_on_shutdown(self):
         # A TemporaryDirectory may be cleaned up during shutdown
         with self.do_create() as dir:
@@ -2074,6 +2075,7 @@ class TestTemporaryDirectory(BaseTestCase):
                 self.assertNotIn("Exception ", err)
                 self.assertIn("ResourceWarning: Implicitly cleaning up", err)
 
+    @support.force_not_colorized
     def test_del_on_shutdown_ignore_errors(self):
         """Test ignoring errors works when a tempdir is gc'ed on shutdown."""
         with tempfile.TemporaryDirectory() as working_dir:
@@ -2111,6 +2113,7 @@ class TestTemporaryDirectory(BaseTestCase):
             self.assertNotIn("Error", err)
             self.assertIn("ResourceWarning: Implicitly cleaning up", err)
 
+    @support.force_not_colorized
     def test_exit_on_shutdown(self):
         # Issue #22427
         with self.do_create() as dir:

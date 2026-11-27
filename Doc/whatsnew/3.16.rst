@@ -1040,6 +1040,16 @@ uuid
   (Contributed by Yury Selivanov in :gh:`139123`.)
 
 
+warnings
+--------
+
+* Warnings written by :func:`warnings.showwarning` are now highlighted
+  with color by default. This can be controlled by :ref:`environment
+  variables <using-on-controlling-color>`.
+  The string returned by :func:`warnings.formatwarning` is unchanged.
+  (Contributed by Hugo van Kemenade in :gh:`999999`.)
+
+
 xml
 ---
 

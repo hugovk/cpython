@@ -275,6 +275,7 @@ class EmbeddingTests(EmbeddingTestsMixin, unittest.TestCase):
         lines = "\n".join(lines) + "\n"
         self.assertEqual(out, lines)
 
+    @support.force_not_colorized
     def test_create_module_from_initfunc(self):
         out, err = self.run_embedded_interpreter("test_create_module_from_initfunc")
         self.assertEqual(self._nogil_filtered_err(err, "embedded_ext"), "")
@@ -318,6 +319,7 @@ class EmbeddingTests(EmbeddingTestsMixin, unittest.TestCase):
                          "mp_pkg.mp_pkg_exec_slot_ran='yes'\n"
                          )
 
+    @support.force_not_colorized
     def test_inittab_submodule_singlephase(self):
         out, err = self.run_embedded_interpreter("test_inittab_submodule_singlephase")
         self.assertEqual(self._nogil_filtered_err(err, "sp_pkg"), "")

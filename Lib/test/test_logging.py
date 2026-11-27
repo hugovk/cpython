@@ -2411,6 +2411,7 @@ class EncodingTest(BaseTest):
 
 class WarningsTest(BaseTest):
 
+    @support.force_not_colorized
     def test_warnings(self):
         with warnings.catch_warnings():
             logging.captureWarnings(True)

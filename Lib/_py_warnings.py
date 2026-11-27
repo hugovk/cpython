@@ -4,6 +4,8 @@ import sys
 import _contextvars
 import _thread
 
+lazy import _colorize
+
 
 __all__ = ["warn", "warn_explicit", "showwarning",
            "formatwarning", "filterwarnings", "simplefilter",
@@ -142,7 +144,13 @@ def _showwarnmsg_impl(msg):
             # sys.stderr is None when run with pythonw.exe:
             # warnings get lost
             return
-    text = _wm._formatwarnmsg(msg)
+    try:
+        colorize = _colorize.can_colorize(file=file)
+    except Exception:
+        # When a warning is logged during Python shutdown, _colorize
+        # and the import machinery don't work anymore
+        colorize = False
+    text = _wm._formatwarnmsg(msg, colorize=colorize)
     try:
         file.write(text)
     except OSError:
@@ -150,9 +158,18 @@ def _showwarnmsg_impl(msg):
         pass
 
 
-def _formatwarnmsg_impl(msg):
+def _formatwarnmsg_impl(msg, *, colorize=False):
     category = msg.category.__name__
-    s =  f"{msg.filename}:{msg.lineno}: {category}: {msg.message}\n"
+    if colorize:
+        t = _colorize.get_theme(force_color=True).warnings
+        s = (
+            f"{t.filename}{msg.filename}{t.reset}:"
+            f"{t.line_no}{msg.lineno}{t.reset}: "
+            f"{t.category}{category}{t.reset}: "
+            f"{t.message}{msg.message}{t.reset}\n"
+        )
+    else:
+        s = f"{msg.filename}:{msg.lineno}: {category}: {msg.message}\n"
 
     if msg.line is None:
         try:
@@ -237,7 +254,7 @@ def _showwarnmsg(msg):
 _formatwarning_orig = formatwarning
 
 
-def _formatwarnmsg(msg):
+def _formatwarnmsg(msg, *, colorize=False):
     """Function to format a warning the standard way."""
     try:
         fw = _wm.formatwarning
@@ -248,7 +265,7 @@ def _formatwarnmsg(msg):
             # warnings.formatwarning() was replaced
             return fw(msg.message, msg.category,
                       msg.filename, msg.lineno, msg.line)
-    return _wm._formatwarnmsg_impl(msg)
+    return _wm._formatwarnmsg_impl(msg, colorize=colorize)
 
 
 def filterwarnings(action, message="", category=Warning, module="", lineno=0,

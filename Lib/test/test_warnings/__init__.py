@@ -17,12 +17,13 @@ from test.support import isolation
 from test.support import os_helper
 from test.support import threading_helper
 from test.support import warnings_helper
-from test.support import force_not_colorized
+from test.support import force_colorized, force_not_colorized
 from test.support.script_helper import assert_python_ok, assert_python_failure
 
 from test.test_warnings.data import package_helper
 from test.test_warnings.data import stacklevel as warning_tests
 
+import _colorize
 import warnings as original_warnings
 from warnings import deprecated
 
@@ -129,6 +130,7 @@ class FilterTests(BaseTest):
             self.assertRaises(UserWarning, self.module.warn,
                                 "FilterTests.test_error")
 
+    @force_not_colorized
     def test_error_after_default(self):
         with self.module.catch_warnings() as w:
             self.module.resetwarnings()
@@ -1122,6 +1124,7 @@ class _WarningsTests(BaseTest, unittest.TestCase):
         finally:
             self.module.showwarning = orig
 
+    @force_not_colorized
     def test_show_warning_output(self):
         # With showwarning() missing, make sure that output is okay.
         orig = self.module.showwarning
@@ -1172,6 +1175,7 @@ class _WarningsTests(BaseTest, unittest.TestCase):
         self.assertNotIn(b'Warning!', stderr)
         self.assertNotIn(b'Error', stderr)
 
+    @force_not_colorized
     def test_issue31285(self):
         # warn_explicit() should neither raise a SystemError nor cause an
         # assertion failure, in case the return value of get_source() has a
@@ -1277,6 +1281,7 @@ class WarningsDisplayTests(BaseTest):
         self.assertEqual(expect, self.module.formatwarning(message,
                                     category, file_name, line_num, file_line))
 
+    @force_not_colorized
     def test_showwarning(self):
         file_name = os.path.splitext(warning_tests.__file__)[0] + '.py'
         line_num = 3
@@ -1298,6 +1303,45 @@ class WarningsDisplayTests(BaseTest):
                                 file_object, expected_file_line)
         self.assertEqual(expect, file_object.getvalue())
 
+    @force_colorized
+    def test_showwarning_colorized(self):
+        t = _colorize.get_theme(force_color=True).warnings
+        file_name = os.path.splitext(warning_tests.__file__)[0] + ".py"
+        line_num = 3
+        file_line = linecache.getline(file_name, line_num).strip()
+        file_object = StringIO()
+        self.module.showwarning("msg", UserWarning, file_name, line_num,
+                                file_object)
+        self.assertEqual(
+            file_object.getvalue(),
+            f"{t.filename}{file_name}{t.reset}:"
+            f"{t.line_no}{line_num}{t.reset}: "
+            f"{t.category}UserWarning{t.reset}: "
+            f"{t.message}msg{t.reset}\n"
+            f"  {file_line}\n",
+        )
+
+    @force_colorized
+    def test_formatwarning_not_colorized(self):
+        # formatwarning() returns a string that can end up anywhere,
+        # for example in a log file, so it is never colorized.
+        text = self.module.formatwarning("msg", UserWarning, "file.py", 3,
+                                         "line")
+        self.assertEqual(text, "file.py:3: UserWarning: msg\n  line\n")
+
+    @force_colorized
+    def test_formatwarning_override_not_colorized(self):
+        # A replaced formatwarning() is called with the documented arguments
+        # and its result is written as is.
+        def myformatwarning(message, category, filename, lineno, line=None):
+            return f"{filename}:{lineno}: {message}\n"
+
+        file_object = StringIO()
+        with support.swap_attr(self.module, "formatwarning", myformatwarning):
+            self.module.showwarning("msg", UserWarning, "file.py", 3,
+                                    file_object)
+        self.assertEqual(file_object.getvalue(), "file.py:3: msg\n")
+
     def test_formatwarning_override(self):
         # bpo-35178: Test that a custom formatwarning function gets the 'line'
         # argument as a positional argument, and not only as a keyword argument
@@ -1318,12 +1362,18 @@ class WarningsDisplayTests(BaseTest):
             self.assertEqual(file_object.getvalue(), expected)
 
 
+class LazyImportTests(unittest.TestCase):
+    def test_lazy_imports(self):
+        import_helper.ensure_lazy_imports("warnings", {"_colorize"})
+
+
 class CWarningsDisplayTests(WarningsDisplayTests, unittest.TestCase):
     module = c_warnings
 
 class PyWarningsDisplayTests(WarningsDisplayTests, unittest.TestCase):
     module = py_warnings
 
+    @force_not_colorized
     def test_tracemalloc(self):
         self.addCleanup(os_helper.unlink, os_helper.TESTFN)
 
@@ -1795,12 +1845,14 @@ class WarnExplicitSourceTests(BaseTest):
                     module_globals=warning_tests.__dict__)
         return stderr.getvalue()
 
+    @force_not_colorized
     def test_source_line(self):
         source = warning_tests.__loader__.get_source(warning_tests.__name__)
         expected = source.splitlines()[0].strip()
         self.assertEqual(self.warn_explicit(1),
                          f'nonexistent:1: UserWarning: eggs\n  {expected}\n')
 
+    @force_not_colorized
     def test_source_line_out_of_range(self):
         self.assertEqual(self.warn_explicit(1000),
                          'nonexistent:1000: UserWarning: eggs\n')
@@ -1853,6 +1905,7 @@ class WarnExplicitMainTests(BaseTest):
             f.write(self.prepare_code())
         return filename
 
+    @force_not_colorized
     def test_script(self):
         # __main__ has __spec__ set to None.
         with os_helper.temp_dir() as dirname:
@@ -1860,6 +1913,7 @@ class WarnExplicitMainTests(BaseTest):
             rc, out, err = assert_python_ok(filename)
             self.check(err)
 
+    @force_not_colorized
     def test_module(self):
         # __main__ has __spec__ of the module executed with -m.
         with os_helper.temp_dir() as dirname:
@@ -1867,6 +1921,7 @@ class WarnExplicitMainTests(BaseTest):
             rc, out, err = assert_python_ok('-m', 'spam', PYTHONPATH=dirname)
             self.check(err)
 
+    @force_not_colorized
     def test_command(self):
         # __main__ has the built-in importer as a loader.
         rc, out, err = assert_python_ok('-c', self.prepare_code())

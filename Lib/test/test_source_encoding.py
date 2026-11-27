@@ -265,6 +265,7 @@ class MiscSourceEncodingTest(unittest.TestCase):
         finally:
             os.unlink(TESTFN)
 
+    @support.force_not_colorized
     def test_tokenizer_fstring_warning_in_first_line(self):
         source = "0b1and 2"
         with open(TESTFN, "w") as fd:
