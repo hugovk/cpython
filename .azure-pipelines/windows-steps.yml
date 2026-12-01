@@ -19,6 +19,10 @@ steps:
   displayName: 'Display build info'
   condition: and(succeeded(), variables['testRunPlatform'])
 
+# TEMPORARY: diagnose the win32 Tachyon thread status failure
+- script: python.bat .azure-pipelines\thread_info_class40.py
+  displayName: 'TEMP: NtQueryInformationThread class 40'
+
 - script: PCbuild\rt.bat -q -uall -u-cpu -rwW --slowest --timeout=1200 -j0 --junit-xml="$(Build.BinariesDirectory)\test-results.xml" --tempdir="$(Build.BinariesDirectory)\test"
   displayName: 'Tests'
   condition: and(succeeded(), variables['testRunPlatform'])
