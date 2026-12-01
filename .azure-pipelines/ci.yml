@@ -1,6 +1,41 @@
 trigger: ['main', '3.*']
 
 jobs:
+# TEMPORARY: compare NtQueryInformationThread class 40 across images
+- job: Temp_Thread_Info
+  displayName: TEMP thread info
+
+  strategy:
+    matrix:
+      win2022_x86:
+        image: windows-2022
+        pyArch: x86
+      win2022_x64:
+        image: windows-2022
+        pyArch: x64
+      win2025_x86:
+        image: windows-2025
+        pyArch: x86
+      win2025_x64:
+        image: windows-2025
+        pyArch: x64
+
+  pool:
+    vmImage: $(image)
+
+  steps:
+  - checkout: self
+    fetchDepth: 1
+
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.14'
+      architecture: $(pyArch)
+
+  - script: python .azure-pipelines\thread_info_class40.py
+    displayName: 'TEMP: NtQueryInformationThread class 40'
+
+
 - job: Prebuild
   displayName: Pre-build checks
 
