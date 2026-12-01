@@ -270,6 +270,7 @@ jobs:
           - { name: openssl, version: 3.5.10 }
           - { name: openssl, version: 3.6.5 }
           - { name: openssl, version: 4.0.4 }
+          - { name: openssl, version: 4.1.1 }
           ## AWS-LC
           - { name: aws-lc, version: 5.15.0 }
     env:

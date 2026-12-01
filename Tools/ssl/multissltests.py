@@ -47,6 +47,7 @@ OPENSSL_RECENT_VERSIONS = [
     "3.5.10",
     "3.6.5",
     "4.0.4",
+    "4.1.1",
     # See make_ssl_data.py for notes on adding a new version.
 ]
 
