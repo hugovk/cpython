@@ -162,6 +162,7 @@ jobs:
           - x64
           - Win32
           - arm64
+          - arm64ec
         free-threading:
           - false
           - true
@@ -173,9 +174,8 @@ jobs:
           - { arch: Win32, free-threading: true }
           # Skip Win32 on tail-call interpreter builds
           - { arch: Win32, interpreter: tail-call }
-        include:
-          # Build ARM64EC with the standard interpreter and the GIL enabled.
-          - { arch: arm64ec, free-threading: false, interpreter: switch-case }
+          # Skip arm64ec on tail-call interpreter builds
+          - { arch: arm64ec, interpreter: tail-call }
     uses: $/.github/workflows/reusable-windows.yml
     with:
       arch: ${{ matrix.arch }}
