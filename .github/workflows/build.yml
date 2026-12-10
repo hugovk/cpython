@@ -26,6 +26,7 @@ concurrency:
 
 env:
   FORCE_COLOR: 1
+  OPENSSL_VER: &openssl-version 3.5.10
 
 jobs:
   build-context:
@@ -241,6 +242,7 @@ jobs:
       bolt-optimizations: ${{ matrix.bolt }}
       free-threading: ${{ matrix.free-threading }}
       os: ${{ matrix.os }}
+      openssl-version: *openssl-version
       test-opts: ${{ matrix.test-opts || '' }}
 
   build-ubuntu-installed:
@@ -342,7 +344,6 @@ jobs:
     needs: build-context
     if: needs.build-context.outputs.run-ubuntu == 'true'
     env:
-      OPENSSL_VER: 3.5.10
       PYTHONSTRICTEXTENSIONBUILD: 1
     steps:
     - uses: actions/checkout@v7.0.1
@@ -474,6 +475,7 @@ jobs:
     with:
       sanitizer: ${{ matrix.sanitizer }}
       free-threading: ${{ matrix.free-threading }}
+      openssl-version: *openssl-version
 
   cross-build-linux:
     name: Cross build Linux

@@ -17,6 +17,10 @@ on:
         description: OS to run the job
         required: true
         type: string
+      openssl-version:
+        description: OpenSSL version to build
+        required: true
+        type: string
       test-opts:
         description: Extra options to pass to the test runner via TESTOPTS
         required: false
@@ -35,7 +39,7 @@ jobs:
     runs-on: ${{ inputs.os }}
     timeout-minutes: 60
     env:
-      OPENSSL_VER: 3.5.10
+      OPENSSL_VER: ${{ inputs.openssl-version }}
       PYTHONSTRICTEXTENSIONBUILD: 1
       TERM: linux
     steps:
