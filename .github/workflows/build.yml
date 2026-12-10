@@ -209,6 +209,7 @@ jobs:
       Ubuntu
       ${{ fromJSON(matrix.free-threading) && '(free-threading)' || '' }}
       ${{ fromJSON(matrix.bolt) && '(bolt)' || '' }}
+      ${{ matrix.interpreter == 'tail-call' && '(tail-call)' || '' }}
     needs: build-context
     if: needs.build-context.outputs.run-ubuntu == 'true'
     strategy:
@@ -220,6 +221,9 @@ jobs:
         free-threading:
         - false
         - true
+        interpreter:
+        - switch-case
+        - tail-call
         os:
         - ubuntu-26.04
         - ubuntu-26.04-arm
@@ -230,16 +234,24 @@ jobs:
         # BOLT currently crashes during instrumentation on aarch64
         - os: ubuntu-26.04-arm
           bolt: true
+        # Keep the existing tail-call configurations
+        - interpreter: tail-call
+          bolt: true
+        - interpreter: tail-call
+          os: ubuntu-26.04-arm
+          free-threading: true
         include:
         # Enable CPU-intensive tests on ARM (default build only)
         - os: ubuntu-26.04-arm
           bolt: false
           free-threading: false
+          interpreter: switch-case
           test-opts: '-u cpu'
     uses: $/.github/workflows/reusable-ubuntu.yml
     with:
       bolt-optimizations: ${{ matrix.bolt }}
       free-threading: ${{ matrix.free-threading }}
+      interpreter: ${{ matrix.interpreter }}
       os: ${{ matrix.os }}
       test-opts: ${{ matrix.test-opts || '' }}
 
