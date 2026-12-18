@@ -284,13 +284,13 @@ def _create_parser():
     group.add_argument('--color', choices=['auto', 'always', 'never'],
                        default='auto',
                        help='when to use color in the output (default: auto)')
-    group.add_argument('--progress_reporter',
+    group.add_argument('--progress-reporter',
                        choices=['plain', 'fancy', 'detect'], default='detect',
                        help='how to report progress: fancy updates the '
                             'status in place on a terminal and implies `-j`; '
                             '`detect` (default) uses it when the terminal '
                             'supports it and `-j` is given')
-    group.add_argument('--fancy_report_skip_reason', action='store_true',
+    group.add_argument('--fancy-report-skip-reason', action='store_true',
                        help='in the fancy reporter, report the skip reason')
 
     group = parser.add_argument_group('Selecting tests')
