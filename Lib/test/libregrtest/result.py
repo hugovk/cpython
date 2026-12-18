@@ -176,7 +176,7 @@ class TestResult:
                 status = f"{yellow}{self.test_name} ran no tests{reset}"
             case State.TIMEOUT:
                 assert self.duration is not None, "self.duration is None"
-                status = f"{self.test_name} timed out ({format_duration(self.duration)})"
+                status = f"{red}{self.test_name} timed out ({format_duration(self.duration)}){reset}"
             case _:
                 raise ValueError(
                     f"{red}unknown result state: {{state!r}}{reset}"

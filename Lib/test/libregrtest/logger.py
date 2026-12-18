@@ -8,7 +8,7 @@ from typing import Callable
 
 from test.support import MS_WINDOWS
 from .cmdline import Namespace
-from .result import TestResult, State
+from .result import LOG_PEAK_MEMORY_MIN, TestResult, State
 from .results import TestResults
 from .runtests import RunTests
 from .single import PROGRESS_MIN_TIME
@@ -54,6 +54,14 @@ class Logger:
             load = self.error(load)
         return load
 
+    def mem_color(self, mem: int, text: str) -> str:
+        if mem < LOG_PEAK_MEMORY_MIN:
+            return self.good(text)
+        elif mem < LOG_PEAK_MEMORY_MIN * 2:
+            return self.warning(text)
+        else:
+            return self.error(text)
+
     def log(self, line: str = '') -> None:
         empty = not line
 
@@ -66,7 +74,8 @@ class Logger:
                 if qty >= 1024:
                     qty = qty / 1024
                     unit = 'GiB'
-                line = f"mem: {qty:6.1f} {unit} {line}"
+                mem_text = self.mem_color(mem, f"{qty:6.1f} {unit}")
+                line = f"mem: {mem_text} {line}"
 
         # Add the system load prefix: "load avg: 1.80 "
         load_avg = self.get_load_avg()
