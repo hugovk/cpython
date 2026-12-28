@@ -1040,8 +1040,6 @@ datetime and time
 :gh:`49344`, :gh:`50890`, :gh:`46958`, :gh:`45329`, :gh:`52261`,
 and :gh:`55036`.)
 
-.. XXX https://bugs.python.org/issue?%40search_text=datetime&%40sort=-activity
-
 math
 ----
 
