@@ -449,7 +449,7 @@ Some smaller changes made to the core Python language are:
   >>> format(12.34, '#5.0f')
   '  12.'
 
-  (Suggested by Mark Dickinson and implemented by Eric Smith in :issue:`7094`.)
+  (Suggested by Mark Dickinson and implemented by Eric Smith in :gh:`51343`.)
 
 * There is also a new :meth:`str.format_map` method that extends the
   capabilities of the existing :meth:`str.format` method by accepting arbitrary
@@ -481,7 +481,7 @@ Some smaller changes made to the core Python language are:
     'Hello <name>, welcome to <location>'
 
  (Suggested by Raymond Hettinger and implemented by Eric Smith in
- :issue:`6081`.)
+ :gh:`50331`.)
 
 * The interpreter can now be started with a quiet option, ``-q``, to prevent
   the copyright and version information from being displayed in the interactive
@@ -495,7 +495,7 @@ Some smaller changes made to the core Python language are:
     optimize=0, dont_write_bytecode=0, no_user_site=0, no_site=0,
     ignore_environment=0, verbose=0, bytes_warning=0, quiet=1)
 
-  (Contributed by Marcin Wojdyr in :issue:`1772833`).
+  (Contributed by Marcin Wojdyr in :gh:`45305`).
 
 * The :func:`hasattr` function works by calling :func:`getattr` and detecting
   whether an exception is raised.  This technique allows it to detect methods
@@ -516,7 +516,7 @@ Some smaller changes made to the core Python language are:
       ...
     ZeroDivisionError: integer division or modulo by zero
 
-  (Discovered by Yury Selivanov and fixed by Benjamin Peterson; :issue:`9666`.)
+  (Discovered by Yury Selivanov and fixed by Benjamin Peterson; :gh:`53875`.)
 
 * The :func:`str` of a float or complex number is now the same as its
   :func:`repr`. Previously, the :func:`str` form was shorter but that just
@@ -529,7 +529,7 @@ Some smaller changes made to the core Python language are:
    >>> str(math.pi)
    '3.141592653589793'
 
-  (Proposed and implemented by Mark Dickinson; :issue:`9337`.)
+  (Proposed and implemented by Mark Dickinson; :gh:`53583`.)
 
 * :class:`memoryview` objects now have a :meth:`~memoryview.release` method
   and they also now support the context management protocol.  This allows timely
@@ -540,7 +540,7 @@ Some smaller changes made to the core Python language are:
   ...     print(v.tolist())
   [97, 98, 99, 100, 101, 102, 103, 104]
 
-  (Added by Antoine Pitrou; :issue:`9757`.)
+  (Added by Antoine Pitrou; :gh:`53966`.)
 
 * Previously it was illegal to delete a name from the local namespace if it
   occurs as a free variable in a nested block::
@@ -564,7 +564,7 @@ Some smaller changes made to the core Python language are:
                print_error()
                # implicit "del e" here
 
-  (See :issue:`4617`.)
+  (See :gh:`48867`.)
 
 * :ref:`Struct sequence types <struct-sequence-objects>` are now subclasses of tuple.
   This means that C structures like those returned by :func:`os.stat`,
@@ -580,7 +580,7 @@ Some smaller changes made to the core Python language are:
   'Version 3.2.0 final(0)'
 
   (Suggested by Arfrever Frehtes Taifersar Arahesis and implemented
-  by Benjamin Peterson in :issue:`8413`.)
+  by Benjamin Peterson in :gh:`52660`.)
 
 * Warnings are now easier to control using the :envvar:`PYTHONWARNINGS`
   environment variable as an alternative to using ``-W`` at the command line:
@@ -589,7 +589,7 @@ Some smaller changes made to the core Python language are:
 
     $ export PYTHONWARNINGS='ignore::RuntimeWarning::,once::UnicodeWarning::'
 
-  (Suggested by Barry Warsaw and implemented by Philip Jenvey in :issue:`7301`.)
+  (Suggested by Barry Warsaw and implemented by Philip Jenvey in :gh:`51550`.)
 
 * A new warning category, :exc:`ResourceWarning`, has been added.  It is
   emitted when potential issues with resource consumption or cleanup
@@ -616,7 +616,7 @@ Some smaller changes made to the core Python language are:
       >>> del f
       __main__:1: ResourceWarning: unclosed file <_io.BufferedWriter name='foo'>
 
-  (Added by Antoine Pitrou and Georg Brandl in :issue:`10093` and :issue:`477863`.)
+  (Added by Antoine Pitrou and Georg Brandl in :gh:`54302` and :gh:`35458`.)
 
 * :class:`range` objects now support *index* and *count* methods. This is part
   of an effort to make more objects fully implement the
@@ -634,8 +634,8 @@ Some smaller changes made to the core Python language are:
       >>> range(0, 100, 2)[0:5]
       range(0, 10, 2)
 
-  (Contributed by Daniel Stutzbach in :issue:`9213`, by Alexander Belopolsky
-  in :issue:`2690`, and by Nick Coghlan in :issue:`10889`.)
+  (Contributed by Daniel Stutzbach in :gh:`53459`, by Alexander Belopolsky
+  in :gh:`46942`, and by Nick Coghlan in :gh:`55098`.)
 
 * The :func:`callable` builtin function from Py2.x was resurrected.  It provides
   a concise, readable alternative to using an :term:`abstract base class` in an
@@ -646,13 +646,13 @@ Some smaller changes made to the core Python language are:
   >>> callable(20)
   False
 
-  (See :issue:`10518`.)
+  (See :gh:`54727`.)
 
 * Python's import mechanism can now load modules installed in directories with
   non-ASCII characters in the path name.  This solved an aggravating problem
   with home directories for users with non-ASCII characters in their usernames.
 
- (Required extensive work by Victor Stinner in :issue:`9425`.)
+ (Required extensive work by Victor Stinner in :gh:`53671`.)
 
 
 New, Improved, and Deprecated Modules
@@ -715,7 +715,7 @@ format.
   :class:`~email.message.Message` object and can optionally obtain the
   *from_addr* and *to_addrs* addresses directly from the object.
 
-(Proposed and implemented by R. David Murray, :issue:`4661` and :issue:`10321`.)
+(Proposed and implemented by R. David Murray, :gh:`48911` and :gh:`54530`.)
 
 elementtree
 -----------
@@ -750,7 +750,7 @@ For details of the update, see `Introducing ElementTree
 <https://web.archive.org/web/20200703234532/http://effbot.org/zone/elementtree-13-intro.htm>`_
 on Fredrik Lundh's website.
 
-(Contributed by Florent Xicluna and Fredrik Lundh, :issue:`6472`.)
+(Contributed by Florent Xicluna and Fredrik Lundh, :gh:`50721`.)
 
 functools
 ---------
@@ -786,8 +786,8 @@ functools
   (Contributed by Raymond Hettinger and incorporating design ideas from Jim
   Baker, Miki Tebeka, and Nick Coghlan; see `recipe 498245
   <https://code.activestate.com/recipes/498245-lru-and-lfu-cache-decorators/>`_\, `recipe 577479
-  <https://code.activestate.com/recipes/577479-simple-caching-decorator/>`_\, :issue:`10586`, and
-  :issue:`10593`.)
+  <https://code.activestate.com/recipes/577479-simple-caching-decorator/>`_\, :gh:`54795`, and
+  :gh:`54802`.)
 
 * The :deco:`functools.wraps` decorator now adds a :attr:`__wrapped__` attribute
   pointing to the original callable function.  This allows wrapped functions to
@@ -801,8 +801,8 @@ functools
 
   >>> get_phone_number = get_phone_number.__wrapped__    # uncached function
 
-  (By Nick Coghlan and Terrence Cole; :issue:`9567`, :issue:`3445`, and
-  :issue:`8814`.)
+  (By Nick Coghlan and Terrence Cole; :gh:`53776`, :gh:`47695`, and
+  :gh:`53060`.)
 
 * To help write classes with rich comparison methods, a new decorator
   :deco:`functools.total_ordering` will use existing equality and inequality
@@ -981,7 +981,7 @@ a simple but thorough explanation of barriers in `The Little Book of Semaphores
 <https://greenteapress.com/semaphores/LittleBookOfSemaphores.pdf>`_, *section 3.6*.
 
 (Contributed by Kristján Valur Jónsson with an API review by Jeffrey Yasskin in
-:issue:`8777`.)
+:gh:`53023`.)
 
 datetime and time
 -----------------
@@ -1036,9 +1036,9 @@ datetime and time
   :func:`time.strftime` functions will accept the full range supported by the
   corresponding operating system functions.
 
-(Contributed by Alexander Belopolsky and Victor Stinner in :issue:`1289118`,
-:issue:`5094`, :issue:`6641`, :issue:`2706`, :issue:`1777412`, :issue:`8013`,
-and :issue:`10827`.)
+(Contributed by Alexander Belopolsky and Victor Stinner in :gh:`42364`,
+:gh:`49344`, :gh:`50890`, :gh:`46958`, :gh:`45329`, :gh:`52261`,
+and :gh:`55036`.)
 
 .. XXX https://bugs.python.org/issue?%40search_text=datetime&%40sort=-activity
 
@@ -1111,7 +1111,7 @@ implemented::
         def from_celsius(cls, t):
             ...
 
-(Patch submitted by Daniel Urban; :issue:`5867`.)
+(Patch submitted by Daniel Urban; :gh:`50117`.)
 
 io
 --
@@ -1142,7 +1142,7 @@ for slice notation are well-suited to in-place editing::
     b'X7899  warehouse  Reserve cog     '
     b'L6988  receiving  Primary sprocket'
 
-(Contributed by Antoine Pitrou in :issue:`5506`.)
+(Contributed by Antoine Pitrou in :gh:`49756`.)
 
 reprlib
 -------
@@ -1168,7 +1168,7 @@ decorator, :deco:`~reprlib.recursive_repr`, for detecting recursive calls to
         >>> print(m)
         <'a'|'b'|'c'|...|'x'>
 
-(Contributed by Raymond Hettinger in :issue:`9826` and :issue:`9840`.)
+(Contributed by Raymond Hettinger in :gh:`54035` and :gh:`54049`.)
 
 logging
 -------
@@ -1229,8 +1229,8 @@ the field names::
     "tom","accounting"
     "susan","sales"
 
-(New dialect suggested by Jay Talbot in :issue:`5975`, and the new method
-suggested by Ed Abraham in :issue:`1537721`.)
+(New dialect suggested by Jay Talbot in :gh:`50225`, and the new method
+suggested by Ed Abraham in :gh:`43803`.)
 
 contextlib
 ----------
@@ -1287,14 +1287,14 @@ In the above example, there is not a clean way for the *track_entry_and_exit*
 context manager to return a logging instance for use in the body of enclosed
 statements.
 
-(Contributed by Michael Foord in :issue:`9110`.)
+(Contributed by Michael Foord in :gh:`53356`.)
 
 decimal and fractions
 ---------------------
 
 Mark Dickinson crafted an elegant and efficient scheme for assuring that
 different numeric datatypes will have the same hash value whenever their actual
-values are equal (:issue:`8188`)::
+values are equal (:gh:`52435`)::
 
    assert hash(Fraction(3, 2)) == hash(1.5) == \
           hash(Decimal("1.5")) == hash(complex(1.5, 0))
@@ -1317,15 +1317,15 @@ the constructor and to support mixed-type comparisons.
 
 * The :class:`decimal.Decimal` constructor now accepts :class:`float` objects
   directly so there in no longer a need to use the :meth:`~decimal.Decimal.from_float`
-  method (:issue:`8257`).
+  method (:gh:`52504`).
 
 * Mixed type comparisons are now fully supported so that
   :class:`~decimal.Decimal` objects can be directly compared with :class:`float`
-  and :class:`fractions.Fraction` (:issue:`2531` and :issue:`8188`).
+  and :class:`fractions.Fraction` (:gh:`46783` and :gh:`52435`).
 
 Similar changes were made to :class:`fractions.Fraction` so that the
 :meth:`~fractions.Fraction.from_float` and :meth:`~fractions.Fraction.from_decimal`
-methods are no longer needed (:issue:`8294`):
+methods are no longer needed (:gh:`52541`):
 
 >>> from decimal import Decimal
 >>> from fractions import Fraction
@@ -1337,7 +1337,7 @@ Fraction(2476979795053773, 2251799813685248)
 Another useful change for the :mod:`decimal` module is that the
 :attr:`Context.clamp <decimal.Context.clamp>` attribute is now public.  This is useful in creating
 contexts that correspond to the decimal interchange formats specified in IEEE
-754 (see :issue:`8540`).
+754 (see :gh:`52786`).
 
 (Contributed by Mark Dickinson and Raymond Hettinger.)
 
@@ -1366,14 +1366,14 @@ also grew auto-closing context managers::
         for line in f:
             process(line)
 
-(Contributed by Tarek Ziadé and Giampaolo Rodolà in :issue:`4972`, and
-by Georg Brandl in :issue:`8046` and :issue:`1286`.)
+(Contributed by Tarek Ziadé and Giampaolo Rodolà in :gh:`49222`, and
+by Georg Brandl in :gh:`52294` and :gh:`45627`.)
 
 The :class:`~ftplib.FTP_TLS` class now accepts a *context* parameter, which is a
 :class:`ssl.SSLContext` object allowing bundling SSL configuration options,
 certificates and private keys into a single (potentially long-lived) structure.
 
-(Contributed by Giampaolo Rodolà; :issue:`8806`.)
+(Contributed by Giampaolo Rodolà; :gh:`53052`.)
 
 popen
 -----
@@ -1381,8 +1381,8 @@ popen
 The :func:`os.popen` and :func:`subprocess.Popen` functions now support
 :keyword:`with` statements for auto-closing of the file descriptors.
 
-(Contributed by Antoine Pitrou and Brian Curtin in :issue:`7461` and
-:issue:`10554`.)
+(Contributed by Antoine Pitrou and Brian Curtin in :gh:`51710` and
+:gh:`54763`.)
 
 select
 ------
@@ -1396,7 +1396,7 @@ for writing.
 >>> select.PIPE_BUF  # doctest: +SKIP
 512
 
-(Available on Unix systems. Patch by Sébastien Sablé in :issue:`9862`)
+(Available on Unix systems. Patch by Sébastien Sablé in :gh:`54071`)
 
 gzip and zipfile
 ----------------
@@ -1423,9 +1423,9 @@ before compressing and decompressing:
 >>> gzip.decompress(c).decode()[:42]      # decompress and convert to text
 'Three shall be the number thou shalt count'
 
-(Contributed by Anand B. Pillai in :issue:`3488`; and by Antoine Pitrou, Nir
-Aides and Brian Curtin in :issue:`9962`, :issue:`1675951`, :issue:`7471` and
-:issue:`2846`.)
+(Contributed by Anand B. Pillai in :gh:`47738`; and by Antoine Pitrou, Nir
+Aides and Brian Curtin in :gh:`54171`, :gh:`44677`, :gh:`51720` and
+:gh:`47095`.)
 
 Also, the :class:`zipfile.ZipExtFile <zipfile.ZipFile.open>` class was reworked internally to represent
 files stored inside an archive.  The new implementation is significantly faster
@@ -1433,7 +1433,7 @@ and can be wrapped in an :class:`io.BufferedReader` object for more speedups.  I
 also solves an issue where interleaved calls to *read* and *readline* gave the
 wrong results.
 
-(Patch submitted by Nir Aides in :issue:`7610`.)
+(Patch submitted by Nir Aides in :gh:`51859`.)
 
 tarfile
 -------
@@ -1467,7 +1467,7 @@ function can return ``None``::
     -rw-r--r-- monty/501        124 2011-01-26 17:59:11 py_todo.txt
     -rw-r--r-- monty/501       1399 2011-01-26 17:59:11 semaphore_notes.txt
 
-(Proposed by Tarek Ziadé and implemented by Lars Gustäbel in :issue:`6856`.)
+(Proposed by Tarek Ziadé and implemented by Lars Gustäbel in :gh:`51105`.)
 
 hashlib
 -------
@@ -1487,7 +1487,7 @@ on the current implementation::
     'ecdsa-with-SHA1','md4', 'md5', 'sha1', 'DSA-SHA', 'sha224',
     'dsaEncryption', 'DSA', 'RIPEMD160', 'sha', 'MD5', 'sha384'}
 
-(Suggested by Carl Chenet in :issue:`7418`.)
+(Suggested by Carl Chenet in :gh:`51667`.)
 
 ast
 ---
@@ -1603,7 +1603,7 @@ The :mod:`sqlite3` module was updated to pysqlite version 2.6.0.  It has two new
   extensions from ".so" files.  One well-known extension is the fulltext-search
   extension distributed with SQLite.
 
-(Contributed by R. David Murray and Shashwat Anand; :issue:`8845`.)
+(Contributed by R. David Murray and Shashwat Anand; :gh:`53091`.)
 
 html
 ----
@@ -1624,12 +1624,12 @@ The :mod:`socket` module has two new improvements.
 * Socket objects now have a :meth:`~socket.socket.detach` method which puts
   the socket into closed state without actually closing the underlying file
   descriptor.  The latter can then be reused for other purposes.
-  (Added by Antoine Pitrou; :issue:`8524`.)
+  (Added by Antoine Pitrou; :gh:`52770`.)
 
 * :func:`socket.create_connection` now supports the context management protocol
   to unconditionally consume :exc:`socket.error` exceptions and to close the
   socket when done.
-  (Contributed by Giampaolo Rodolà; :issue:`9794`.)
+  (Contributed by Giampaolo Rodolà; :gh:`54003`.)
 
 ssl
 ---
@@ -1670,8 +1670,8 @@ for secure (encrypted, authenticated) internet connections:
   :const:`ssl.OPENSSL_VERSION_INFO` (a 5-tuple), and
   :const:`ssl.OPENSSL_VERSION_NUMBER` (an integer).
 
-(Contributed by Antoine Pitrou in :issue:`8850`, :issue:`1589`, :issue:`8322`,
-:issue:`5639`, :issue:`4870`, :issue:`8484`, and :issue:`8321`.)
+(Contributed by Antoine Pitrou in :gh:`53096`, :gh:`45930`, :gh:`52569`,
+:gh:`49889`, :gh:`49120`, :gh:`52730`, and :gh:`52568`.)
 
 nntp
 ----
@@ -1685,7 +1685,7 @@ Support for secure connections through both implicit (using
 :class:`!nntplib.NNTP_SSL`) and explicit (using :meth:`!nntplib.NNTP.starttls`)
 TLS has also been added.
 
-(Contributed by Antoine Pitrou in :issue:`9360` and Andrew Vant in :issue:`1926`.)
+(Contributed by Antoine Pitrou in :gh:`53606` and Andrew Vant in :gh:`46220`.)
 
 certificates
 ------------
@@ -1695,7 +1695,7 @@ and :func:`urllib.request.urlopen` now take optional arguments to allow for
 server certificate checking against a set of Certificate Authorities,
 as recommended in public uses of HTTPS.
 
-(Added by Antoine Pitrou, :issue:`9003`.)
+(Added by Antoine Pitrou, :gh:`53249`.)
 
 imaplib
 -------
@@ -1703,7 +1703,7 @@ imaplib
 Support for explicit TLS on standard IMAP4 connections has been added through
 the new :mod:`imaplib.IMAP4.starttls` method.
 
-(Contributed by Lorenzo M. Catucci and Antoine Pitrou, :issue:`4471`.)
+(Contributed by Lorenzo M. Catucci and Antoine Pitrou, :gh:`48721`.)
 
 http.client
 -----------
@@ -1734,7 +1734,7 @@ port for HTTP Connect tunneling.
 To match the behavior of :mod:`http.server`, the HTTP client library now also
 encodes headers with ISO-8859-1 (Latin-1) encoding.  It was already doing that
 for incoming headers, so now the behavior is consistent for both incoming and
-outgoing traffic. (See work by Armin Ronacher in :issue:`10980`.)
+outgoing traffic. (See work by Armin Ronacher in :gh:`55189`.)
 
 unittest
 --------
@@ -1745,7 +1745,7 @@ methods, improved diagnostic messages for test failures, and better method
 names.
 
 * The command-line call ``python -m unittest`` can now accept file paths
-  instead of module names for running specific tests (:issue:`10620`).  The new
+  instead of module names for running specific tests (:gh:`54829`).  The new
   test discovery can find tests within packages, locating any test importable
   from the top-level directory.  The top-level directory can be specified with
   the ``-t`` option, a pattern for matching files with ``-p``, and a directory to
@@ -1774,7 +1774,7 @@ names.
       with self.assertWarns(DeprecationWarning):
           legacy_function('XYZ')
 
-  (Contributed by Antoine Pitrou, :issue:`9754`.)
+  (Contributed by Antoine Pitrou, :gh:`53963`.)
 
   Another new method, :meth:`~unittest.TestCase.assertCountEqual` is used to
   compare two iterables to determine if their element counts are equal (whether
@@ -1821,7 +1821,7 @@ names.
   Likewise, the ``TestCase.fail*`` methods deprecated in Python 3.1 are expected
   to be removed in Python 3.3.
 
-  (Contributed by Ezio Melotti; :issue:`9424`.)
+  (Contributed by Ezio Melotti; :gh:`53670`.)
 
 * The :meth:`!assertDictContainsSubset` method was deprecated
   because it was misimplemented with the arguments in the wrong order.  This
@@ -1842,7 +1842,7 @@ functions and methods affected are :func:`~random.randrange`,
 :func:`~random.randint`, :func:`~random.choice`, :func:`~random.shuffle` and
 :func:`~random.sample`.
 
-(Contributed by Raymond Hettinger; :issue:`9025`.)
+(Contributed by Raymond Hettinger; :gh:`53271`.)
 
 poplib
 ------
@@ -1852,7 +1852,7 @@ poplib
 certificates and private keys into a single (potentially long-lived)
 structure.
 
-(Contributed by Giampaolo Rodolà; :issue:`8807`.)
+(Contributed by Giampaolo Rodolà; :gh:`53053`.)
 
 asyncore
 --------
@@ -1864,7 +1864,7 @@ been established with a new remote endpoint. This is supposed to be used as a
 replacement for old :meth:`!handle_accept` and avoids
 the user  to call :meth:`!accept` directly.
 
-(Contributed by Giampaolo Rodolà; :issue:`6706`.)
+(Contributed by Giampaolo Rodolà; :gh:`50955`.)
 
 tempfile
 --------
@@ -1876,7 +1876,7 @@ cleanup of temporary directories::
     with tempfile.TemporaryDirectory() as tmpdirname:
         print('created temporary dir:', tmpdirname)
 
-(Contributed by Neil Schemenauer and Nick Coghlan; :issue:`5178`.)
+(Contributed by Neil Schemenauer and Nick Coghlan; :gh:`49428`.)
 
 inspect
 -------
@@ -1900,7 +1900,7 @@ inspect
     >>> getgeneratorstate(g)
     'GEN_CLOSED'
 
-  (Contributed by Rodolpho Eckhardt and Nick Coghlan, :issue:`10220`.)
+  (Contributed by Rodolpho Eckhardt and Nick Coghlan, :gh:`54429`.)
 
 * To support lookups without the possibility of activating a dynamic attribute,
   the :mod:`inspect` module has a new function, :func:`~inspect.getattr_static`.
@@ -1933,7 +1933,7 @@ to display that server:
 
     $ pydoc3.2 -b
 
-(Contributed by Ron Adam; :issue:`2001`.)
+(Contributed by Ron Adam; :gh:`46285`.)
 
 dis
 ---
@@ -1991,14 +1991,14 @@ Taken together, these improvements make it easier to explore how CPython is
 implemented and to see for yourself what the language syntax does
 under-the-hood.
 
-(Contributed by Nick Coghlan in :issue:`9147`.)
+(Contributed by Nick Coghlan in :gh:`53393`.)
 
 dbm
 ---
 
 All database modules now support the :meth:`!get` and :meth:`!setdefault` methods.
 
-(Suggested by Ray Allen in :issue:`9523`.)
+(Suggested by Ray Allen in :gh:`53732`.)
 
 ctypes
 ------
@@ -2041,7 +2041,7 @@ command-line:
     $ python -m site --user-site
     /Users/raymondhettinger/.local/lib/python3.2/site-packages
 
-(Contributed by Tarek Ziadé in :issue:`6693`.)
+(Contributed by Tarek Ziadé in :gh:`50942`.)
 
 sysconfig
 ---------
@@ -2261,8 +2261,8 @@ parameters, the return types will also be an ASCII-encoded byte strings:
     ParseResultBytes(scheme=b'http', netloc=b'www.python.org:80',
                      path=b'/about/', params=b'', query=b'', fragment=b'')
 
-(Work by Nick Coghlan, Dan Mahn, and Senthil Kumaran in :issue:`2987`,
-:issue:`5468`, and :issue:`9873`.)
+(Work by Nick Coghlan, Dan Mahn, and Senthil Kumaran in :gh:`47236`,
+:gh:`49718`, and :gh:`54082`.)
 
 mailbox
 -------
@@ -2295,7 +2295,7 @@ is not very useful.  Instead, it is best to extract messages from
 a :class:`~mailbox.Message` object or to load them from binary input.
 
 (Contributed by R. David Murray, with efforts from Steffen Daode Nurpmeso and an
-initial patch by Victor Stinner in :issue:`9124`.)
+initial patch by Victor Stinner in :gh:`53370`.)
 
 turtledemo
 ----------
@@ -2309,7 +2309,7 @@ from the command-line:
 
     $ python -m turtledemo
 
-(Moved from the Demo directory by Alexander Belopolsky in :issue:`10199`.)
+(Moved from the Demo directory by Alexander Belopolsky in :gh:`54408`.)
 
 Multi-threading
 ===============
@@ -2333,16 +2333,16 @@ Multi-threading
 
 * Regular and recursive locks now accept an optional *timeout* argument to their
   :meth:`~threading.Lock.acquire` method.  (Contributed by Antoine Pitrou;
-  :issue:`7316`.)
+  :gh:`51565`.)
 
 * Similarly, :meth:`threading.Semaphore.acquire` also gained a *timeout*
-  argument.  (Contributed by Torsten Landschoff; :issue:`850728`.)
+  argument.  (Contributed by Torsten Landschoff; :gh:`39617`.)
 
 * Regular and recursive lock acquisitions can now be interrupted by signals on
   platforms using Pthreads.  This means that Python programs that deadlock while
   acquiring locks can be successfully killed by repeatedly sending SIGINT to the
   process (by pressing :kbd:`Ctrl+C` in most shells).
-  (Contributed by Reid Kleckner; :issue:`8844`.)
+  (Contributed by Reid Kleckner; :gh:`53090`.)
 
 
 Optimizations
@@ -2362,13 +2362,13 @@ A number of small performance enhancements have been added:
       if extension in {'xml', 'html', 'xhtml', 'css'}:
           handle(name)
 
-  (Patch and additional tests contributed by Dave Malcolm; :issue:`6690`).
+  (Patch and additional tests contributed by Dave Malcolm; :gh:`50939`).
 
 * Serializing and unserializing data using the :mod:`pickle` module is now
   several times faster.
 
   (Contributed by Alexandre Vassalotti, Antoine Pitrou
-  and the Unladen Swallow team in :issue:`9410` and :issue:`3873`.)
+  and the Unladen Swallow team in :gh:`53656` and :gh:`48123`.)
 
 * The `Timsort algorithm <https://en.wikipedia.org/wiki/Timsort>`_ used in
   :meth:`list.sort` and :func:`sorted` now runs faster and uses less memory
@@ -2378,20 +2378,20 @@ A number of small performance enhancements have been added:
   sorted in parallel.  This saves the memory consumed by the sort wrappers,
   and it saves time lost to delegating comparisons.
 
-  (Patch by Daniel Stutzbach in :issue:`9915`.)
+  (Patch by Daniel Stutzbach in :gh:`54124`.)
 
 * JSON decoding performance is improved and memory consumption is reduced
   whenever the same string is repeated for multiple keys.  Also, JSON encoding
   now uses the C speedups when the ``sort_keys`` argument is true.
 
-  (Contributed by Antoine Pitrou in :issue:`7451` and by Raymond Hettinger and
-  Antoine Pitrou in :issue:`10314`.)
+  (Contributed by Antoine Pitrou in :gh:`51700` and by Raymond Hettinger and
+  Antoine Pitrou in :gh:`54523`.)
 
 * Recursive locks (created with the :func:`threading.RLock` API) now benefit
   from a C implementation which makes them as fast as regular locks, and between
   10x and 15x faster than their previous pure Python implementation.
 
-  (Contributed by Antoine Pitrou; :issue:`3001`.)
+  (Contributed by Antoine Pitrou; :gh:`47251`.)
 
 * The fast-search algorithm in stringlib is now used by the :meth:`~str.split`,
   :meth:`~str.rsplit`, :meth:`~str.splitlines` and :meth:`~str.replace` methods on
@@ -2399,22 +2399,22 @@ A number of small performance enhancements have been added:
   algorithm is also used by :meth:`~str.rfind`, :meth:`~str.rindex`, :meth:`~str.rsplit` and
   :meth:`~str.rpartition`.
 
-  (Patch by Florent Xicluna in :issue:`7622` and :issue:`7462`.)
+  (Patch by Florent Xicluna in :gh:`51871` and :gh:`51711`.)
 
 
 * Integer to string conversions now work two "digits" at a time, reducing the
   number of division and modulo operations.
 
-  (:issue:`6713` by Gawain Bolton, Mark Dickinson, and Victor Stinner.)
+  (:gh:`50962` by Gawain Bolton, Mark Dickinson, and Victor Stinner.)
 
 There were several other minor optimizations. Set differencing now runs faster
 when one operand is much larger than the other (patch by Andress Bennetts in
-:issue:`8685`).  The :meth:`!array.repeat` method has a faster implementation
-(:issue:`1569291` by Alexander Belopolsky). The :class:`~http.server.BaseHTTPRequestHandler`
-has more efficient buffering (:issue:`3709` by Andrew Schaaf).  The
-:func:`operator.attrgetter` function has been sped-up (:issue:`10160` by
+:gh:`52931`).  The :meth:`!array.repeat` method has a faster implementation
+(:gh:`44066` by Alexander Belopolsky). The :class:`~http.server.BaseHTTPRequestHandler`
+has more efficient buffering (:gh:`47959` by Andrew Schaaf).  The
+:func:`operator.attrgetter` function has been sped-up (:gh:`54369` by
 Christos Georgiou).  And :class:`~configparser.ConfigParser` loads multi-line arguments a bit
-faster (:issue:`7113` by Łukasz Langa).
+faster (:gh:`51362` by Łukasz Langa).
 
 
 Unicode
@@ -2435,7 +2435,7 @@ the latter.  For more information, see `Unicode Character Database Changes
 Codecs
 ======
 
-Support was added for *cp720* Arabic DOS encoding (:issue:`1616979`).
+Support was added for *cp720* Arabic DOS encoding (:gh:`44344`).
 
 MBCS encoding no longer ignores the error handler argument. In the default
 strict mode, it raises an :exc:`UnicodeDecodeError` when it encounters an
@@ -2485,13 +2485,13 @@ The documentation continues to be improved.
   No functionality was changed.  This just provides an easier-to-read alternate
   implementation.
 
-  (Contributed by Alexander Belopolsky in :issue:`9528`.)
+  (Contributed by Alexander Belopolsky in :gh:`53737`.)
 
 * The unmaintained :file:`Demo` directory has been removed.  Some demos were
   integrated into the documentation, some were moved to the :file:`Tools/demo`
   directory, and others were removed altogether.
 
-  (Contributed by Georg Brandl in :issue:`7962`.)
+  (Contributed by Georg Brandl in :gh:`52210`.)
 
 
 IDLE
@@ -2500,11 +2500,11 @@ IDLE
 * The format menu now has an option to clean source files by stripping
   trailing whitespace.
 
-  (Contributed by Raymond Hettinger; :issue:`5150`.)
+  (Contributed by Raymond Hettinger; :gh:`49400`.)
 
 * IDLE on Mac OS X now works with both Carbon AquaTk and Cocoa AquaTk.
 
-  (Contributed by Kevin Walzer, Ned Deily, and Ronald Oussoren; :issue:`6075`.)
+  (Contributed by Kevin Walzer, Ned Deily, and Ronald Oussoren; :gh:`50325`.)
 
 Code Repository
 ===============
@@ -2529,7 +2529,7 @@ Build and C API Changes
 Changes to Python's build process and to the C API include:
 
 * The *idle*, *pydoc* and *2to3* scripts are now installed with a
-  version-specific suffix on ``make altinstall`` (:issue:`10679`).
+  version-specific suffix on ``make altinstall`` (:gh:`54888`).
 
 * The C functions that access the Unicode Database now accept and return
   characters from the full Unicode range, even on narrow unicode builds
@@ -2538,18 +2538,18 @@ Changes to Python's build process and to the C API include:
   for large code points, and :func:`repr` may consider more characters as
   printable.
 
-  (Reported by Bupjoe Lee and fixed by Amaury Forgeot D'Arc; :issue:`5127`.)
+  (Reported by Bupjoe Lee and fixed by Amaury Forgeot D'Arc; :gh:`49377`.)
 
 * Computed gotos are now enabled by default on supported compilers (which are
   detected by the configure script).  They can still be disabled selectively by
   specifying ``--without-computed-gotos``.
 
-  (Contributed by Antoine Pitrou; :issue:`9203`.)
+  (Contributed by Antoine Pitrou; :gh:`53449`.)
 
 * The option ``--with-wctype-functions`` was removed.  The built-in unicode
   database is now used for all functions.
 
-  (Contributed by Amaury Forgeot D'Arc; :issue:`9210`.)
+  (Contributed by Amaury Forgeot D'Arc; :gh:`53456`.)
 
 * Hash values are now values of a new type, :c:type:`Py_hash_t`, which is
   defined to be the same size as a pointer.  Previously they were of type long,
@@ -2559,24 +2559,24 @@ Changes to Python's build process and to the C API include:
   to that size but their performance degraded catastrophically).
 
   (Suggested by Raymond Hettinger and implemented by Benjamin Peterson;
-  :issue:`9778`.)
+  :gh:`53987`.)
 
 * A new macro :c:macro:`!Py_VA_COPY` copies the state of the variable argument
   list.  It is equivalent to C99 *va_copy* but available on all Python platforms
-  (:issue:`2443`).
+  (:gh:`46695`).
 
 * A new C API function :c:func:`!PySys_SetArgvEx` allows an embedded interpreter
   to set :data:`sys.argv` without also modifying :data:`sys.path`
-  (:issue:`5753`).
+  (:gh:`50003`).
 
 * :c:func:`!PyEval_CallObject` is now only available in macro form.  The
   function declaration, which was kept for backwards compatibility reasons, is
-  now removed -- the macro was introduced in 1997 (:issue:`8276`).
+  now removed -- the macro was introduced in 1997 (:gh:`52523`).
 
 * There is a new function :c:func:`PyLong_AsLongLongAndOverflow` which
   is analogous to :c:func:`PyLong_AsLongAndOverflow`.  They both serve to
   convert Python :class:`int` into a native fixed-width type while providing
-  detection of cases where the conversion won't fit (:issue:`7767`).
+  detection of cases where the conversion won't fit (:gh:`52015`).
 
 * The :c:func:`PyUnicode_CompareWithASCIIString` function now returns *not
   equal* if the Python string is *NUL* terminated.
@@ -2584,15 +2584,15 @@ Changes to Python's build process and to the C API include:
 * There is a new function :c:func:`PyErr_NewExceptionWithDoc` that is
   like :c:func:`PyErr_NewException` but allows a docstring to be specified.
   This lets C exceptions have the same self-documenting capabilities as
-  their pure Python counterparts (:issue:`7033`).
+  their pure Python counterparts (:gh:`51282`).
 
 * When compiled with the ``--with-valgrind`` option, the pymalloc
   allocator will be automatically disabled when running under Valgrind.  This
   gives improved memory leak detection when running under Valgrind, while taking
-  advantage of pymalloc at other times (:issue:`2422`).
+  advantage of pymalloc at other times (:gh:`46674`).
 
 * Removed the ``O?`` format from the *PyArg_Parse* functions.  The format is no
-  longer used and it had never been documented (:issue:`8837`).
+  longer used and it had never been documented (:gh:`53083`).
 
 There were a number of other small changes to the C-API.  See the
 `Misc/NEWS <https://github.com/python/cpython/blob/v3.2.6/Misc/NEWS>`__
@@ -2652,7 +2652,7 @@ require changes to your code:
 * The :meth:`!array.tostring` and :meth:`!array.fromstring` have been renamed to
   :meth:`array.tobytes() <array.array.tobytes>` and
   :meth:`array.frombytes() <array.array.frombytes>` for clarity.  The old names
-  have been deprecated. (See :issue:`8990`.)
+  have been deprecated. (See :gh:`53236`.)
 
 * ``PyArg_Parse*()`` functions:
 
@@ -2680,7 +2680,7 @@ require changes to your code:
   **translate** methods with intermediate translation tables of the appropriate
   type.
 
-  (Contributed by Georg Brandl; :issue:`5675`.)
+  (Contributed by Georg Brandl; :gh:`49925`.)
 
 * The previously deprecated :func:`!contextlib.nested` function has been removed
   in favor of a plain :keyword:`with` statement which can accept multiple
@@ -2705,7 +2705,7 @@ require changes to your code:
   Code such as ``struct.pack('<6sHHBBB', 'GIF87a', x, y)`` should be rewritten
   with to use bytes instead of text, ``struct.pack('<6sHHBBB', b'GIF87a', x, y)``.
 
-  (Discovered by David Beazley and fixed by Victor Stinner; :issue:`10783`.)
+  (Discovered by David Beazley and fixed by Victor Stinner; :gh:`54992`.)
 
 * The :class:`xml.etree.ElementTree <xml.etree.ElementTree.ElementTree>` class
   now raises an :exc:`xml.etree.ElementTree.ParseError` when a parse fails.
@@ -2725,12 +2725,12 @@ require changes to your code:
   and :mod:`http.client`.  Such support is still present on the server side
   (in :mod:`http.server`).
 
-  (Contributed by Antoine Pitrou, :issue:`10711`.)
+  (Contributed by Antoine Pitrou, :gh:`54920`.)
 
 * SSL sockets in timeout mode now raise :exc:`socket.timeout` when a timeout
   occurs, rather than a generic :exc:`~ssl.SSLError`.
 
-  (Contributed by Antoine Pitrou, :issue:`10272`.)
+  (Contributed by Antoine Pitrou, :gh:`54481`.)
 
 * The misleading functions :c:func:`!PyEval_AcquireLock` and
   :c:func:`!PyEval_ReleaseLock` have been officially deprecated.  The
@@ -2740,7 +2740,7 @@ require changes to your code:
 * Due to security risks, :func:`!asyncore.handle_accept` has been deprecated, and
   a new function, :func:`!asyncore.handle_accepted`, was added to replace it.
 
-  (Contributed by Giampaolo Rodola in :issue:`6706`.)
+  (Contributed by Giampaolo Rodola in :gh:`50955`.)
 
 * Due to the new :term:`GIL` implementation, :c:func:`!PyEval_InitThreads`
   cannot be called before :c:func:`Py_Initialize` anymore.

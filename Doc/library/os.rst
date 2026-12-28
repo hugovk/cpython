@@ -2675,7 +2675,7 @@ features:
       Before Python 3.4.1, if *exist_ok* was ``True`` and the directory existed,
       :func:`makedirs` would still raise an error if *mode* did not match the
       mode of the existing directory. Since this behavior was impossible to
-      implement safely, it was removed in Python 3.4.1. See :issue:`21082`.
+      implement safely, it was removed in Python 3.4.1. See :gh:`65281`.
 
    .. versionchanged:: 3.6
       Accepts a :term:`path-like object`.

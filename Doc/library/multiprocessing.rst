@@ -186,7 +186,7 @@ to start a process.  These *start methods* are
 
    On macOS, the *spawn* start method is now the default.  The *fork* start
    method should be considered unsafe as it can lead to crashes of the
-   subprocess as macOS system libraries may start threads. See :issue:`33725`.
+   subprocess as macOS system libraries may start threads. See :gh:`77906`.
 
 .. versionchanged:: 3.14
 
@@ -1048,7 +1048,7 @@ For an example of the usage of queues for interprocess communication see
       implementation on the host operating system. Without one, the
       functionality in this class will be disabled, and attempts to
       instantiate a :class:`Queue` will result in an :exc:`ImportError`. See
-      :issue:`3770` for additional information.  The same holds true for any
+      :gh:`48020` for additional information.  The same holds true for any
       of the specialized queue types listed below.
 
 .. class:: SimpleQueue()
@@ -1228,7 +1228,7 @@ Miscellaneous
 
       On macOS, the *spawn* start method is now the default.  The *fork* start
       method should be considered unsafe as it can lead to crashes of the
-      subprocess. See :issue:`33725`.
+      subprocess. See :gh:`77906`.
 
 .. function:: set_executable(executable)
 
@@ -1669,7 +1669,7 @@ object -- see :ref:`multiprocessing-managers`.
    implementation on the host operating system. Without one, the
    :mod:`multiprocessing.synchronize` module will be disabled, and attempts to
    import it will result in an :exc:`ImportError`. See
-   :issue:`3770` for additional information.
+   :gh:`48020` for additional information.
 
 
 Shared :mod:`ctypes` Objects
@@ -3228,7 +3228,7 @@ Beware of replacing :data:`sys.stdin` with a "file like object"
                self._cache = []
            return self._cache
 
-    For more information, see :issue:`5155`, :issue:`5313` and :issue:`5331`
+    For more information, see :gh:`49405`, :gh:`49563` and :gh:`49581`
 
 .. _multiprocessing-programming-spawn:
 .. _multiprocessing-programming-forkserver:

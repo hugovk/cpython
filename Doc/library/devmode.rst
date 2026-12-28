@@ -213,7 +213,7 @@ descriptor" error when finalizing the file object:
 ``os.close(fp.fileno())`` closes the file descriptor. When the file object
 finalizer tries to close the file descriptor again, it fails with the ``Bad
 file descriptor`` error. A file descriptor must be closed only once. In the
-worst case scenario, closing it twice can lead to a crash (see :issue:`18748`
+worst case scenario, closing it twice can lead to a crash (see :gh:`62948`
 for an example).
 
 The fix is to remove the ``os.close(fp.fileno())`` line, or open the file with

@@ -783,7 +783,7 @@ The :mod:`!functools` module defines the following functions:
    .. versionchanged:: 3.4
       The ``__wrapped__`` attribute now always refers to the wrapped
       function, even if that function defined a ``__wrapped__`` attribute.
-      (see :issue:`17482`)
+      (see :gh:`61684`)
 
    .. versionchanged:: 3.12
       The :attr:`~function.__type_params__` attribute is now copied by default.

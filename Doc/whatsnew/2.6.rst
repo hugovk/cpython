@@ -1497,7 +1497,7 @@ Some smaller changes made to the core Python language are:
   interpreter. The directory or zip archive is automatically inserted
   as the first entry in sys.path.  (Suggestion and initial patch by
   Andy Chu, subsequently revised by Phillip J. Eby and Nick Coghlan;
-  :issue:`1739468`.)
+  :gh:`45107`.)
 
 * The :func:`hasattr` function was catching and ignoring all errors,
   under the assumption that they meant a :meth:`~object.__getattr__` method
@@ -1505,7 +1505,7 @@ Some smaller changes made to the core Python language are:
   therefore be ``False``.  This logic shouldn't be applied to
   :exc:`KeyboardInterrupt` and :exc:`SystemExit`, however; Python 2.6
   will no longer discard such exceptions when :func:`hasattr`
-  encounters them.  (Fixed by Benjamin Peterson; :issue:`2196`.)
+  encounters them.  (Fixed by Benjamin Peterson; :gh:`46449`.)
 
 * When calling a function using the ``**`` syntax to provide keyword
   arguments, you are no longer required to use a Python dictionary;
@@ -1520,7 +1520,7 @@ Some smaller changes made to the core Python language are:
     >>> f(**ud)
     ['a', 'b']
 
-  (Contributed by Alexander Belopolsky; :issue:`1686487`.)
+  (Contributed by Alexander Belopolsky; :gh:`44767`.)
 
   It's also become legal to provide keyword arguments after a ``*args`` argument
   to a function call. ::
@@ -1532,13 +1532,13 @@ Some smaller changes made to the core Python language are:
     (1, 2, 3, 4, 5, 6) {'keyword': 13}
 
   Previously this would have been a syntax error.
-  (Contributed by Amaury Forgeot d'Arc; :issue:`3473`.)
+  (Contributed by Amaury Forgeot d'Arc; :gh:`47723`.)
 
 * A new builtin, ``next(iterator, [default])`` returns the next item
   from the specified iterator.  If the *default* argument is supplied,
   it will be returned if *iterator* has been exhausted; otherwise,
   the :exc:`StopIteration` exception will be raised.  (Backported
-  in :issue:`2719`.)
+  in :gh:`46971`.)
 
 * Tuples now have :meth:`~tuple.index` and :meth:`~tuple.count` methods
   matching the list type's :meth:`~list.index` and :meth:`~list.count` methods::
@@ -1606,14 +1606,14 @@ Some smaller changes made to the core Python language are:
   will now turn the string ``nan`` into an
   IEEE 754 Not A Number value, and ``+inf`` and ``-inf`` into
   positive or negative infinity.  This works on any platform with
-  IEEE 754 semantics.  (Contributed by Christian Heimes; :issue:`1635`.)
+  IEEE 754 semantics.  (Contributed by Christian Heimes; :gh:`45976`.)
 
   Other functions in the :mod:`math` module, :func:`~math.isinf` and
   :func:`~math.isnan`, return true if their floating-point argument is
-  infinite or Not A Number.  (:issue:`1640`)
+  infinite or Not A Number.  (:gh:`45981`)
 
   Conversion functions were added to convert floating-point numbers
-  into hexadecimal strings (:issue:`3008`).  These functions
+  into hexadecimal strings (:gh:`47258`).  These functions
   convert floats to and from a string representation without
   introducing rounding errors from the conversion between decimal and
   binary.  Floats have a :meth:`hex` method that returns a string
@@ -1632,7 +1632,7 @@ Some smaller changes made to the core Python language are:
 * A numerical nicety: when creating a complex number from two floats
   on systems that support signed zeros (-0 and +0), the
   :func:`complex` constructor will now preserve the sign
-  of the zero.  (Fixed by Mark T. Dickinson; :issue:`1507`.)
+  of the zero.  (Fixed by Mark T. Dickinson; :gh:`45848`.)
 
 * Classes that inherit a :meth:`~object.__hash__` method from a parent class
   can set ``__hash__ = None`` to indicate that the class isn't
@@ -1648,32 +1648,32 @@ Some smaller changes made to the core Python language are:
   assigning ``None`` was implemented as an override.  At the
   C level, extensions can set ``tp_hash`` to
   :c:func:`PyObject_HashNotImplemented`.
-  (Fixed by Nick Coghlan and Amaury Forgeot d'Arc; :issue:`2235`.)
+  (Fixed by Nick Coghlan and Amaury Forgeot d'Arc; :gh:`46488`.)
 
 * The :exc:`GeneratorExit` exception now subclasses
   :exc:`BaseException` instead of :exc:`Exception`.  This means
   that an exception handler that does ``except Exception:``
   will not inadvertently catch :exc:`GeneratorExit`.
-  (Contributed by Chad Austin; :issue:`1537`.)
+  (Contributed by Chad Austin; :gh:`45878`.)
 
 * Generator objects now have a :attr:`!gi_code` attribute that refers to
   the original code object backing the generator.
-  (Contributed by Collin Winter; :issue:`1473257`.)
+  (Contributed by Collin Winter; :gh:`43254`.)
 
 * The :func:`compile` built-in function now accepts keyword arguments
   as well as positional parameters.  (Contributed by Thomas Wouters;
-  :issue:`1444529`.)
+  :gh:`42990`.)
 
 * The :func:`complex` constructor now accepts strings containing
   parenthesized complex numbers, meaning that ``complex(repr(cplx))``
   will now round-trip values.  For example, ``complex('(3+4j)')``
-  now returns the value (3+4j).  (:issue:`1491866`)
+  now returns the value (3+4j).  (:gh:`43383`)
 
 * The string :meth:`~str.translate` method now accepts ``None`` as the
   translation table parameter, which is treated as the identity
   transformation.   This makes it easier to carry out operations
   that only delete characters.  (Contributed by Bengt Richter and
-  implemented by Raymond Hettinger; :issue:`1193128`.)
+  implemented by Raymond Hettinger; :gh:`41931`.)
 
 * The built-in :func:`dir` function now checks for a :meth:`~object.__dir__`
   method on the objects it receives.  This method must return a list
@@ -1681,7 +1681,7 @@ Some smaller changes made to the core Python language are:
   and lets the object control the value that :func:`dir` produces.
   Objects that have :meth:`~object.__getattr__` or :meth:`~object.__getattribute__`
   methods can use this to advertise pseudo-attributes they will honor.
-  (:issue:`1591665`)
+  (:gh:`44203`)
 
 * Instance method objects have new attributes for the object and function
   comprising the method; the new synonym for :attr:`!im_self` is
@@ -1703,7 +1703,7 @@ Optimizations
 * The :mod:`warnings` module has been rewritten in C.  This makes
   it possible to invoke warnings from the parser, and may also
   make the interpreter's startup faster.
-  (Contributed by Neal Norwitz and Brett Cannon; :issue:`1631171`.)
+  (Contributed by Neal Norwitz and Brett Cannon; :gh:`44434`.)
 
 * Type objects now have a cache of methods that can reduce
   the work required to find the correct method implementation
@@ -1713,7 +1713,7 @@ Optimizations
   so the cache should remain correct even in the face of Python's dynamic
   nature.
   (Original optimization implemented by Armin Rigo, updated for
-  Python 2.6 by Kevin Jacobs; :issue:`1700288`.)
+  Python 2.6 by Kevin Jacobs; :gh:`44842`.)
 
   By default, this change is only applied to types that are included with
   the Python core.  Extension modules may not necessarily be compatible with
@@ -1724,12 +1724,12 @@ Optimizations
   must not directly access and modify the ``tp_dict`` member of
   any of the types it implements.  Most modules don't do this,
   but it's impossible for the Python interpreter to determine that.
-  See :issue:`1878` for some discussion.)
+  See :gh:`46186` for some discussion.)
 
 * Function calls that use keyword arguments are significantly faster
   by doing a quick pointer comparison, usually saving the time of a
   full string comparison.  (Contributed by Raymond Hettinger, after an
-  initial implementation by Antoine Pitrou; :issue:`1819`.)
+  initial implementation by Antoine Pitrou; :gh:`46144`.)
 
 * All of the functions in the :mod:`struct` module have been rewritten in
   C, thanks to work at the Need For Speed sprint.
@@ -1798,7 +1798,7 @@ changes, or look through the Subversion logs for all the details.
 
 * The :mod:`!asyncore` and :mod:`!asynchat` modules are
   being actively maintained again, and a number of patches and bugfixes
-  were applied.  (Maintained by Josiah Carlson; see :issue:`1736190` for
+  were applied.  (Maintained by Josiah Carlson; see :gh:`45089` for
   one patch.)
 
 * The :mod:`!bsddb` module also has a new maintainer, Jesús Cea Avión, and the
@@ -1817,13 +1817,13 @@ changes, or look through the Subversion logs for all the details.
   of an HTTP POST request.  This makes it possible to use form actions
   with URLs that include query strings such as
   "/cgi-bin/add.py?category=1".  (Contributed by Alexandre Fiori and
-  Nubis; :issue:`1817`.)
+  Nubis; :gh:`46142`.)
 
   The :func:`~urllib.parse.parse_qs` and :func:`~urllib.parse.parse_qsl` functions
   have been relocated from the :mod:`!cgi` module to the :mod:`urlparse <urllib.parse>`
   module. The versions still available in the :mod:`!cgi` module will
   trigger :exc:`PendingDeprecationWarning` messages in 2.6
-  (:issue:`600362`).
+  (:gh:`37091`).
 
 * The :mod:`cmath` module underwent extensive revision,
   contributed by Mark Dickinson and Christian Heimes.
@@ -1847,7 +1847,7 @@ changes, or look through the Subversion logs for all the details.
   The revisions also improved the numerical soundness of the
   :mod:`cmath` module.  For all functions, the real and imaginary
   parts of the results are accurate to within a few units of least
-  precision (ulps) whenever possible.  See :issue:`1381` for the
+  precision (ulps) whenever possible.  See :gh:`45722` for the
   details.  The branch cuts for :func:`~cmath.asinh`, :func:`~cmath.atanh`, and
   :func:`~cmath.atan` have also been corrected.
 
@@ -1911,7 +1911,7 @@ changes, or look through the Subversion logs for all the details.
 * The :mod:`Cookie <http.cookies>` module's :class:`~http.cookies.Morsel` objects now support an
   :attr:`~http.cookies.Morsel.httponly` attribute.  In some browsers. cookies with this attribute
   set cannot be accessed or manipulated by JavaScript code.
-  (Contributed by Arvin Schnell; :issue:`1638033`.)
+  (Contributed by Arvin Schnell; :gh:`44486`.)
 
 * A new window method in the :mod:`curses` module,
   :meth:`~curses.window.chgat`, changes the display attributes for a certain number of
@@ -1931,7 +1931,7 @@ changes, or look through the Subversion logs for all the details.
 * The :mod:`datetime` module's :meth:`~datetime.datetime.strftime` methods now
   support a ``%f`` format code that expands to the number of microseconds in the
   object, zero-padded on
-  the left to six places.  (Contributed by Skip Montanaro; :issue:`1158`.)
+  the left to six places.  (Contributed by Skip Montanaro; :gh:`45499`.)
 
 * The :mod:`decimal` module was updated to version 1.66 of
   `the General Decimal Specification <https://speleotrove.com/decimal/decarith.html>`__.  New features
@@ -1963,13 +1963,13 @@ changes, or look through the Subversion logs for all the details.
   Also, the :class:`~ftplib.FTP` class's :meth:`~ftplib.FTP.storbinary` and
   :meth:`~ftplib.FTP.storlines` now take an optional *callback* parameter that
   will be called with each block of data after the data has been sent.
-  (Contributed by Phil Schwartz; :issue:`1221598`.)
+  (Contributed by Phil Schwartz; :gh:`42089`.)
 
 * The :func:`!reduce` built-in function is also available in the
   :mod:`functools` module.  In Python 3.0, the builtin has been
   dropped and :func:`~functools.reduce` is only available from :mod:`functools`;
   currently there are no plans to drop the builtin in the 2.x series.
-  (Patched by Christian Heimes; :issue:`1739906`.)
+  (Patched by Christian Heimes; :gh:`45115`.)
 
 * When possible, the :mod:`getpass` module will now use
   :file:`/dev/tty` to print a prompt message and read the password,
@@ -1979,7 +1979,7 @@ changes, or look through the Subversion logs for all the details.
 
 * The :func:`glob.glob` function can now return Unicode filenames if
   a Unicode path was used and Unicode filenames are matched within the
-  directory.  (:issue:`1001604`)
+  directory.  (:gh:`40668`)
 
 * A new function in the :mod:`heapq` module, ``merge(iter1, iter2, ...)``,
   takes any number of iterables returning data in sorted
@@ -2107,12 +2107,12 @@ changes, or look through the Subversion logs for all the details.
     (Contributed by Christian Heimes.)
 
   * :func:`~math.factorial` computes the factorial of a number.
-    (Contributed by Raymond Hettinger; :issue:`2138`.)
+    (Contributed by Raymond Hettinger; :gh:`46391`.)
 
   * :func:`~math.fsum` adds up the stream of numbers from an iterable,
     and is careful to avoid loss of precision through using partial sums.
     (Contributed by Jean Brouwers, Raymond Hettinger, and Mark Dickinson;
-    :issue:`2819`.)
+    :gh:`47068`.)
 
   * :func:`~math.acosh`, :func:`~math.asinh`
     and :func:`~math.atanh` compute the inverse hyperbolic functions.
@@ -2136,8 +2136,8 @@ changes, or look through the Subversion logs for all the details.
   platforms.  Where Annex 'F' of the C99 standard recommends signaling
   'divide-by-zero' or 'invalid', Python will raise :exc:`ValueError`.
   Where Annex 'F' of the C99 standard recommends signaling 'overflow',
-  Python will raise :exc:`OverflowError`.  (See :issue:`711019` and
-  :issue:`1640`.)
+  Python will raise :exc:`OverflowError`.  (See :gh:`38226` and
+  :gh:`45981`.)
 
   (Contributed by Christian Heimes and Mark Dickinson.)
 
@@ -2189,45 +2189,45 @@ changes, or look through the Subversion logs for all the details.
   ``os.closerange(low, high)`` efficiently closes all file descriptors
   from *low* to *high*, ignoring any errors and not including *high* itself.
   This function is now used by the :mod:`subprocess` module to make starting
-  processes faster.  (Contributed by Georg Brandl; :issue:`1663329`.)
+  processes faster.  (Contributed by Georg Brandl; :gh:`44595`.)
 
 * The ``os.environ`` object's :meth:`!clear` method will now unset the
   environment variables using :func:`os.unsetenv` in addition to clearing
-  the object's keys.  (Contributed by Martin Horcicka; :issue:`1181`.)
+  the object's keys.  (Contributed by Martin Horcicka; :gh:`45522`.)
 
 * The :func:`os.walk` function now has a ``followlinks`` parameter. If
   set to True, it will follow symlinks pointing to directories and
   visit the directory's contents.  For backward compatibility, the
   parameter's default value is false.  Note that the function can fall
   into an infinite recursion if there's a symlink that points to a
-  parent directory.  (:issue:`1273829`)
+  parent directory.  (:gh:`42306`)
 
 * In the :mod:`os.path` module, the :func:`~os.path.splitext` function
   has been changed to not split on leading period characters.
   This produces better results when operating on Unix's dot-files.
   For example, ``os.path.splitext('.ipython')``
   now returns ``('.ipython', '')`` instead of ``('', '.ipython')``.
-  (:issue:`1115886`)
+  (:gh:`41522`)
 
   A new function, ``os.path.relpath(path, start='.')``, returns a relative path
   from the ``start`` path, if it's supplied, or from the current
   working directory to the destination ``path``.  (Contributed by
-  Richard Barran; :issue:`1339796`.)
+  Richard Barran; :gh:`42530`.)
 
   On Windows, :func:`os.path.expandvars` will now expand environment variables
   given in the form "%var%", and "~user" will be expanded into the
   user's home directory path.  (Contributed by Josiah Carlson;
-  :issue:`957650`.)
+  :gh:`40279`.)
 
 * The Python debugger provided by the :mod:`pdb` module
   gained a new command: "run" restarts the Python program being debugged
   and can optionally take new command-line arguments for the program.
-  (Contributed by Rocky Bernstein; :issue:`1393667`.)
+  (Contributed by Rocky Bernstein; :gh:`42741`.)
 
 * The :func:`pdb.post_mortem` function, used to begin debugging a
   traceback, will now use the traceback returned by :func:`sys.exc_info`
   if no traceback is supplied.   (Contributed by Facundo Batista;
-  :issue:`1106316`.)
+  :gh:`41471`.)
 
 * The :mod:`pickletools` module now has an :func:`~pickletools.optimize` function
   that takes a string containing a pickle and removes some unused
@@ -2249,12 +2249,12 @@ changes, or look through the Subversion logs for all the details.
           +-- StandardError
      ...
 
-  (Contributed by Paul Moore; :issue:`2439`.)
+  (Contributed by Paul Moore; :gh:`46691`.)
 
 * The :mod:`!pyexpat` module's :class:`!Parser` objects now allow setting
   their :attr:`!buffer_size` attribute to change the size of the buffer
   used to hold character data.
-  (Contributed by Achim Gaedke; :issue:`1137`.)
+  (Contributed by Achim Gaedke; :gh:`45478`.)
 
 * The :mod:`queue` module now provides queue variants that retrieve entries
   in different orders.  The :class:`~queue.PriorityQueue` class stores
@@ -2268,36 +2268,36 @@ changes, or look through the Subversion logs for all the details.
   system, and vice versa.  Unfortunately, this change also means
   that Python 2.6's :class:`~random.Random` objects can't be unpickled correctly
   on earlier versions of Python.
-  (Contributed by Shawn Ligocki; :issue:`1727780`.)
+  (Contributed by Shawn Ligocki; :gh:`45014`.)
 
   The new ``triangular(low, high, mode)`` function returns random
   numbers following a triangular distribution.   The returned values
   are between *low* and *high*, not including *high* itself, and
   with *mode* as the most frequently occurring value
   in the distribution.  (Contributed by Wladmir van der Laan and
-  Raymond Hettinger; :issue:`1681432`.)
+  Raymond Hettinger; :gh:`44724`.)
 
 * Long regular expression searches carried out by the  :mod:`re`
   module will check for signals being delivered, so
   time-consuming searches can now be interrupted.
-  (Contributed by Josh Hoyt and Ralf Schmitt; :issue:`846388`.)
+  (Contributed by Josh Hoyt and Ralf Schmitt; :gh:`39573`.)
 
   The regular expression module is implemented by compiling bytecodes
   for a tiny regex-specific virtual machine.  Untrusted code
   could create malicious strings of bytecode directly and cause crashes,
   so Python 2.6 includes a verifier for the regex bytecode.
   (Contributed by Guido van Rossum from work for Google App Engine;
-  :issue:`3487`.)
+  :gh:`47737`.)
 
 * The :mod:`rlcompleter` module's :meth:`~rlcompleter.Completer.complete` method
   will now ignore exceptions triggered while evaluating a name.
-  (Fixed by Lorenz Quack; :issue:`2250`.)
+  (Fixed by Lorenz Quack; :gh:`46503`.)
 
 * The :mod:`sched` module's :class:`~sched.scheduler` instances now
   have a read-only :attr:`queue` attribute that returns the
   contents of the scheduler's queue, represented as a list of
   named tuples with the fields ``(time, priority, action, argument)``.
-  (Contributed by Raymond Hettinger; :issue:`1861`.)
+  (Contributed by Raymond Hettinger; :gh:`46169`.)
 
 * The :mod:`select` module now has wrapper functions
   for the Linux :c:func:`!epoll` and BSD :c:func:`!kqueue` system calls.
@@ -2305,7 +2305,7 @@ changes, or look through the Subversion logs for all the details.
   objects; ``pollobj.modify(fd, eventmask)`` takes a file descriptor
   or file object and an event mask, modifying the recorded event mask
   for that file.
-  (Contributed by Christian Heimes; :issue:`1657`.)
+  (Contributed by Christian Heimes; :gh:`45998`.)
 
 * The :func:`shutil.copytree` function now has an optional *ignore* argument
   that takes a callable object.  This callable will receive each directory path
@@ -2323,7 +2323,7 @@ changes, or look through the Subversion logs for all the details.
       shutil.copytree('Doc/library', '/tmp/library',
                       ignore=shutil.ignore_patterns('*~', '.svn'))
 
-  (Contributed by Tarek Ziadé; :issue:`2663`.)
+  (Contributed by Tarek Ziadé; :gh:`46915`.)
 
 * Integrating signal handling with GUI handling event loops
   like those used by Tkinter or GTk+ has long been a problem; most
@@ -2343,7 +2343,7 @@ changes, or look through the Subversion logs for all the details.
   On receiving a signal, a byte will be written and the main event loop
   will be woken up, avoiding the need to poll.
 
-  (Contributed by Adam Olsen; :issue:`1583`.)
+  (Contributed by Adam Olsen; :gh:`45924`.)
 
   The :func:`~signal.siginterrupt` function is now available from Python code,
   and allows changing whether signals can interrupt system calls or not.
@@ -2354,7 +2354,7 @@ changes, or look through the Subversion logs for all the details.
   allows setting interval timers that will cause a signal to be
   delivered to the process after a specified time, measured in
   wall-clock time, consumed process time, or combined process+system
-  time.  (Contributed by Guilherme Polo; :issue:`2240`.)
+  time.  (Contributed by Guilherme Polo; :gh:`46493`.)
 
 * The :mod:`smtplib` module now supports SMTP over SSL thanks to the
   addition of the :class:`~smtplib.SMTP_SSL` class. This class supports an
@@ -2367,17 +2367,17 @@ changes, or look through the Subversion logs for all the details.
   An implementation of the LMTP protocol (:rfc:`2033`) was also added
   to the module.  LMTP is used in place of SMTP when transferring
   e-mail between agents that don't manage a mail queue.  (LMTP
-  implemented by Leif Hedstrom; :issue:`957003`.)
+  implemented by Leif Hedstrom; :gh:`40270`.)
 
   :meth:`smtplib.SMTP.starttls` now complies with :rfc:`3207` and forgets any
   knowledge obtained from the server not obtained from the TLS
   negotiation itself.  (Patch contributed by Bill Fenner;
-  :issue:`829951`.)
+  :gh:`39456`.)
 
 * The :mod:`socket` module now supports TIPC (https://tipc.sourceforge.net/),
   a high-performance non-IP-based protocol designed for use in clustered
   environments.  TIPC addresses are 4- or 5-tuples.
-  (Contributed by Alberto Bertogli; :issue:`1646`.)
+  (Contributed by Alberto Bertogli; :gh:`45987`.)
 
   A new function, :func:`~socket.create_connection`, takes an address and
   connects to it using an optional timeout value, returning the
@@ -2394,7 +2394,7 @@ changes, or look through the Subversion logs for all the details.
   now takes an optional poll interval measured in seconds,
   controlling how often the server will check for a shutdown request.
   (Contributed by Pedro Werneck and Jeffrey Yasskin;
-  :issue:`742598`, :issue:`1193577`.)
+  :gh:`38542`, :gh:`41934`.)
 
 * The :mod:`sqlite3` module, maintained by Gerhard Häring,
   has been updated from version 2.3.2 in Python 2.5 to
@@ -2417,7 +2417,7 @@ changes, or look through the Subversion logs for all the details.
   object include :attr:`~sys.float_info.mant_dig` (number of digits in the mantissa),
   :attr:`~sys.float_info.epsilon` (smallest difference between 1.0 and the next
   largest value representable), and several others.  (Contributed by
-  Christian Heimes; :issue:`1534`.)
+  Christian Heimes; :gh:`45875`.)
 
   Another new variable, :data:`~sys.dont_write_bytecode`, controls whether Python
   writes any :file:`.pyc` or :file:`.pyo` files on importing a module.
@@ -2443,11 +2443,11 @@ changes, or look through the Subversion logs for all the details.
   objects return correct results; third-party extensions may not,
   but can define a :meth:`!__sizeof__` method to return the
   object's size.
-  (Contributed by Robert Schuppenies; :issue:`2898`.)
+  (Contributed by Robert Schuppenies; :gh:`47147`.)
 
   It's now possible to determine the current profiler and tracer functions
   by calling :func:`sys.getprofile` and :func:`sys.gettrace`.
-  (Contributed by Georg Brandl; :issue:`1648`.)
+  (Contributed by Georg Brandl; :gh:`45989`.)
 
 * The :mod:`tarfile` module now supports POSIX.1-2001 (pax) tarfiles in
   addition to the POSIX.1-1988 (ustar) and GNU tar formats that were
@@ -2482,7 +2482,7 @@ changes, or look through the Subversion logs for all the details.
 * The :class:`tempfile.NamedTemporaryFile` class usually deletes
   the temporary file it created when the file is closed.  This
   behaviour can now be changed by passing ``delete=False`` to the
-  constructor.  (Contributed by Damien Miller; :issue:`1537850`.)
+  constructor.  (Contributed by Damien Miller; :gh:`43804`.)
 
   A new class, :class:`~tempfile.SpooledTemporaryFile`, behaves like
   a temporary file but stores its data in memory until a maximum size is
@@ -2493,7 +2493,7 @@ changes, or look through the Subversion logs for all the details.
   :class:`~tempfile.SpooledTemporaryFile` classes
   both work as context managers, so you can write
   ``with tempfile.NamedTemporaryFile() as tmp: ...``.
-  (Contributed by Alexander Belopolsky; :issue:`2021`.)
+  (Contributed by Alexander Belopolsky; :gh:`46305`.)
 
 * The :mod:`test.test_support <test.support>` module gained a number
   of context managers useful for writing tests.
@@ -2514,7 +2514,7 @@ changes, or look through the Subversion logs for all the details.
 
   Finally, :func:`~test.support.warnings_helper.check_warnings` resets the
   :mod:`warnings` module's warning filters and returns an object that will record
-  all warning messages triggered (:issue:`3781`)::
+  all warning messages triggered (:gh:`48031`)::
 
       with test_support.check_warnings() as wrec:
           warnings.simplefilter("always")
@@ -2543,7 +2543,7 @@ changes, or look through the Subversion logs for all the details.
        whitespace.
     >>>
 
-  (Contributed by Dwayne Bailey; :issue:`1581073`.)
+  (Contributed by Dwayne Bailey; :gh:`44149`.)
 
 * The :mod:`threading` module API is being changed to use properties
   such as :attr:`~threading.Thread.daemon` instead of :meth:`!setDaemon` and
@@ -2559,7 +2559,7 @@ changes, or look through the Subversion logs for all the details.
   The :mod:`threading` module's :class:`~threading.Thread` objects
   gained an :attr:`~threading.Thread.ident` property that returns the thread's
   identifier, a nonzero integer.  (Contributed by Gregory P. Smith;
-  :issue:`2871`.)
+  :gh:`47120`.)
 
 * The :mod:`timeit` module now accepts callables as well as strings
   for the statement being timed and for the setup code.
@@ -2568,12 +2568,12 @@ changes, or look through the Subversion logs for all the details.
   ``repeat(stmt, setup, timer, repeat, number)`` and
   ``timeit(stmt, setup, timer, number)`` create an instance and call
   the corresponding method. (Contributed by Erik Demaine;
-  :issue:`1533909`.)
+  :gh:`43768`.)
 
 * The :mod:`tkinter` module now accepts lists and tuples for options,
   separating the elements by spaces before passing the resulting value to
   Tcl/Tk.
-  (Contributed by Guilherme Polo; :issue:`2906`.)
+  (Contributed by Guilherme Polo; :gh:`47155`.)
 
 * The :mod:`turtle` module for turtle graphics was greatly enhanced by
   Gregor Lingl.  New features in the module include:
@@ -2591,7 +2591,7 @@ changes, or look through the Subversion logs for all the details.
   * The module's docstrings can be replaced by new docstrings that have been
     translated into another language.
 
-  (:issue:`1513695`)
+  (:gh:`43565`)
 
 * An optional ``timeout`` parameter was added to the
   :func:`urllib.urlopen <urllib.request.urlopen>` function and the
@@ -2610,17 +2610,17 @@ changes, or look through the Subversion logs for all the details.
 
 * The Unicode database provided by the :mod:`unicodedata` module
   has been updated to version 5.1.0.  (Updated by
-  Martin von Löwis; :issue:`3811`.)
+  Martin von Löwis; :gh:`48061`.)
 
 * The :mod:`warnings` module's :func:`~warnings.formatwarning` and
   :func:`~warnings.showwarning`
   gained an optional *line* argument that can be used to supply the
-  line of source code.  (Added as part of :issue:`1631171`, which re-implemented
+  line of source code.  (Added as part of :gh:`44434`, which re-implemented
   part of the :mod:`warnings` module in C code.)
 
   A new function, :func:`~warnings.catch_warnings`, is a context manager
   intended for testing purposes that lets you temporarily modify the
-  warning filters and then restore their original values (:issue:`3781`).
+  warning filters and then restore their original values (:gh:`48031`).
 
 * The XML-RPC :class:`~xmlrpc.server.SimpleXMLRPCServer` and
   :class:`~xmlrpc.server.DocXMLRPCServer` classes can now be prevented from
@@ -2630,7 +2630,7 @@ changes, or look through the Subversion logs for all the details.
   before calling the :meth:`~socketserver.BaseServer.server_bind` and
   :meth:`~socketserver.BaseServer.server_activate` methods to open the socket
   and begin listening for connections. (Contributed by Peter Parente;
-  :issue:`1599845`.)
+  :gh:`44256`.)
 
   :class:`~xmlrpc.server.SimpleXMLRPCServer` also has a :attr:`!_send_traceback_header`
   attribute; if true, the exception and formatted traceback are returned
@@ -2645,10 +2645,10 @@ changes, or look through the Subversion logs for all the details.
   :class:`xmlrpclib.DateTime <xmlrpc.client.DateTime>` type; the conversion semantics were
   not necessarily correct for all applications.  Code using
   :mod:`!xmlrpclib` should convert :class:`~datetime.date` and :class:`~datetime.time`
-  instances. (:issue:`1330538`)  The code can also handle
-  dates before 1900 (contributed by Ralf Schmitt; :issue:`2014`)
+  instances. (:gh:`42498`)  The code can also handle
+  dates before 1900 (contributed by Ralf Schmitt; :gh:`46298`)
   and 64-bit integers represented by using ``<i8>`` in XML-RPC responses
-  (contributed by Riku Lindblad; :issue:`2985`).
+  (contributed by Riku Lindblad; :gh:`47234`).
 
 * The :mod:`zipfile` module's :class:`~zipfile.ZipFile` class now has
   :meth:`~zipfile.ZipFile.extract` and :meth:`~zipfile.ZipFile.extractall`
@@ -2665,16 +2665,16 @@ changes, or look through the Subversion logs for all the details.
     # Unpack all the files in the archive.
     z.extractall()
 
-  (Contributed by Alan McIntyre; :issue:`467924`.)
+  (Contributed by Alan McIntyre; :gh:`35279`.)
 
   The :meth:`~zipfile.ZipFile.open`, :meth:`~zipfile.ZipFile.read` and
   :meth:`~zipfile.ZipFile.extract` methods can now
   take either a filename or a :class:`~zipfile.ZipInfo` object.  This is useful when an
   archive accidentally contains a duplicated filename.
-  (Contributed by Graham Horler; :issue:`1775025`.)
+  (Contributed by Graham Horler; :gh:`45317`.)
 
   Finally, :mod:`zipfile` now supports using Unicode filenames
-  for archived files.  (Contributed by Alexey Borzenkov; :issue:`1734346`.)
+  for archived files.  (Contributed by Alexey Borzenkov; :gh:`45077`.)
 
 .. ======================================================================
 .. whole new modules get described in subsections here
@@ -2862,7 +2862,7 @@ Thomas Heller continued to maintain and enhance the
 
 :mod:`ctypes` now supports a :class:`~ctypes.c_bool` datatype
 that represents the C99 ``bool`` type.  (Contributed by David Remahl;
-:issue:`1649190`.)
+:gh:`44534`.)
 
 The :mod:`ctypes` string, buffer and array types have improved
 support for extended slicing syntax,
@@ -2880,7 +2880,7 @@ while :meth:`~ctypes._CData.from_buffer` will share the same memory area.
 
 A new calling convention tells :mod:`ctypes` to clear the ``errno`` or
 Win32 LastError variables at the outset of each wrapped call.
-(Implemented by Thomas Heller; :issue:`1798`.)
+(Implemented by Thomas Heller; :gh:`46131`.)
 
 You can now retrieve the Unix ``errno`` variable after a function
 call.  When creating a wrapped function, you can supply
@@ -3079,19 +3079,19 @@ Changes to Python's build process and to the C API include:
   ``"mant_dig"`` (number of digits in the mantissa), ``"epsilon"``
   (smallest difference between 1.0 and the next largest value
   representable), and several others.
-  (Contributed by Christian Heimes; :issue:`1534`.)
+  (Contributed by Christian Heimes; :gh:`45875`.)
 
 * C functions and methods that use
   :c:func:`PyComplex_AsCComplex` will now accept arguments that
   have a :meth:`~object.__complex__` method.  In particular, the functions in the
   :mod:`cmath` module will now accept objects with this method.
   This is a backport of a Python 3.0 change.
-  (Contributed by Mark Dickinson; :issue:`1675423`.)
+  (Contributed by Mark Dickinson; :gh:`44670`.)
 
 * Python's C API now includes two functions for case-insensitive string
   comparisons, ``PyOS_stricmp(char*, char*)``
   and ``PyOS_strnicmp(char*, char*, Py_ssize_t)``.
-  (Contributed by Christian Heimes; :issue:`1635`.)
+  (Contributed by Christian Heimes; :gh:`45976`.)
 
 * Many C extensions define their own little macro for adding
   integers and strings to the module's dictionary in the
@@ -3107,11 +3107,11 @@ Changes to Python's build process and to the C API include:
   :c:macro:`!Py_Refcnt()` became :c:macro:`Py_REFCNT()`.
   The mixed-case macros are still available
   in Python 2.6 for backward compatibility.
-  (:issue:`1629`)
+  (:gh:`45970`)
 
 * Distutils now places C extensions it builds in a
   different directory when running on a debug version of Python.
-  (Contributed by Collin Winter; :issue:`1530959`.)
+  (Contributed by Collin Winter; :gh:`43743`.)
 
 * Several basic data types, such as integers and strings, maintain
   internal free lists of objects that can be re-used.  The data
@@ -3158,7 +3158,7 @@ Port-Specific Changes: Windows
 
 * :func:`os.path.expandvars` will now expand environment variables in
   the form "%var%", and "~user" will be expanded into the user's home
-  directory path.  (Contributed by Josiah Carlson; :issue:`957650`.)
+  directory path.  (Contributed by Josiah Carlson; :gh:`40279`.)
 
 * The :mod:`socket` module's socket objects now have an
   :meth:`~socket.socket.ioctl` method that provides a limited interface to the
@@ -3175,12 +3175,12 @@ Port-Specific Changes: Windows
   exposing the :func:`~winreg.DisableReflectionKey`, :func:`~winreg.EnableReflectionKey`,
   and :func:`~winreg.QueryReflectionKey` functions, which enable and disable
   registry reflection for 32-bit processes running on 64-bit systems.
-  (:issue:`1753245`)
+  (:gh:`45189`)
 
 * The :mod:`!msilib` module's :class:`!Record` object
   gained :meth:`!GetInteger` and :meth:`!GetString` methods that
   return field values as an integer or a string.
-  (Contributed by Floris Bruynooghe; :issue:`2125`.)
+  (Contributed by Floris Bruynooghe; :gh:`46378`.)
 
 .. ======================================================================
 
@@ -3194,7 +3194,7 @@ Port-Specific Changes: Mac OS X
 
 * The :mod:`!macfs` module has been removed.  This in turn required the
   :func:`!macostools.touched` function to be removed because it depended on the
-  :mod:`!macfs` module.  (:issue:`1490190`)
+  :mod:`!macfs` module.  (:gh:`43370`)
 
 * Many other Mac OS modules have been deprecated and will be removed in
   Python 3.0:
@@ -3293,7 +3293,7 @@ that may require changes to your code:
   allowed and will result in a :exc:`TypeError`.  This will affect
   :meth:`!__init__` methods that end up calling the corresponding
   method on :class:`object` (perhaps through using :func:`super`).
-  See :issue:`1683368` for discussion.
+  See :gh:`44742` for discussion.
 
 * The :class:`~decimal.Decimal` constructor now accepts leading and trailing
   whitespace when passed a string.  Previously it would raise an
@@ -3319,14 +3319,14 @@ that may require changes to your code:
 * The :mod:`socket` module exception :exc:`socket.error` now inherits
   from :exc:`IOError`.  Previously it wasn't a subclass of
   :exc:`!StandardError` but now it is, through :exc:`IOError`.
-  (Implemented by Gregory P. Smith; :issue:`1706815`.)
+  (Implemented by Gregory P. Smith; :gh:`44892`.)
 
 * The :mod:`xmlrpclib <xmlrpc.client>` module no longer automatically converts
   :class:`datetime.date` and :class:`datetime.time` to the
   :class:`xmlrpclib.DateTime <xmlrpc.client.DateTime>` type; the conversion semantics were
   not necessarily correct for all applications.  Code using
   :mod:`!xmlrpclib` should convert :class:`~datetime.date` and :class:`~datetime.time`
-  instances. (:issue:`1330538`)
+  instances. (:gh:`42498`)
 
 * (3.0-warning mode) The :class:`Exception` class now warns
   when accessed using slicing or index access; having

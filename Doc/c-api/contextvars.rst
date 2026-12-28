@@ -23,7 +23,7 @@ Context Variables Objects
          // in 3.7.1+:
          PyObject *PyContext_New(void);
 
-      See :issue:`34762` for more details.
+      See :gh:`78943` for more details.
 
 
 This section details the public C API for the :mod:`contextvars` module.

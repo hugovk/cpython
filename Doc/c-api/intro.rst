@@ -450,7 +450,7 @@ to the C language.
 
    Disable inlining on a function. For example, it reduces the C stack
    consumption: useful on LTO+PGO builds which heavily inline code (see
-   :issue:`33720`).
+   :gh:`77901`).
 
    Corresponds to the ``noinline`` attribute/specification on GCC and MSVC.
 

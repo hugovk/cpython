@@ -552,7 +552,7 @@ Starting from Python 3.8, all functions involving a file copy
 (:func:`copyfile`, :func:`~shutil.copy`, :func:`copy2`,
 :func:`copytree`, and :func:`move`) may use
 platform-specific "fast-copy" syscalls in order to copy the file more
-efficiently (see :issue:`33671`).
+efficiently (see :gh:`77852`).
 "fast-copy" means that the copying operation occurs within the kernel, avoiding
 the use of userspace buffers in Python as in "``outfd.write(infd.read())``".
 

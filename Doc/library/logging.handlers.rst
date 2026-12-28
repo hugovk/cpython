@@ -115,7 +115,7 @@ sends logging output to a disk file.  It inherits the output functionality from
       Outputs the record to the file.
 
       Note that if the file was closed due to logging shutdown at exit and the file
-      mode is 'w', the record will not be emitted (see :issue:`42378`).
+      mode is 'w', the record will not be emitted (see :gh:`86544`).
 
 
 .. _null-handler:
@@ -688,7 +688,7 @@ supports sending logging messages to a remote or local Unix syslog.
       information is present, it is *not* sent to the server.
 
       .. versionchanged:: 3.2.1
-         (See: :issue:`12168`.) In earlier versions, the message sent to the
+         (See: :gh:`56377`.) In earlier versions, the message sent to the
          syslog daemons was always terminated with a NUL byte, because early
          versions of these daemons expected a NUL terminated message - even
          though it's not in the relevant specification (:rfc:`5424`). More recent
@@ -704,7 +704,7 @@ supports sending logging messages to a remote or local Unix syslog.
          in order for that instance to *not* append the NUL terminator.
 
       .. versionchanged:: 3.3
-         (See: :issue:`12419`.) In earlier versions, there was no facility for
+         (See: :gh:`56628`.) In earlier versions, there was no facility for
          an "ident" or "tag" prefix to identify the source of the message. This
          can now be specified using a class-level attribute, defaulting to
          ``""`` to preserve existing behaviour, but which can be overridden on

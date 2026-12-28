@@ -1273,7 +1273,7 @@ functions.
 
    .. versionchanged:: 3.7
       The *level* parameter was defaulted to level ``CRITICAL``. See
-      :issue:`28524` for more information about this change.
+      :gh:`72710` for more information about this change.
 
 .. function:: addLevelName(level, levelName)
 

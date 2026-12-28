@@ -2927,7 +2927,7 @@ New features in the C API
 
 * Add support for a new ``p`` format unit in :c:func:`Py_BuildValue`
   that produces a Python :class:`bool` object from a C integer.
-  (Contributed by Pablo Galindo in :issue:`45325`.)
+  (Contributed by Pablo Galindo in :gh:`89488`.)
 
 * Add :c:func:`PyUnstable_IsImmortal` for determining if
   an object is :term:`immortal`, for debugging purposes.

@@ -1922,7 +1922,7 @@ In Boolean contexts, a :class:`.time` object is always considered to be true.
 .. versionchanged:: 3.5
    Before Python 3.5, a :class:`.time` object was considered to be false if it
    represented midnight in UTC. This behavior was considered obscure and
-   error-prone and has been removed in Python 3.5. See :issue:`13936` for more
+   error-prone and has been removed in Python 3.5. See :gh:`58144` for more
    information.
 
 

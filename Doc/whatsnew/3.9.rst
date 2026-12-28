@@ -156,7 +156,7 @@ Example::
   {'key2': 'value2 from x', 'key3': 'value3 from y', 'key1': 'value1 from x'}
 
 See :pep:`584` for a full description.
-(Contributed by Brandt Bucher in :issue:`36144`.)
+(Contributed by Brandt Bucher in :gh:`80325`.)
 
 New String Methods to Remove Prefixes and Suffixes
 --------------------------------------------------
@@ -166,7 +166,7 @@ New String Methods to Remove Prefixes and Suffixes
 to easily remove an unneeded prefix or a suffix from a string. Corresponding
 ``bytes``, ``bytearray``, and ``collections.UserString`` methods have also been
 added. See :pep:`616` for a full description. (Contributed by Dennis Sweeney in
-:issue:`39939`.)
+:gh:`84120`.)
 
 Type Hinting Generics in Standard Collections
 ---------------------------------------------
@@ -186,7 +186,7 @@ Example:
            print("Hello", name)
 
 See :pep:`585` for more details.  (Contributed by Guido van Rossum,
-Ethan Smith, and Batuhan Taşkaya in :issue:`39481`.)
+Ethan Smith, and Batuhan Taşkaya in :gh:`83662`.)
 
 New Parser
 ----------
@@ -209,7 +209,7 @@ back to the LL(1) parser using a command line switch (``-X
 oldparser``) or an environment variable (``PYTHONOLDPARSER=1``).
 
 See :pep:`617` for more details.  (Contributed by Guido van Rossum,
-Pablo Galindo and Lysandros Nikolaou in :issue:`40334`.)
+Pablo Galindo and Lysandros Nikolaou in :gh:`84514`.)
 
 
 Other Language Changes
@@ -218,7 +218,7 @@ Other Language Changes
 * :func:`__import__` now raises :exc:`ImportError` instead of
   :exc:`ValueError`, which used to occur when a relative import went past
   its top-level package.
-  (Contributed by Ngalim Siregar in :issue:`37444`.)
+  (Contributed by Ngalim Siregar in :gh:`81625`.)
 
 * Python now gets the absolute path of the script filename specified on
   the command line (ex: ``python3 script.py``): the ``__file__`` attribute of
@@ -226,7 +226,7 @@ Other Language Changes
   path. These paths now remain valid after the current directory is changed
   by :func:`os.chdir`. As a side effect, the traceback also displays the
   absolute path for :mod:`__main__` module frames in this case.
-  (Contributed by Victor Stinner in :issue:`20443`.)
+  (Contributed by Victor Stinner in :gh:`64642`.)
 
 * In the :ref:`Python Development Mode <devmode>` and in :ref:`debug build <debug-build>`, the
   *encoding* and *errors* arguments are now checked for string encoding and
@@ -236,37 +236,37 @@ Other Language Changes
   By default, for best performance, the *errors* argument is only checked at
   the first encoding/decoding error and the *encoding* argument is sometimes
   ignored for empty strings.
-  (Contributed by Victor Stinner in :issue:`37388`.)
+  (Contributed by Victor Stinner in :gh:`81569`.)
 
 * ``"".replace("", s, n)`` now returns ``s`` instead of an empty string for
   all non-zero ``n``.  It is now consistent with ``"".replace("", s)``.
   There are similar changes for :class:`bytes` and :class:`bytearray` objects.
-  (Contributed by Serhiy Storchaka in :issue:`28029`.)
+  (Contributed by Serhiy Storchaka in :gh:`72216`.)
 
 * Any valid expression can now be used as a :term:`decorator`.  Previously, the
   grammar was much more restrictive.  See :pep:`614` for details.
-  (Contributed by Brandt Bucher in :issue:`39702`.)
+  (Contributed by Brandt Bucher in :gh:`83883`.)
 
 * Improved help for the :mod:`typing` module. Docstrings are now shown for
   all special forms and special generic aliases (like ``Union`` and ``List``).
   Using :func:`help` with generic alias like ``List[int]`` will show the help
   for the correspondent concrete type (``list`` in this case).
-  (Contributed by Serhiy Storchaka in :issue:`40257`.)
+  (Contributed by Serhiy Storchaka in :gh:`84438`.)
 
 * Parallel running of :meth:`~agen.aclose` / :meth:`~agen.asend` /
   :meth:`~agen.athrow` is now prohibited, and ``ag_running`` now reflects
   the actual running status of the async generator.
-  (Contributed by Yury Selivanov in :issue:`30773`.)
+  (Contributed by Yury Selivanov in :gh:`74956`.)
 
 * Unexpected errors in calling the ``__iter__`` method are no longer masked by
   ``TypeError`` in the :keyword:`in` operator and functions
   :func:`~operator.contains`, :func:`~operator.indexOf` and
   :func:`~operator.countOf` of the :mod:`operator` module.
-  (Contributed by Serhiy Storchaka in :issue:`40824`.)
+  (Contributed by Serhiy Storchaka in :gh:`85001`.)
 
 * Unparenthesized lambda expressions can no longer be the expression part in an
-  ``if`` clause in comprehensions and generator expressions. See :issue:`41848`
-  and :issue:`43755` for details.
+  ``if`` clause in comprehensions and generator expressions. See :gh:`86014`
+  and :gh:`87921` for details.
 
 
 New Modules
@@ -315,7 +315,7 @@ graphlib
 A new module, :mod:`graphlib`, was added that contains the
 :class:`graphlib.TopologicalSorter` class to offer functionality to perform
 topological sorting of graphs. (Contributed by Pablo Galindo, Tim Peters and
-Larry Hastings in :issue:`17005`.)
+Larry Hastings in :gh:`61207`.)
 
 
 Improved Modules
@@ -326,15 +326,15 @@ ast
 
 Added the *indent* option to :func:`~ast.dump` which allows it to produce a
 multiline indented output.
-(Contributed by Serhiy Storchaka in :issue:`37995`.)
+(Contributed by Serhiy Storchaka in :gh:`82176`.)
 
 Added :func:`ast.unparse` as a function in the :mod:`ast` module that can
 be used to unparse an :class:`ast.AST` object and produce a string with code
 that would produce an equivalent :class:`ast.AST` object when parsed.
-(Contributed by Pablo Galindo and Batuhan Taskaya in :issue:`38870`.)
+(Contributed by Pablo Galindo and Batuhan Taskaya in :gh:`83051`.)
 
 Added docstrings to AST nodes that contains the ASDL signature used to
-construct that node. (Contributed by Batuhan Taskaya in :issue:`39638`.)
+construct that node. (Contributed by Batuhan Taskaya in :gh:`83819`.)
 
 asyncio
 -------
@@ -344,41 +344,41 @@ Due to significant security concerns, the *reuse_address* parameter of
 because of the behavior of the socket option ``SO_REUSEADDR`` in UDP. For more
 details, see the documentation for ``loop.create_datagram_endpoint()``.
 (Contributed by Kyle Stanley, Antoine Pitrou, and Yury Selivanov in
-:issue:`37228`.)
+:gh:`81409`.)
 
 Added a new :term:`coroutine` :meth:`~asyncio.loop.shutdown_default_executor`
 that schedules a shutdown for the default executor that waits on the
 :class:`~concurrent.futures.ThreadPoolExecutor` to finish closing. Also,
 :func:`asyncio.run` has been updated to use the new :term:`coroutine`.
-(Contributed by Kyle Stanley in :issue:`34037`.)
+(Contributed by Kyle Stanley in :gh:`78218`.)
 
 Added :class:`!asyncio.PidfdChildWatcher`, a Linux-specific child watcher
-implementation that polls process file descriptors. (:issue:`38692`)
+implementation that polls process file descriptors. (:gh:`82873`)
 
 Added a new :term:`coroutine` :func:`asyncio.to_thread`. It is mainly used for
 running IO-bound functions in a separate thread to avoid blocking the event
 loop, and essentially works as a high-level version of
 :meth:`~asyncio.loop.run_in_executor` that can directly take keyword arguments.
-(Contributed by Kyle Stanley and Yury Selivanov in :issue:`32309`.)
+(Contributed by Kyle Stanley and Yury Selivanov in :gh:`76490`.)
 
 When cancelling the task due to a timeout, :meth:`asyncio.wait_for` will now
 wait until the cancellation is complete also in the case when *timeout* is
 <= 0, like it does with positive timeouts.
-(Contributed by Elvis Pranskevichus in :issue:`32751`.)
+(Contributed by Elvis Pranskevichus in :gh:`76932`.)
 
 :mod:`asyncio` now raises :exc:`TypeError` when calling incompatible
 methods with an :class:`ssl.SSLSocket` socket.
-(Contributed by Ido Michael in :issue:`37404`.)
+(Contributed by Ido Michael in :gh:`81585`.)
 
 compileall
 ----------
 
 Added new possibility to use hardlinks for duplicated ``.pyc`` files: *hardlink_dupes* parameter and --hardlink-dupes command line option.
-(Contributed by  Lumír 'Frenzy' Balhar in :issue:`40495`.)
+(Contributed by  Lumír 'Frenzy' Balhar in :gh:`84675`.)
 
 Added new options for path manipulation in resulting ``.pyc`` files: *stripdir*, *prependdir*, *limit_sl_dest* parameters and -s, -p, -e command line options.
 Added the possibility to specify the option for an optimization level multiple times.
-(Contributed by Lumír 'Frenzy' Balhar in :issue:`38112`.)
+(Contributed by Lumír 'Frenzy' Balhar in :gh:`82293`.)
 
 concurrent.futures
 ------------------
@@ -387,52 +387,52 @@ Added a new *cancel_futures* parameter to
 :meth:`concurrent.futures.Executor.shutdown` that cancels all pending futures
 which have not started running, instead of waiting for them to complete before
 shutting down the executor.
-(Contributed by Kyle Stanley in :issue:`39349`.)
+(Contributed by Kyle Stanley in :gh:`83530`.)
 
 Removed daemon threads from :class:`~concurrent.futures.ThreadPoolExecutor`
 and :class:`~concurrent.futures.ProcessPoolExecutor`. This improves
 compatibility with subinterpreters and predictability in their shutdown
-processes. (Contributed by Kyle Stanley in :issue:`39812`.)
+processes. (Contributed by Kyle Stanley in :gh:`83993`.)
 
 Workers in :class:`~concurrent.futures.ProcessPoolExecutor` are now spawned on
 demand, only when there are no available idle workers to reuse. This optimizes
 startup overhead and reduces the amount of lost CPU time to idle workers.
-(Contributed by Kyle Stanley in :issue:`39207`.)
+(Contributed by Kyle Stanley in :gh:`83388`.)
 
 curses
 ------
 
 Added :func:`curses.get_escdelay`, :func:`curses.set_escdelay`,
 :func:`curses.get_tabsize`, and :func:`curses.set_tabsize` functions.
-(Contributed by Anthony Sottile in :issue:`38312`.)
+(Contributed by Anthony Sottile in :gh:`82493`.)
 
 datetime
 --------
 The :meth:`~datetime.date.isocalendar` of :class:`datetime.date`
 and :meth:`~datetime.datetime.isocalendar` of :class:`datetime.datetime`
 methods now returns a :func:`~collections.namedtuple` instead of a :class:`tuple`.
-(Contributed by Donghee Na in :issue:`24416`.)
+(Contributed by Donghee Na in :gh:`68604`.)
 
 distutils
 ---------
 
 The :command:`upload` command now creates SHA2-256 and Blake2b-256 hash
 digests. It skips MD5 on platforms that block MD5 digest.
-(Contributed by Christian Heimes in :issue:`40698`.)
+(Contributed by Christian Heimes in :gh:`84875`.)
 
 fcntl
 -----
 
 Added constants :const:`!fcntl.F_OFD_GETLK`, :const:`!fcntl.F_OFD_SETLK`
 and :const:`!fcntl.F_OFD_SETLKW`.
-(Contributed by Donghee Na in :issue:`38602`.)
+(Contributed by Donghee Na in :gh:`82783`.)
 
 ftplib
 -------
 
 :class:`~ftplib.FTP` and :class:`~ftplib.FTP_TLS` now raise a :class:`ValueError`
 if the given timeout for their constructor is zero to prevent the creation of
-a non-blocking socket. (Contributed by Donghee Na in :issue:`39259`.)
+a non-blocking socket. (Contributed by Donghee Na in :gh:`83440`.)
 
 gc
 --
@@ -440,49 +440,49 @@ gc
 When the garbage collector makes a collection in which some objects resurrect
 (they are reachable from outside the isolated cycles after the finalizers have
 been executed), do not block the collection of all objects that are still
-unreachable. (Contributed by Pablo Galindo and Tim Peters in :issue:`38379`.)
+unreachable. (Contributed by Pablo Galindo and Tim Peters in :gh:`82560`.)
 
 Added a new function :func:`gc.is_finalized` to check if an object has been
 finalized by the garbage collector. (Contributed by Pablo Galindo in
-:issue:`39322`.)
+:gh:`83503`.)
 
 hashlib
 -------
 
 The :mod:`hashlib` module can now use SHA3 hashes and SHAKE XOF from OpenSSL
 when available.
-(Contributed by Christian Heimes in :issue:`37630`.)
+(Contributed by Christian Heimes in :gh:`81811`.)
 
 Builtin hash modules can now be disabled with
 ``./configure --without-builtin-hashlib-hashes`` or selectively enabled with
 e.g. ``./configure --with-builtin-hashlib-hashes=sha3,blake2`` to force use
 of OpenSSL based implementation.
-(Contributed by Christian Heimes in :issue:`40479`)
+(Contributed by Christian Heimes in :gh:`84659`)
 
 
 http
 ----
 
 HTTP status codes ``103 EARLY_HINTS``, ``418 IM_A_TEAPOT`` and ``425 TOO_EARLY`` are added to
-:class:`http.HTTPStatus`. (Contributed by Donghee Na in :issue:`39509` and Ross Rhodes in :issue:`39507`.)
+:class:`http.HTTPStatus`. (Contributed by Donghee Na in :gh:`83690` and Ross Rhodes in :gh:`83688`.)
 
 IDLE and idlelib
 ----------------
 
 Added option to toggle cursor blink off.  (Contributed by Zackery Spytz
-in :issue:`4603`.)
+in :gh:`48853`.)
 
 Escape key now closes IDLE completion windows.  (Contributed by Johnny
-Najera in :issue:`38944`.)
+Najera in :gh:`83125`.)
 
 Added keywords to module name completion list.  (Contributed by Terry J.
-Reedy in :issue:`37765`.)
+Reedy in :gh:`81946`.)
 
 New in 3.9 maintenance releases
 
 Make IDLE invoke :func:`sys.excepthook` (when started without '-n').
 User hooks were previously ignored.  (Contributed by Ken Hilton in
-:issue:`43008`.)
+:gh:`87174`.)
 
 The changes above have been backported to 3.8 maintenance releases.
 
@@ -490,12 +490,12 @@ Rearrange the settings dialog.  Split the General tab into Windows
 and Shell/Ed tabs.  Move help sources, which extend the Help menu, to the
 Extensions tab.  Make space for new options and shorten the dialog. The
 latter makes the dialog better fit small screens.  (Contributed by Terry Jan
-Reedy in :issue:`40468`.)  Move the indent space setting from the Font tab to
+Reedy in :gh:`84648`.)  Move the indent space setting from the Font tab to
 the new Windows tab.  (Contributed by Mark Roseman and Terry Jan Reedy in
-:issue:`33962`.)
+:gh:`78143`.)
 
 Apply syntax highlighting to ``.pyi`` files. (Contributed by Alex
-Waygood and Terry Jan Reedy in :issue:`45447`.)
+Waygood and Terry Jan Reedy in :gh:`89610`.)
 
 imaplib
 -------
@@ -505,14 +505,14 @@ an optional *timeout* parameter for their constructors.
 Also, the :meth:`~imaplib.IMAP4.open` method now has an optional *timeout* parameter
 with this change. The overridden methods of :class:`~imaplib.IMAP4_SSL` and
 :class:`~imaplib.IMAP4_stream` were applied to this change.
-(Contributed by Donghee Na in :issue:`38615`.)
+(Contributed by Donghee Na in :gh:`82796`.)
 
 :meth:`imaplib.IMAP4.unselect` is added.
 :meth:`imaplib.IMAP4.unselect` frees server's resources associated with the
 selected mailbox and returns the server to the authenticated
 state. This command performs the same actions as :meth:`imaplib.IMAP4.close`, except
 that no messages are permanently removed from the currently
-selected mailbox. (Contributed by Donghee Na in :issue:`40375`.)
+selected mailbox. (Contributed by Donghee Na in :gh:`84555`.)
 
 importlib
 ---------
@@ -520,16 +520,16 @@ importlib
 To improve consistency with import statements, :func:`importlib.util.resolve_name`
 now raises :exc:`ImportError` instead of :exc:`ValueError` for invalid relative
 import attempts.
-(Contributed by Ngalim Siregar in :issue:`37444`.)
+(Contributed by Ngalim Siregar in :gh:`81625`.)
 
 Import loaders which publish immutable module objects can now publish
 immutable packages in addition to individual modules.
-(Contributed by Dino Viehland in :issue:`39336`.)
+(Contributed by Dino Viehland in :gh:`83517`.)
 
 Added :func:`importlib.resources.files` function with support for
 subdirectories in package data, matching backport in ``importlib_resources``
 version 1.5.
-(Contributed by Jason R. Coombs in :issue:`39791`.)
+(Contributed by Jason R. Coombs in :gh:`83972`.)
 
 Refreshed ``importlib.metadata`` from ``importlib_metadata`` version 1.6.1.
 
@@ -537,7 +537,7 @@ inspect
 -------
 
 :attr:`inspect.BoundArguments.arguments` is changed from ``OrderedDict`` to regular
-dict.  (Contributed by Inada Naoki in :issue:`36350` and :issue:`39775`.)
+dict.  (Contributed by Inada Naoki in :gh:`80531` and :gh:`83956`.)
 
 ipaddress
 ---------
@@ -546,30 +546,30 @@ ipaddress
 
 Scoped IPv6 addresses can be parsed using :class:`ipaddress.IPv6Address`.
 If present, scope zone ID is available through the :attr:`~ipaddress.IPv6Address.scope_id` attribute.
-(Contributed by Oleksandr Pavliuk in :issue:`34788`.)
+(Contributed by Oleksandr Pavliuk in :gh:`78969`.)
 
 Starting with Python 3.9.5 the :mod:`ipaddress` module no longer
 accepts any leading zeros in IPv4 address strings.
-(Contributed by Christian Heimes in :issue:`36384`).
+(Contributed by Christian Heimes in :gh:`80565`).
 
 math
 ----
 
 Expanded the :func:`math.gcd` function to handle multiple arguments.
 Formerly, it only supported two arguments.
-(Contributed by Serhiy Storchaka in :issue:`39648`.)
+(Contributed by Serhiy Storchaka in :gh:`83829`.)
 
 Added :func:`math.lcm`: return the least common multiple of specified arguments.
 (Contributed by Mark Dickinson, Ananthakrishnan and Serhiy Storchaka in
-:issue:`39479` and :issue:`39648`.)
+:gh:`83660` and :gh:`83829`.)
 
 Added :func:`math.nextafter`: return the next floating-point value after *x*
 towards *y*.
-(Contributed by Victor Stinner in :issue:`39288`.)
+(Contributed by Victor Stinner in :gh:`83469`.)
 
 Added :func:`math.ulp`: return the value of the least significant bit
 of a float.
-(Contributed by Victor Stinner in :issue:`39310`.)
+(Contributed by Victor Stinner in :gh:`83491`.)
 
 multiprocessing
 ---------------
@@ -577,61 +577,61 @@ multiprocessing
 The :class:`multiprocessing.SimpleQueue` class has a new
 :meth:`~multiprocessing.SimpleQueue.close` method to explicitly close the
 queue.
-(Contributed by Victor Stinner in :issue:`30966`.)
+(Contributed by Victor Stinner in :gh:`75149`.)
 
 nntplib
 -------
 
 :class:`!NNTP` and :class:`!NNTP_SSL` now raise a :class:`ValueError`
 if the given timeout for their constructor is zero to prevent the creation of
-a non-blocking socket. (Contributed by Donghee Na in :issue:`39259`.)
+a non-blocking socket. (Contributed by Donghee Na in :gh:`83440`.)
 
 os
 --
 
 Added :const:`~os.CLD_KILLED` and :const:`~os.CLD_STOPPED` for :attr:`!si_code`.
-(Contributed by Donghee Na in :issue:`38493`.)
+(Contributed by Donghee Na in :gh:`82674`.)
 
-Exposed the Linux-specific :func:`os.pidfd_open` (:issue:`38692`) and
-:const:`os.P_PIDFD` (:issue:`38713`) for process management with file
+Exposed the Linux-specific :func:`os.pidfd_open` (:gh:`82873`) and
+:const:`os.P_PIDFD` (:gh:`82894`) for process management with file
 descriptors.
 
 The :func:`os.unsetenv` function is now also available on Windows.
-(Contributed by Victor Stinner in :issue:`39413`.)
+(Contributed by Victor Stinner in :gh:`83594`.)
 
 The :func:`os.putenv` and :func:`os.unsetenv` functions are now always
 available.
-(Contributed by Victor Stinner in :issue:`39395`.)
+(Contributed by Victor Stinner in :gh:`83576`.)
 
 Added :func:`os.waitstatus_to_exitcode` function:
 convert a wait status to an exit code.
-(Contributed by Victor Stinner in :issue:`40094`.)
+(Contributed by Victor Stinner in :gh:`84275`.)
 
 pathlib
 -------
 
 Added :meth:`pathlib.Path.readlink` which acts similarly to
 :func:`os.readlink`.
-(Contributed by Girts Folkmanis in :issue:`30618`)
+(Contributed by Girts Folkmanis in :gh:`74803`)
 
 pdb
 ---
 
 On Windows now :class:`~pdb.Pdb` supports ``~/.pdbrc``.
-(Contributed by Tim Hopper and Dan Lidral-Porter in :issue:`20523`.)
+(Contributed by Tim Hopper and Dan Lidral-Porter in :gh:`64722`.)
 
 poplib
 ------
 
 :class:`~poplib.POP3` and :class:`~poplib.POP3_SSL` now raise a :class:`ValueError`
 if the given timeout for their constructor is zero to prevent the creation of
-a non-blocking socket. (Contributed by Donghee Na in :issue:`39259`.)
+a non-blocking socket. (Contributed by Donghee Na in :gh:`83440`.)
 
 pprint
 ------
 
 :mod:`pprint` can now pretty-print :class:`types.SimpleNamespace`.
-(Contributed by Carl Bordum Hansen in :issue:`37376`.)
+(Contributed by Carl Bordum Hansen in :gh:`81557`.)
 
 pydoc
 -----
@@ -639,43 +639,43 @@ pydoc
 The documentation string is now shown not only for class, function,
 method etc, but for any object that has its own :attr:`~definition.__doc__`
 attribute.
-(Contributed by Serhiy Storchaka in :issue:`40257`.)
+(Contributed by Serhiy Storchaka in :gh:`84438`.)
 
 random
 ------
 
 Added a new :meth:`random.Random.randbytes` method: generate random bytes.
-(Contributed by Victor Stinner in :issue:`40286`.)
+(Contributed by Victor Stinner in :gh:`84466`.)
 
 signal
 ------
 
 Exposed the Linux-specific :func:`signal.pidfd_send_signal` for sending to
-signals to a process using a file descriptor instead of a pid. (:issue:`38712`)
+signals to a process using a file descriptor instead of a pid. (:gh:`82893`)
 
 smtplib
 -------
 
 :class:`~smtplib.SMTP` and :class:`~smtplib.SMTP_SSL` now raise a :class:`ValueError`
 if the given timeout for their constructor is zero to prevent the creation of
-a non-blocking socket. (Contributed by Donghee Na in :issue:`39259`.)
+a non-blocking socket. (Contributed by Donghee Na in :gh:`83440`.)
 
 :class:`~smtplib.LMTP` constructor  now has an optional *timeout* parameter.
-(Contributed by Donghee Na in :issue:`39329`.)
+(Contributed by Donghee Na in :gh:`83510`.)
 
 socket
 ------
 
 The :mod:`socket` module now exports the :const:`~socket.CAN_RAW_JOIN_FILTERS`
 constant on Linux 4.1 and greater.
-(Contributed by Stefan Tatschner and Zackery Spytz in :issue:`25780`.)
+(Contributed by Stefan Tatschner and Zackery Spytz in :gh:`69966`.)
 
 The socket module now supports the :const:`~socket.CAN_J1939` protocol on
-platforms that support it.  (Contributed by Karl Ding in :issue:`40291`.)
+platforms that support it.  (Contributed by Karl Ding in :gh:`84471`.)
 
 The socket module now has the :func:`socket.send_fds` and
 :func:`socket.recv_fds` functions. (Contributed by Joannah Nanjekye, Shinya
-Okano and Victor Stinner in :issue:`28724`.)
+Okano and Victor Stinner in :gh:`72910`.)
 
 
 time
@@ -684,7 +684,7 @@ time
 On AIX, :func:`~time.thread_time` is now implemented with ``thread_cputime()``
 which has nanosecond resolution, rather than
 ``clock_gettime(CLOCK_THREAD_CPUTIME_ID)`` which has a resolution of 10 milliseconds.
-(Contributed by Batuhan Taskaya in :issue:`40192`)
+(Contributed by Batuhan Taskaya in :gh:`84373`)
 
 sys
 ---
@@ -693,18 +693,18 @@ Added a new :data:`sys.platlibdir` attribute: name of the platform-specific
 library directory. It is used to build the path of standard library and the
 paths of installed extension modules. It is equal to ``"lib"`` on most
 platforms.  On Fedora and SuSE, it is equal to ``"lib64"`` on 64-bit platforms.
-(Contributed by Jan Matějek, Matěj Cepl, Charalampos Stratakis and Victor Stinner in :issue:`1294959`.)
+(Contributed by Jan Matějek, Matěj Cepl, Charalampos Stratakis and Victor Stinner in :gh:`42382`.)
 
 Previously, :data:`sys.stderr` was block-buffered when non-interactive. Now
 ``stderr`` defaults to always being line-buffered.
-(Contributed by Jendrik Seipp in :issue:`13601`.)
+(Contributed by Jendrik Seipp in :gh:`57810`.)
 
 tracemalloc
 -----------
 
 Added :func:`tracemalloc.reset_peak` to set the peak size of traced memory
 blocks to the current size, to measure the peak of specific pieces of code.
-(Contributed by Huon Wilson in :issue:`40630`.)
+(Contributed by Huon Wilson in :gh:`84810`.)
 
 typing
 ------
@@ -717,7 +717,7 @@ by Till Varoquaux and Konstantin Kashin.)
 unicodedata
 -----------
 
-The Unicode database has been updated to version 13.0.0. (:issue:`39926`).
+The Unicode database has been updated to version 13.0.0. (:gh:`84107`).
 
 venv
 ----
@@ -727,7 +727,7 @@ customization consistently by always using the value specified by
 ``__VENV_PROMPT__``. Previously some scripts unconditionally used
 ``__VENV_PROMPT__``, others only if it happened to be set (which was the default
 case), and one used ``__VENV_NAME__`` instead.
-(Contributed by Brett Cannon in :issue:`37663`.)
+(Contributed by Brett Cannon in :gh:`81844`.)
 
 xml
 ---
@@ -736,7 +736,7 @@ White space characters within attributes are now preserved when serializing
 :mod:`xml.etree.ElementTree` to XML file. EOLNs are no longer normalized
 to "\n". This is the result of discussion about how to interpret
 section 2.11 of XML spec.
-(Contributed by Mefistotelis in :issue:`39011`.)
+(Contributed by Mefistotelis in :gh:`83192`.)
 
 
 Optimizations
@@ -751,7 +751,7 @@ Optimizations
   Unlike the ``:=`` operator this idiom does not leak a variable to the
   outer scope.
 
-  (Contributed by Serhiy Storchaka in :issue:`32856`.)
+  (Contributed by Serhiy Storchaka in :gh:`77037`.)
 
 * Optimized signal handling in multithreaded applications. If a thread different
   than the main thread gets a signal, the bytecode evaluation loop is no longer
@@ -761,37 +761,37 @@ Optimizations
 
   Previously, the bytecode evaluation loop was interrupted at each instruction
   until the main thread handles signals.
-  (Contributed by Victor Stinner in :issue:`40010`.)
+  (Contributed by Victor Stinner in :gh:`84191`.)
 
 * Optimized the :mod:`subprocess` module on FreeBSD using ``closefrom()``.
   (Contributed by Ed Maste, Conrad Meyer, Kyle Evans, Kubilay Kocak and Victor
-  Stinner in :issue:`38061`.)
+  Stinner in :gh:`82242`.)
 
 * :c:func:`PyLong_FromDouble` is now up to 1.87x faster for values that
   fit into :c:expr:`long`.
-  (Contributed by Sergey Fedoseev in :issue:`37986`.)
+  (Contributed by Sergey Fedoseev in :gh:`82167`.)
 
 * A number of Python builtins (:class:`range`, :class:`tuple`, :class:`set`,
   :class:`frozenset`, :class:`list`, :class:`dict`) are now sped up by using
   :pep:`590` vectorcall protocol.
-  (Contributed by Donghee Na, Mark Shannon, Jeroen Demeyer and Petr Viktorin in :issue:`37207`.)
+  (Contributed by Donghee Na, Mark Shannon, Jeroen Demeyer and Petr Viktorin in :gh:`81388`.)
 
 * Optimized :meth:`!set.difference_update` for the case when the other set
   is much larger than the base set.
-  (Suggested by Evgeny Kapun with code contributed by Michele Orrù in :issue:`8425`.)
+  (Suggested by Evgeny Kapun with code contributed by Michele Orrù in :gh:`52672`.)
 
 * Python's small object allocator (``obmalloc.c``) now allows (no more than)
   one empty arena to remain available for immediate reuse, without returning
   it to the OS.  This prevents thrashing in simple loops where an arena could
   be created and destroyed anew on each iteration.
-  (Contributed by Tim Peters in :issue:`37257`.)
+  (Contributed by Tim Peters in :gh:`81438`.)
 
 * :term:`floor division` of float operation now has a better performance. Also
   the message of :exc:`ZeroDivisionError` for this operation is updated.
-  (Contributed by Donghee Na in :issue:`39434`.)
+  (Contributed by Donghee Na in :gh:`83615`.)
 
 * Decoding short ASCII strings with UTF-8 and ascii codecs is now about
-  15% faster.  (Contributed by Inada Naoki in :issue:`37348`.)
+  15% faster.  (Contributed by Inada Naoki in :gh:`81529`.)
 
 Here's a summary of performance improvements from Python 3.4 through Python 3.9:
 
@@ -854,13 +854,13 @@ Deprecated
 
 * The distutils ``bdist_msi`` command is now deprecated, use
   ``bdist_wheel`` (wheel packages) instead.
-  (Contributed by Hugo van Kemenade in :issue:`39586`.)
+  (Contributed by Hugo van Kemenade in :gh:`83767`.)
 
 * Currently :func:`math.factorial` accepts :class:`float` instances with
   non-negative integer values (like ``5.0``).  It raises a :exc:`ValueError`
   for non-integral and negative floats.  It is now deprecated.  In future
   Python versions it will raise a :exc:`TypeError` for all floats.
-  (Contributed by Serhiy Storchaka in :issue:`37315`.)
+  (Contributed by Serhiy Storchaka in :gh:`81496`.)
 
 * The :mod:`!parser` and :mod:`!symbol` modules are deprecated and will be
   removed in future versions of Python. For the majority of use cases,
@@ -876,7 +876,7 @@ Deprecated
   as it is almost exclusively the result of incorrect rich comparator
   implementations. It will be made a :exc:`TypeError` in a future version
   of Python.
-  (Contributed by Josh Rosenberg in :issue:`35712`.)
+  (Contributed by Josh Rosenberg in :gh:`79893`.)
 
 * The :mod:`random` module currently accepts any hashable type as a
   possible seed value.  Unfortunately, some of those types are not
@@ -888,16 +888,16 @@ Deprecated
   the *mode* argument is deprecated.  In future Python versions it will always
   be opened for reading by default.  Specify the *mode* argument for opening
   it for writing and silencing a warning.
-  (Contributed by Serhiy Storchaka in :issue:`28286`.)
+  (Contributed by Serhiy Storchaka in :gh:`72473`.)
 
 * Deprecated the ``split()`` method of :class:`!_tkinter.TkappType` in
   favour of the ``splitlist()`` method which has more consistent and
   predictable behavior.
-  (Contributed by Serhiy Storchaka in :issue:`38371`.)
+  (Contributed by Serhiy Storchaka in :gh:`82552`.)
 
 * The explicit passing of coroutine objects to :func:`asyncio.wait` has been
   deprecated and will be removed in version 3.11.
-  (Contributed by Yury Selivanov and Kyle Stanley in :issue:`34790`.)
+  (Contributed by Yury Selivanov and Kyle Stanley in :gh:`78971`.)
 
 * binhex4 and hexbin4 standards are now deprecated. The :mod:`!binhex` module
   and the following :mod:`binascii` functions are now deprecated:
@@ -905,32 +905,32 @@ Deprecated
   * :func:`!b2a_hqx`, :func:`!a2b_hqx`
   * :func:`!rlecode_hqx`, :func:`!rledecode_hqx`
 
-  (Contributed by Victor Stinner in :issue:`39353`.)
+  (Contributed by Victor Stinner in :gh:`83534`.)
 
 * :mod:`ast` classes ``slice``, ``Index`` and ``ExtSlice`` are considered deprecated
   and will be removed in future Python versions.  ``value`` itself should be
   used instead of ``Index(value)``.  ``Tuple(slices, Load())`` should be
   used instead of ``ExtSlice(slices)``.
-  (Contributed by Serhiy Storchaka in :issue:`34822`.)
+  (Contributed by Serhiy Storchaka in :gh:`79003`.)
 
 * :mod:`ast` classes ``Suite``, ``Param``, ``AugLoad`` and ``AugStore``
   are considered deprecated and will be removed in future Python versions.
   They were not generated by the parser and not accepted by the code
   generator in Python 3.
-  (Contributed by Batuhan Taskaya in :issue:`39639` and :issue:`39969`
-  and Serhiy Storchaka in :issue:`39988`.)
+  (Contributed by Batuhan Taskaya in :gh:`83820` and :gh:`84150`
+  and Serhiy Storchaka in :gh:`84169`.)
 
 * The :c:func:`!PyEval_InitThreads` and :c:func:`!PyEval_ThreadsInitialized`
   functions are now deprecated and will be removed in Python 3.11. Calling
   :c:func:`!PyEval_InitThreads` now does nothing. The :term:`GIL` is initialized
   by :c:func:`Py_Initialize` since Python 3.7.
-  (Contributed by Victor Stinner in :issue:`39877`.)
+  (Contributed by Victor Stinner in :gh:`84058`.)
 
 * Passing ``None`` as the first argument to the :func:`shlex.split` function
-  has been deprecated.  (Contributed by Zackery Spytz in :issue:`33262`.)
+  has been deprecated.  (Contributed by Zackery Spytz in :gh:`77443`.)
 
 * :func:`!smtpd.MailmanProxy` is now deprecated as it is unusable without
-  an external module, ``mailman``.  (Contributed by Samuel Colvin in :issue:`35800`.)
+  an external module, ``mailman``.  (Contributed by Samuel Colvin in :gh:`79981`.)
 
 * The :mod:`!lib2to3` module now emits a :exc:`PendingDeprecationWarning`.
   Python 3.9 switched to a PEG parser (see :pep:`617`), and Python 3.10 may
@@ -938,10 +938,10 @@ Deprecated
   The :mod:`!lib2to3` module may be removed from the standard library in a future
   Python version. Consider third-party alternatives such as `LibCST`_ or
   `parso`_.
-  (Contributed by Carl Meyer in :issue:`40360`.)
+  (Contributed by Carl Meyer in :gh:`84540`.)
 
 * The *random* parameter of :func:`random.shuffle` has been deprecated.
-  (Contributed by Raymond Hettinger in :issue:`40465`)
+  (Contributed by Raymond Hettinger in :gh:`84645`)
 
 .. _LibCST: https://libcst.readthedocs.io/
 .. _parso: https://parso.readthedocs.io/
@@ -958,40 +958,40 @@ Removed
   are not supported or not enabled by NNTP server administrators.
   For ``xgtitle()``, please use :meth:`!nntplib.NNTP.descriptions` or
   :meth:`!nntplib.NNTP.description` instead.
-  (Contributed by Donghee Na in :issue:`39366`.)
+  (Contributed by Donghee Na in :gh:`83547`.)
 
 * :class:`array.array`: ``tostring()`` and ``fromstring()`` methods have been
   removed. They were aliases to ``tobytes()`` and ``frombytes()``, deprecated
   since Python 3.2.
-  (Contributed by Victor Stinner in :issue:`38916`.)
+  (Contributed by Victor Stinner in :gh:`83097`.)
 
 * The undocumented ``sys.callstats()`` function has been removed. Since Python
   3.7, it was deprecated and always returned :const:`None`. It required a special
   build option ``CALL_PROFILE`` which was already removed in Python 3.7.
-  (Contributed by Victor Stinner in :issue:`37414`.)
+  (Contributed by Victor Stinner in :gh:`81595`.)
 
 * The ``sys.getcheckinterval()`` and ``sys.setcheckinterval()`` functions have
   been removed. They were deprecated since Python 3.2. Use
   :func:`sys.getswitchinterval` and :func:`sys.setswitchinterval` instead.
-  (Contributed by Victor Stinner in :issue:`37392`.)
+  (Contributed by Victor Stinner in :gh:`81573`.)
 
 * The C function ``PyImport_Cleanup()`` has been removed. It was documented as:
   "Empty the module table.  For internal use only."
-  (Contributed by Victor Stinner in :issue:`36710`.)
+  (Contributed by Victor Stinner in :gh:`80891`.)
 
 * ``_dummy_thread`` and ``dummy_threading`` modules have been removed. These
   modules were deprecated since Python 3.7 which requires threading support.
-  (Contributed by Victor Stinner in :issue:`37312`.)
+  (Contributed by Victor Stinner in :gh:`81493`.)
 
 * ``aifc.openfp()`` alias to ``aifc.open()``, ``sunau.openfp()`` alias to
   ``sunau.open()``, and ``wave.openfp()`` alias to :func:`wave.open` have been
   removed. They were deprecated since Python 3.7.
-  (Contributed by Victor Stinner in :issue:`37320`.)
+  (Contributed by Victor Stinner in :gh:`81501`.)
 
 * The :meth:`!isAlive` method of :class:`threading.Thread`
   has been removed. It was deprecated since Python 3.8.
   Use :meth:`~threading.Thread.is_alive` instead.
-  (Contributed by Donghee Na in :issue:`37804`.)
+  (Contributed by Donghee Na in :gh:`81985`.)
 
 * Methods ``getchildren()`` and ``getiterator()`` of classes
   :class:`~xml.etree.ElementTree.ElementTree` and
@@ -999,62 +999,62 @@ Removed
   module have been removed.  They were deprecated in Python 3.2.
   Use ``iter(x)`` or ``list(x)`` instead of ``x.getchildren()`` and
   ``x.iter()`` or ``list(x.iter())`` instead of ``x.getiterator()``.
-  (Contributed by Serhiy Storchaka in :issue:`36543`.)
+  (Contributed by Serhiy Storchaka in :gh:`80724`.)
 
 * The old :mod:`plistlib` API has been removed, it was deprecated since Python
   3.4. Use the :func:`~plistlib.load`, :func:`~plistlib.loads`, :func:`~plistlib.dump`, and
   :func:`~plistlib.dumps` functions. Additionally, the *use_builtin_types* parameter was
   removed, standard :class:`bytes` objects are always used instead.
-  (Contributed by Jon Janzen in :issue:`36409`.)
+  (Contributed by Jon Janzen in :gh:`80590`.)
 
 * The C function ``PyGen_NeedsFinalizing`` has been removed. It was not
   documented, tested, or used anywhere within CPython after the implementation
   of :pep:`442`. Patch by Joannah Nanjekye.
-  (Contributed by Joannah Nanjekye in :issue:`15088`)
+  (Contributed by Joannah Nanjekye in :gh:`59293`)
 
 * ``base64.encodestring()`` and ``base64.decodestring()``, aliases deprecated
   since Python 3.1, have been removed: use :func:`base64.encodebytes` and
   :func:`base64.decodebytes` instead.
-  (Contributed by Victor Stinner in :issue:`39351`.)
+  (Contributed by Victor Stinner in :gh:`83532`.)
 
 * ``fractions.gcd()`` function has been removed, it was deprecated since Python
-  3.5 (:issue:`22486`): use :func:`math.gcd` instead.
-  (Contributed by Victor Stinner in :issue:`39350`.)
+  3.5 (:gh:`66676`): use :func:`math.gcd` instead.
+  (Contributed by Victor Stinner in :gh:`83531`.)
 
 * The *buffering* parameter of :class:`bz2.BZ2File` has been removed. Since
   Python 3.0, it was ignored and using it emitted a :exc:`DeprecationWarning`.
   Pass an open file object to control how the file is opened.
-  (Contributed by Victor Stinner in :issue:`39357`.)
+  (Contributed by Victor Stinner in :gh:`83538`.)
 
 * The *encoding* parameter of :func:`json.loads` has been removed.
   As of Python 3.1, it was deprecated and ignored; using it has emitted a
   :exc:`DeprecationWarning` since Python 3.8.
-  (Contributed by Inada Naoki in :issue:`39377`)
+  (Contributed by Inada Naoki in :gh:`83558`)
 
 * ``with (await lock):`` and ``with (yield from lock):`` statements are
   no longer supported, use ``async with lock`` instead.  The same is correct for
   ``asyncio.Condition`` and ``asyncio.Semaphore``.
-  (Contributed by Andrew Svetlov in :issue:`34793`.)
+  (Contributed by Andrew Svetlov in :gh:`78974`.)
 
 * The :func:`!sys.getcounts` function, the ``-X showalloccount`` command line
   option and the ``show_alloc_count`` field of the C structure
   :c:type:`PyConfig` have been removed. They required a special Python build by
   defining ``COUNT_ALLOCS`` macro.
-  (Contributed by Victor Stinner in :issue:`39489`.)
+  (Contributed by Victor Stinner in :gh:`83670`.)
 
 * The ``_field_types`` attribute of the :class:`typing.NamedTuple` class
   has been removed.  It was deprecated since Python 3.8.  Use
   the ``__annotations__`` attribute instead.
-  (Contributed by Serhiy Storchaka in :issue:`40182`.)
+  (Contributed by Serhiy Storchaka in :gh:`84363`.)
 
 * The :meth:`!symtable.SymbolTable.has_exec` method has been removed. It was
   deprecated since 2006, and only returning ``False`` when it's called.
-  (Contributed by Batuhan Taskaya in :issue:`40208`)
+  (Contributed by Batuhan Taskaya in :gh:`84389`)
 
 * The :meth:`!asyncio.Task.current_task` and :meth:`!asyncio.Task.all_tasks`
   have been removed. They were deprecated since Python 3.7 and you can use
   :func:`asyncio.current_task` and :func:`asyncio.all_tasks` instead.
-  (Contributed by Rémi Lapeyre in :issue:`40967`)
+  (Contributed by Rémi Lapeyre in :gh:`85139`)
 
 * The ``unescape()`` method in the :class:`html.parser.HTMLParser` class
   has been removed (it was deprecated since Python 3.4).  :func:`html.unescape`
@@ -1082,17 +1082,17 @@ Changes in the Python API
 
 * The :meth:`select.epoll.unregister` method no longer ignores the
   :const:`~errno.EBADF` error.
-  (Contributed by Victor Stinner in :issue:`39239`.)
+  (Contributed by Victor Stinner in :gh:`83420`.)
 
 * The *compresslevel* parameter of :class:`bz2.BZ2File` became keyword-only,
   since the *buffering* parameter has been removed.
-  (Contributed by Victor Stinner in :issue:`39357`.)
+  (Contributed by Victor Stinner in :gh:`83538`.)
 
 * Simplified AST for subscription. Simple indices will be represented by
   their value, extended slices will be represented as tuples.
   ``Index(value)`` will return a ``value`` itself, ``ExtSlice(slices)``
   will return ``Tuple(slices, Load())``.
-  (Contributed by Serhiy Storchaka in :issue:`34822`.)
+  (Contributed by Serhiy Storchaka in :gh:`79003`.)
 
 * The :mod:`importlib` module now ignores the :envvar:`PYTHONCASEOK`
   environment variable when the :option:`-E` or :option:`-I` command line
@@ -1105,30 +1105,30 @@ Changes in the Python API
 * :meth:`asyncio.loop.shutdown_default_executor` has been added to
   :class:`~asyncio.AbstractEventLoop`, meaning alternative event loops that
   inherit from it should have this method defined.
-  (Contributed by Kyle Stanley in :issue:`34037`.)
+  (Contributed by Kyle Stanley in :gh:`78218`.)
 
 * The constant values of future flags in the :mod:`__future__` module
   is updated in order to prevent collision with compiler flags. Previously
   ``PyCF_ALLOW_TOP_LEVEL_AWAIT`` was clashing with ``CO_FUTURE_DIVISION``.
-  (Contributed by Batuhan Taskaya in :issue:`39562`)
+  (Contributed by Batuhan Taskaya in :gh:`83743`)
 
 * ``array('u')`` now uses :c:type:`wchar_t` as C type instead of ``Py_UNICODE``.
   This change doesn't affect to its behavior because ``Py_UNICODE`` is alias
   of :c:type:`wchar_t` since Python 3.3.
-  (Contributed by Inada Naoki in :issue:`34538`.)
+  (Contributed by Inada Naoki in :gh:`78719`.)
 
 * The :func:`logging.getLogger` API now returns the root logger when passed
   the name ``'root'``, whereas previously it returned a non-root logger named
   ``'root'``. This could affect cases where user code explicitly wants a
   non-root logger named ``'root'``, or instantiates a logger using
   ``logging.getLogger(__name__)`` in some top-level module called ``'root.py'``.
-  (Contributed by Vinay Sajip in :issue:`37742`.)
+  (Contributed by Vinay Sajip in :gh:`81923`.)
 
 * Division handling of :class:`~pathlib.PurePath` now returns :data:`NotImplemented`
   instead of raising a :exc:`TypeError` when passed something other than an
   instance of ``str`` or :class:`~pathlib.PurePath`.  This allows creating
   compatible classes that don't inherit from those mentioned types.
-  (Contributed by Roger Aiudi in :issue:`34775`).
+  (Contributed by Roger Aiudi in :gh:`78956`).
 
 * Starting with Python 3.9.5 the :mod:`ipaddress` module no longer
   accepts any leading zeros in IPv4 address strings. Leading zeros are
@@ -1136,13 +1136,13 @@ Changes in the Python API
   the legacy function :func:`socket.inet_aton` treats leading zeros as octal
   notatation. glibc implementation of modern :func:`~socket.inet_pton` does
   not accept any leading zeros.
-  (Contributed by Christian Heimes in :issue:`36384`).
+  (Contributed by Christian Heimes in :gh:`80565`).
 
 * :func:`codecs.lookup` now normalizes the encoding name the same way as
   :func:`encodings.normalize_encoding`, except that :func:`codecs.lookup` also
   converts the name to lower case. For example, ``"latex+latin1"`` encoding
   name is now normalized to ``"latex_latin1"``.
-  (Contributed by Jordon Xu in :issue:`37751`.)
+  (Contributed by Jordon Xu in :gh:`81932`.)
 
 
 Changes in the C API
@@ -1194,12 +1194,12 @@ Changes in the C API
             }
         #else
 
-  (See :issue:`35810` and :issue:`40217` for more information.)
+  (See :gh:`79991` and :gh:`84398` for more information.)
 
 * The functions ``PyEval_CallObject``, ``PyEval_CallFunction``,
   ``PyEval_CallMethod`` and ``PyEval_CallObjectWithKeywords`` are deprecated.
   Use :c:func:`PyObject_Call` and its variants instead.
-  (See more details in :issue:`29548`.)
+  (See more details in :gh:`73734`.)
 
 CPython bytecode changes
 ------------------------
@@ -1207,7 +1207,7 @@ CPython bytecode changes
 * The :opcode:`!LOAD_ASSERTION_ERROR` opcode was added for handling the
   :keyword:`assert` statement. Previously, the assert statement would not work
   correctly if the :exc:`AssertionError` exception was being shadowed.
-  (Contributed by Zackery Spytz in :issue:`34880`.)
+  (Contributed by Zackery Spytz in :gh:`79061`.)
 
 * The :opcode:`COMPARE_OP` opcode was split into four distinct instructions:
 
@@ -1217,7 +1217,7 @@ CPython bytecode changes
   * ``JUMP_IF_NOT_EXC_MATCH`` for checking exceptions in 'try-except'
     statements.
 
-  (Contributed by Mark Shannon in :issue:`39156`.)
+  (Contributed by Mark Shannon in :gh:`83337`.)
 
 
 Build Changes
@@ -1227,17 +1227,17 @@ Build Changes
   platform-specific library directory, stored in the new :data:`sys.platlibdir`
   attribute. See :data:`sys.platlibdir` attribute for more information.
   (Contributed by Jan Matějek, Matěj Cepl, Charalampos Stratakis
-  and Victor Stinner in :issue:`1294959`.)
+  and Victor Stinner in :gh:`42382`.)
 
 * The ``COUNT_ALLOCS`` special build macro has been removed.
-  (Contributed by Victor Stinner in :issue:`39489`.)
+  (Contributed by Victor Stinner in :gh:`83670`.)
 
 * On non-Windows platforms, the :c:func:`!setenv` and :c:func:`!unsetenv`
   functions are now required to build Python.
-  (Contributed by Victor Stinner in :issue:`39395`.)
+  (Contributed by Victor Stinner in :gh:`83576`.)
 
 * On non-Windows platforms, creating ``bdist_wininst`` installers is now
-  officially unsupported.  (See :issue:`10945` for more details.)
+  officially unsupported.  (See :gh:`55154` for more details.)
 
 * When building Python on macOS from source, ``_tkinter`` now links with
   non-system Tcl and Tk frameworks if they are installed in
@@ -1246,10 +1246,10 @@ Build Changes
   :option:`--enable-universalsdk` or ``-isysroot``, only the SDK itself is
   searched. The default behavior can still be overridden with
   ``--with-tcltk-includes`` and ``--with-tcltk-libs``.
-  (Contributed by Ned Deily in :issue:`34956`.)
+  (Contributed by Ned Deily in :gh:`79137`.)
 
 * Python can now be built for Windows 10 ARM64.
-  (Contributed by Steve Dower in :issue:`33125`.)
+  (Contributed by Steve Dower in :gh:`77306`.)
 
 * Some individual tests are now skipped when ``--pgo`` is used.  The tests
   in question increased the PGO task time significantly and likely
@@ -1262,7 +1262,7 @@ Build Changes
   guarantees as to which PGO task set produces a faster build.  Users who care
   should run their own relevant benchmarks as results can depend on the
   environment, workload, and compiler tool chain.
-  (See :issue:`36044` and :issue:`37707` for more details.)
+  (See :gh:`80225` and :gh:`81888` for more details.)
 
 
 C API Changes
@@ -1276,14 +1276,14 @@ New Features
   :c:func:`PyType_GetModuleState` to retrieve the module and its state; and
   :c:type:`PyCMethod` and :c:macro:`METH_METHOD` to allow a method to
   access the class it was defined in.
-  (Contributed by Marcel Plch and Petr Viktorin in :issue:`38787`.)
+  (Contributed by Marcel Plch and Petr Viktorin in :gh:`82968`.)
 
 * Added :c:func:`PyFrame_GetCode` function: get a frame code.
   Added :c:func:`PyFrame_GetBack` function: get the frame next outer frame.
-  (Contributed by Victor Stinner in :issue:`40421`.)
+  (Contributed by Victor Stinner in :gh:`84601`.)
 
 * Added :c:func:`PyFrame_GetLineNumber` to the limited C API.
-  (Contributed by Victor Stinner in :issue:`40421`.)
+  (Contributed by Victor Stinner in :gh:`84601`.)
 
 * Added :c:func:`PyThreadState_GetInterpreter` and
   :c:func:`PyInterpreterState_Get` functions to get the interpreter.
@@ -1291,12 +1291,12 @@ New Features
   Python thread state.
   Added :c:func:`PyThreadState_GetID` function: get the unique identifier of a
   Python thread state.
-  (Contributed by Victor Stinner in :issue:`39947`.)
+  (Contributed by Victor Stinner in :gh:`84128`.)
 
 * Added a new public :c:func:`PyObject_CallNoArgs` function to the C API, which
   calls a callable Python object without any arguments. It is the most efficient
   way to call a callable Python object without any argument.
-  (Contributed by Victor Stinner in :issue:`37194`.)
+  (Contributed by Victor Stinner in :gh:`81375`.)
 
 * Changes in the limited C API (if ``Py_LIMITED_API`` macro is defined):
 
@@ -1309,25 +1309,25 @@ New Features
   * ``PyObject_INIT()`` and ``PyObject_INIT_VAR()`` become regular "opaque"
     function to hide implementation details.
 
-  (Contributed by Victor Stinner in :issue:`38644` and :issue:`39542`.)
+  (Contributed by Victor Stinner in :gh:`82825` and :gh:`83723`.)
 
 * The :c:func:`PyModule_AddType` function is added to help adding a type
   to a module.
-  (Contributed by Donghee Na in :issue:`40024`.)
+  (Contributed by Donghee Na in :gh:`84205`.)
 
 * Added the functions :c:func:`PyObject_GC_IsTracked` and
   :c:func:`PyObject_GC_IsFinalized` to the public API to allow to query if
   Python objects are being currently tracked or have been already finalized by
   the garbage collector respectively.
-  (Contributed by Pablo Galindo Salgado in :issue:`40241`.)
+  (Contributed by Pablo Galindo Salgado in :gh:`84422`.)
 
 * Added :c:func:`!_PyObject_FunctionStr` to get a user-friendly string
   representation of a function-like object.
-  (Patch by Jeroen Demeyer in :issue:`37645`.)
+  (Patch by Jeroen Demeyer in :gh:`81826`.)
 
 * Added :c:func:`PyObject_CallOneArg` for calling an object with one
   positional argument
-  (Patch by Jeroen Demeyer in :issue:`37483`.)
+  (Patch by Jeroen Demeyer in :gh:`81664`.)
 
 
 Porting to Python 3.9
@@ -1335,7 +1335,7 @@ Porting to Python 3.9
 
 * ``PyInterpreterState.eval_frame`` (:pep:`523`) now requires a new mandatory
   *tstate* parameter (``PyThreadState*``).
-  (Contributed by Victor Stinner in :issue:`38500`.)
+  (Contributed by Victor Stinner in :gh:`82681`.)
 
 * Extension modules: :c:member:`~PyModuleDef.m_traverse`,
   :c:member:`~PyModuleDef.m_clear` and :c:member:`~PyModuleDef.m_free`
@@ -1352,35 +1352,35 @@ Porting to Python 3.9
   now scheduled to be called from the subinterpreter, rather than being called
   from the main interpreter. Each subinterpreter now has its own list of
   scheduled calls.
-  (Contributed by Victor Stinner in :issue:`39984`.)
+  (Contributed by Victor Stinner in :gh:`84165`.)
 
 * The Windows registry is no longer used to initialize :data:`sys.path` when
   the ``-E`` option is used (if :c:member:`PyConfig.use_environment` is set to
   ``0``). This is significant when embedding Python on Windows.
-  (Contributed by Zackery Spytz in :issue:`8901`.)
+  (Contributed by Zackery Spytz in :gh:`53147`.)
 
 * The global variable :c:data:`PyStructSequence_UnnamedField` is now a constant
   and refers to a constant string.
-  (Contributed by Serhiy Storchaka in :issue:`38650`.)
+  (Contributed by Serhiy Storchaka in :gh:`82831`.)
 
 * The :c:type:`!PyGC_Head` structure is now opaque. It is only defined in the
   internal C API (``pycore_gc.h``).
-  (Contributed by Victor Stinner in :issue:`40241`.)
+  (Contributed by Victor Stinner in :gh:`84422`.)
 
 * The ``Py_UNICODE_COPY``, ``Py_UNICODE_FILL``, ``PyUnicode_WSTR_LENGTH``,
   :c:func:`!PyUnicode_FromUnicode`, :c:func:`!PyUnicode_AsUnicode`,
   ``_PyUnicode_AsUnicode``, and :c:func:`!PyUnicode_AsUnicodeAndSize` are
   marked as deprecated in C.  They have been deprecated by :pep:`393` since
   Python 3.3.
-  (Contributed by Inada Naoki in :issue:`36346`.)
+  (Contributed by Inada Naoki in :gh:`80527`.)
 
 * The :c:func:`Py_FatalError` function is replaced with a macro which logs
   automatically the name of the current function, unless the
   ``Py_LIMITED_API`` macro is defined.
-  (Contributed by Victor Stinner in :issue:`39882`.)
+  (Contributed by Victor Stinner in :gh:`84063`.)
 
 * The vectorcall protocol now requires that the caller passes only strings as
-  keyword names. (See :issue:`37540` for more information.)
+  keyword names. (See :gh:`81721` for more information.)
 
 * Implementation details of a number of macros and functions are now hidden:
 
@@ -1402,26 +1402,26 @@ Porting to Python 3.9
     implementation details: removed the ``PyIndex_Check()`` macro. The macro accessed
     directly the :c:member:`PyTypeObject.tp_as_number` member.
 
-  (See :issue:`40170` for more details.)
+  (See :gh:`84351` for more details.)
 
 Removed
 -------
 
 * Excluded ``PyFPE_START_PROTECT()`` and ``PyFPE_END_PROTECT()`` macros of
   ``pyfpe.h`` from the limited C API.
-  (Contributed by Victor Stinner in :issue:`38835`.)
+  (Contributed by Victor Stinner in :gh:`83016`.)
 
 * The ``tp_print`` slot of :ref:`PyTypeObject <type-structs>` has been removed.
   It was used for printing objects to files in Python 2.7 and before. Since
   Python 3.0, it has been ignored and unused.
-  (Contributed by Jeroen Demeyer in :issue:`36974`.)
+  (Contributed by Jeroen Demeyer in :gh:`81155`.)
 
 * Changes in the limited C API (if ``Py_LIMITED_API`` macro is defined):
 
   * Excluded the following functions from the limited C API:
 
     * ``PyThreadState_DeleteCurrent()``
-      (Contributed by Joannah Nanjekye in :issue:`37878`.)
+      (Contributed by Joannah Nanjekye in :gh:`82059`.)
     * ``_Py_CheckRecursionLimit``
     * ``_Py_NewReference()``
     * ``_Py_ForgetReference()``
@@ -1443,17 +1443,17 @@ Removed
     * ``_Py_tracemalloc_config``
     * ``_Py_AddToAllObjects()`` (specific to ``Py_TRACE_REFS`` build)
 
-  (Contributed by Victor Stinner in :issue:`38644` and :issue:`39542`.)
+  (Contributed by Victor Stinner in :gh:`82825` and :gh:`83723`.)
 
 * Removed ``_PyRuntime.getframe`` hook and removed ``_PyThreadState_GetFrame``
   macro which was an alias to ``_PyRuntime.getframe``. They were only exposed
   by the internal C API. Removed also ``PyThreadFrameGetter`` type.
-  (Contributed by Victor Stinner in :issue:`39946`.)
+  (Contributed by Victor Stinner in :gh:`84127`.)
 
 * Removed the following functions from the C API. Call :c:func:`PyGC_Collect`
   explicitly to clear all free lists.
-  (Contributed by Inada Naoki and Victor Stinner in :issue:`37340`,
-  :issue:`38896` and :issue:`40428`.)
+  (Contributed by Inada Naoki and Victor Stinner in :gh:`81521`,
+  :gh:`83077` and :gh:`84608`.)
 
   * ``PyAsyncGen_ClearFreeLists()``
   * ``PyContext_ClearFreeList()``
@@ -1470,12 +1470,12 @@ Removed
     Python 3.3.
 
 * Removed ``_PyUnicode_ClearStaticStrings()`` function.
-  (Contributed by Victor Stinner in :issue:`39465`.)
+  (Contributed by Victor Stinner in :gh:`83646`.)
 
 * Removed ``Py_UNICODE_MATCH``. It has been deprecated by :pep:`393`, and
   broken since Python 3.3. The :c:func:`PyUnicode_Tailmatch` function can be
   used instead.
-  (Contributed by Inada Naoki in :issue:`36346`.)
+  (Contributed by Inada Naoki in :gh:`80527`.)
 
 * Cleaned header files of interfaces defined but with no implementation.
   The public API symbols being removed are:
@@ -1485,7 +1485,7 @@ Removed
   ``_PyFloat_DigitsInit``, ``PyFrame_ExtendStack``, ``_PyAIterWrapper_Type``,
   ``PyNullImporter_Type``, ``PyCmpWrapper_Type``, ``PySortWrapper_Type``,
   ``PyNoArgsFunction``.
-  (Contributed by Pablo Galindo Salgado in :issue:`39372`.)
+  (Contributed by Pablo Galindo Salgado in :gh:`83553`.)
 
 Notable changes in Python 3.9.1
 ===============================
@@ -1514,7 +1514,7 @@ and to match the behavior of static type checkers specified in the PEP.
         File "<stdin>", line 1, in <module>
       TypeError: unhashable type: 'set'
 
-(Contributed by Yurii Karabas in :issue:`42345`.)
+(Contributed by Yurii Karabas in :gh:`86511`.)
 
 macOS 11.0 (Big Sur) and Apple Silicon Mac support
 --------------------------------------------------
@@ -1528,7 +1528,7 @@ of older macOS versions (tested to 10.9) while making some newer OS
 functions and options conditionally available based on the operating system
 version in use at runtime ("weaklinking").
 
-(Contributed by Ronald Oussoren and Lawrence D'Anna in :issue:`41100`.)
+(Contributed by Ronald Oussoren and Lawrence D'Anna in :gh:`85272`.)
 
 Notable changes in Python 3.9.2
 ===============================
@@ -1547,7 +1547,7 @@ need to account for this change.  A :exc:`DeprecationWarning` may be emitted for
 invalid forms of parameterizing :class:`collections.abc.Callable` which may have
 passed silently in Python 3.9.1.  This :exc:`DeprecationWarning` will
 become a :exc:`TypeError` in Python 3.10.
-(Contributed by Ken Jin in :issue:`42195`.)
+(Contributed by Ken Jin in :gh:`86361`.)
 
 urllib.parse
 ------------
@@ -1560,7 +1560,7 @@ separator key, with ``&`` as the default.  This change also affects
 :func:`!cgi.parse` and :func:`!cgi.parse_multipart` as they use the affected
 functions internally. For more details, please see their respective
 documentation.
-(Contributed by Adam Goldschmidt, Senthil Kumaran and Ken Jin in :issue:`42967`.)
+(Contributed by Adam Goldschmidt, Senthil Kumaran and Ken Jin in :gh:`87133`.)
 
 Notable changes in Python 3.9.3
 ===============================

@@ -144,7 +144,7 @@ Some smaller changes made to the core Python language are:
   file can now be executed directly by passing their name to the
   interpreter. The directory/zipfile is automatically inserted as the
   first entry in sys.path.  (Suggestion and initial patch by Andy Chu;
-  revised patch by Phillip J. Eby and Nick Coghlan; :issue:`1739468`.)
+  revised patch by Phillip J. Eby and Nick Coghlan; :gh:`45107`.)
 
 * The :func:`int` type gained a ``bit_length`` method that returns the
   number of bits necessary to represent its argument in binary::
@@ -161,7 +161,7 @@ Some smaller changes made to the core Python language are:
       124
 
   (Contributed by Fredrik Johansson, Victor Stinner, Raymond Hettinger,
-  and Mark Dickinson; :issue:`3439`.)
+  and Mark Dickinson; :gh:`47689`.)
 
 * The fields in :func:`format` strings can now be automatically
   numbered::
@@ -172,7 +172,7 @@ Some smaller changes made to the core Python language are:
   Formerly, the string would have required numbered fields such as:
   ``'Sir {0} of {1}'``.
 
-  (Contributed by Eric Smith; :issue:`5237`.)
+  (Contributed by Eric Smith; :gh:`49487`.)
 
 * The :func:`!string.maketrans` function is deprecated and is replaced by new
   static methods, :meth:`bytes.maketrans` and :meth:`bytearray.maketrans`.
@@ -181,7 +181,7 @@ Some smaller changes made to the core Python language are:
   :class:`bytearray` each have their own **maketrans** and **translate**
   methods with intermediate translation tables of the appropriate type.
 
-  (Contributed by Georg Brandl; :issue:`5675`.)
+  (Contributed by Georg Brandl; :gh:`49925`.)
 
 * The syntax of the :keyword:`with` statement now allows multiple context
   managers in a single statement::
@@ -203,7 +203,7 @@ Some smaller changes made to the core Python language are:
     >>> round(1123, -2)
     1100
 
-  (Contributed by Mark Dickinson; :issue:`4707`.)
+  (Contributed by Mark Dickinson; :gh:`48957`.)
 
 * Python now uses David Gay's algorithm for finding the shortest floating-point
   representation that doesn't change its value.  This should help
@@ -241,7 +241,7 @@ Some smaller changes made to the core Python language are:
   algorithm will continue to be used.  Also, the text pickle protocols
   assure cross-platform portability by using the old algorithm.
 
-  (Contributed by Eric Smith and Mark Dickinson; :issue:`1580`)
+  (Contributed by Eric Smith and Mark Dickinson; :gh:`45921`)
 
 New, Improved, and Deprecated Modules
 =====================================
@@ -252,13 +252,13 @@ New, Improved, and Deprecated Modules
       >>> Counter(['red', 'blue', 'red', 'green', 'blue', 'blue'])
       Counter({'blue': 3, 'red': 2, 'green': 1})
 
-  (Contributed by Raymond Hettinger; :issue:`1696199`.)
+  (Contributed by Raymond Hettinger; :gh:`44815`.)
 
 * Added a new module, :mod:`tkinter.ttk` for access to the Tk themed widget set.
   The basic idea of ttk is to separate, to the extent possible, the code
   implementing a widget's behavior from the code implementing its appearance.
 
-  (Contributed by Guilherme Polo; :issue:`2983`.)
+  (Contributed by Guilherme Polo; :gh:`47232`.)
 
 * The :class:`gzip.GzipFile` and :class:`bz2.BZ2File` classes now support
   the context management protocol::
@@ -320,7 +320,7 @@ New, Improved, and Deprecated Modules
      UserQuery(region='North', dept='Accounting', _2=37),
      UserQuery(region='West', dept='Sales', _2=419)]
 
-  (Contributed by Raymond Hettinger; :issue:`1818`.)
+  (Contributed by Raymond Hettinger; :gh:`46143`.)
 
 * The :func:`re.sub`, :func:`re.subn` and :func:`re.split` functions now
   accept a flags parameter.
@@ -335,28 +335,28 @@ New, Improved, and Deprecated Modules
     >>> h = logging.NullHandler()
     >>> logging.getLogger("foo").addHandler(h)
 
-  (Contributed by Vinay Sajip; :issue:`4384`).
+  (Contributed by Vinay Sajip; :gh:`48634`).
 
 * The :mod:`runpy` module which supports the ``-m`` command line switch
   now supports the execution of packages by looking for and executing
   a ``__main__`` submodule when a package name is supplied.
 
-  (Contributed by Andi Vajda; :issue:`4195`.)
+  (Contributed by Andi Vajda; :gh:`48445`.)
 
 * The :mod:`pdb` module can now access and display source code loaded via
   :mod:`zipimport` (or any other conformant :pep:`302` loader).
 
-  (Contributed by Alexander Belopolsky; :issue:`4201`.)
+  (Contributed by Alexander Belopolsky; :gh:`48451`.)
 
 *  :class:`functools.partial` objects can now be pickled.
 
   (Suggested by Antoine Pitrou and Jesse Noller.  Implemented by
-  Jack Diederich; :issue:`5228`.)
+  Jack Diederich; :gh:`49478`.)
 
 * Add :mod:`pydoc` help topics for symbols so that ``help('@')``
   works as expected in the interactive environment.
 
-  (Contributed by David Laban; :issue:`4739`.)
+  (Contributed by David Laban; :gh:`48989`.)
 
 * The :mod:`unittest` module now supports skipping individual tests or classes
   of tests. And it supports marking a test as an expected failure, a test that
@@ -401,11 +401,11 @@ New, Improved, and Deprecated Modules
     >>> sys.version_info
     sys.version_info(major=3, minor=1, micro=0, releaselevel='alpha', serial=2)
 
-  (Contributed by Ross Light; :issue:`4285`.)
+  (Contributed by Ross Light; :gh:`48535`.)
 
 * The :mod:`!nntplib` and :mod:`imaplib` modules now support IPv6.
 
-  (Contributed by Derek Morr; :issue:`1655` and :issue:`1664`.)
+  (Contributed by Derek Morr; :gh:`45996` and :gh:`46005`.)
 
 * The :mod:`pickle` module has been adapted for better interoperability with
   Python 2.x when used with protocol 2 or lower.  The reorganization of the
@@ -429,7 +429,7 @@ New, Improved, and Deprecated Modules
   Python 3.x implementations, as it doesn't attempt to remain compatible with
   Python 2.x.
 
-  (Contributed by Alexandre Vassalotti and Antoine Pitrou, :issue:`6137`.)
+  (Contributed by Alexandre Vassalotti and Antoine Pitrou, :gh:`50387`.)
 
 * A new module, :mod:`importlib` was added.  It provides a complete, portable,
   pure Python reference implementation of the :keyword:`import` statement and its
@@ -458,7 +458,7 @@ Major performance enhancements have been added:
   collections and therefore the garbage collection overhead on long-running
   programs, depending on their particular use of datatypes.
 
-  (Contributed by Antoine Pitrou, :issue:`4688`.)
+  (Contributed by Antoine Pitrou, :gh:`48938`.)
 
 * Enabling a configure option named ``--with-computed-gotos``
   on compilers that support it (notably: gcc, SunPro, icc), the bytecode
@@ -467,12 +467,12 @@ Major performance enhancements have been added:
   the benchmark.
 
   (Contributed by Antoine Pitrou along with a number of other participants,
-  :issue:`4753`).
+  :gh:`49003`).
 
 * The decoding of UTF-8, UTF-16 and LATIN-1 is now two to four times
   faster.
 
-  (Contributed by Antoine Pitrou and Amaury Forgeot d'Arc, :issue:`4868`.)
+  (Contributed by Antoine Pitrou and Amaury Forgeot d'Arc, :gh:`49118`.)
 
 * The :mod:`json` module now has a C extension to substantially improve
   its performance.  In addition, the API was modified so that json works
@@ -481,12 +481,12 @@ Major performance enhancements have been added:
   which is defined in terms of Unicode.
 
   (Contributed by Bob Ippolito and converted to Py3.1 by Antoine Pitrou
-  and Benjamin Peterson; :issue:`4136`.)
+  and Benjamin Peterson; :gh:`48386`.)
 
 * Unpickling now interns the attribute names of pickled objects.  This saves
   memory and allows pickles to be smaller.
 
-  (Contributed by Jake McGuire and Antoine Pitrou; :issue:`5084`.)
+  (Contributed by Jake McGuire and Antoine Pitrou; :gh:`49334`.)
 
 IDLE
 ====
@@ -494,7 +494,7 @@ IDLE
 * IDLE's format menu now provides an option to strip trailing whitespace
   from a source file.
 
-  (Contributed by Roger D. Serwy; :issue:`5150`.)
+  (Contributed by Roger D. Serwy; :gh:`49400`.)
 
 Build and C API Changes
 =======================
@@ -520,21 +520,21 @@ Changes to Python's build process and to the C API include:
      >>> sys.int_info
      sys.int_info(bits_per_digit=30, sizeof_digit=4)
 
-  (Contributed by Mark Dickinson; :issue:`4258`.)
+  (Contributed by Mark Dickinson; :gh:`48508`.)
 
 * The :c:func:`PyLong_AsUnsignedLongLong()` function now handles a negative
   *pylong* by raising :exc:`OverflowError` instead of :exc:`TypeError`.
 
-  (Contributed by Mark Dickinson and Lisandro Dalcrin; :issue:`5175`.)
+  (Contributed by Mark Dickinson and Lisandro Dalcrin; :gh:`49425`.)
 
 * Deprecated :c:func:`!PyNumber_Int`.  Use :c:func:`PyNumber_Long` instead.
 
-  (Contributed by Mark Dickinson; :issue:`4910`.)
+  (Contributed by Mark Dickinson; :gh:`49160`.)
 
 * Added a new :c:func:`PyOS_string_to_double` function to replace the
   deprecated functions :c:func:`!PyOS_ascii_strtod` and :c:func:`!PyOS_ascii_atof`.
 
-  (Contributed by Mark Dickinson; :issue:`5914`.)
+  (Contributed by Mark Dickinson; :gh:`50164`.)
 
 * Added :c:type:`PyCapsule` as a replacement for the :c:type:`!PyCObject` API.
   The principal difference is that the new type has a well defined interface
@@ -542,7 +542,7 @@ Changes to Python's build process and to the C API include:
   for calling a destructor.  The old type had a problematic API and is now
   deprecated.
 
-  (Contributed by Larry Hastings; :issue:`5630`.)
+  (Contributed by Larry Hastings; :gh:`49880`.)
 
 Porting to Python 3.1
 =====================

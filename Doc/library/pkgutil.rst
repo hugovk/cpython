@@ -199,7 +199,7 @@ support.
    Resolve a name to an object.
 
    This functionality is used in numerous places in the standard library (see
-   :issue:`12915`) - and equivalent functionality is also in widely used
+   :gh:`57124`) - and equivalent functionality is also in widely used
    third-party packages such as setuptools, Django and Pyramid.
 
    It is expected that *name* will be a string in one of the following

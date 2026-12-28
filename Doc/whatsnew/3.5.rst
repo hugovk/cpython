@@ -77,18 +77,18 @@ New built-in features:
   Adding ``%`` formatting to bytes and bytearray.
 
 * New :meth:`bytes.hex`, :meth:`bytearray.hex` and :meth:`memoryview.hex`
-  methods. (Contributed by Arnon Yaari in :issue:`9951`.)
+  methods. (Contributed by Arnon Yaari in :gh:`54160`.)
 
 * :class:`memoryview` now supports tuple indexing (including multi-dimensional).
-  (Contributed by Antoine Pitrou in :issue:`23632`.)
+  (Contributed by Antoine Pitrou in :gh:`67820`.)
 
 * Generators have a new ``gi_yieldfrom`` attribute, which returns the
   object being iterated by ``yield from`` expressions. (Contributed
-  by Benno Leslie and Yury Selivanov in :issue:`24450`.)
+  by Benno Leslie and Yury Selivanov in :gh:`68638`.)
 
 * A new :exc:`RecursionError` exception is now raised when maximum
   recursion depth is reached.  (Contributed by Georg Brandl
-  in :issue:`19235`.)
+  in :gh:`63434`.)
 
 
 CPython implementation improvements:
@@ -96,7 +96,7 @@ CPython implementation improvements:
 * When the ``LC_TYPE`` locale is the POSIX locale (``C`` locale),
   :py:data:`sys.stdin` and :py:data:`sys.stdout` now use the
   ``surrogateescape`` error handler, instead of the ``strict`` error handler.
-  (Contributed by Victor Stinner in :issue:`19977`.)
+  (Contributed by Victor Stinner in :gh:`64176`.)
 
 * ``.pyo`` files are no longer used and have been replaced by a more flexible
   scheme that includes the optimization level explicitly in ``.pyc`` name.
@@ -137,12 +137,12 @@ Security improvements:
 
 * SSLv3 is now disabled throughout the standard library.
   It can still be enabled by instantiating a :class:`ssl.SSLContext`
-  manually.  (See :issue:`22638` for more details; this change was
+  manually.  (See :gh:`66828` for more details; this change was
   backported to CPython 3.4 and 2.7.)
 
 * HTTP cookie parsing is now stricter, in order to protect
   against potential injection attacks. (Contributed by Antoine Pitrou
-  in :issue:`22796`.)
+  in :gh:`66985`.)
 
 
 Windows improvements:
@@ -705,20 +705,20 @@ Some smaller changes made to the core Python language are:
 
 * Added the ``"namereplace"`` error handlers.  The ``"backslashreplace"``
   error handlers now work with decoding and translating.
-  (Contributed by Serhiy Storchaka in :issue:`19676` and :issue:`22286`.)
+  (Contributed by Serhiy Storchaka in :gh:`63875` and :gh:`66482`.)
 
 * The :option:`-b` option now affects comparisons of :class:`bytes` with
-  :class:`int`.  (Contributed by Serhiy Storchaka in :issue:`23681`.)
+  :class:`int`.  (Contributed by Serhiy Storchaka in :gh:`67869`.)
 
 * New Kazakh ``kz1048`` and Tajik ``koi8_t`` :ref:`codecs <standard-encodings>`.
-  (Contributed by Serhiy Storchaka in :issue:`22682` and :issue:`22681`.)
+  (Contributed by Serhiy Storchaka in :gh:`66872` and :gh:`66871`.)
 
 * Property docstrings are now writable. This is especially useful for
   :func:`collections.namedtuple` docstrings.
-  (Contributed by Berker Peksag in :issue:`24064`.)
+  (Contributed by Berker Peksag in :gh:`68252`.)
 
 * Circular imports involving relative imports are now supported.
-  (Contributed by Brett Cannon and Antoine Pitrou in :issue:`17636`.)
+  (Contributed by Brett Cannon and Antoine Pitrou in :gh:`61836`.)
 
 
 New Modules
@@ -738,7 +738,7 @@ zipapp
 
 The new :mod:`zipapp` module (specified in :pep:`441`) provides an API and
 command line tool for creating executable Python Zip Applications, which
-were introduced in Python 2.6 in :issue:`1739468`, but which were not well
+were introduced in Python 2.6 in :gh:`45107`, but which were not well
 publicized, either at the time or since.
 
 With the new module, bundling your application is as simple as putting all
@@ -751,7 +751,7 @@ and running:
     $ python myapp.pyz
 
 The module implementation has been contributed by Paul Moore in
-:issue:`23491`.
+:gh:`67679`.
 
 .. seealso::
 
@@ -767,7 +767,7 @@ argparse
 The :class:`~argparse.ArgumentParser` class now allows disabling
 :ref:`abbreviated usage <prefix-matching>` of long options by setting
 :ref:`allow_abbrev` to ``False``.  (Contributed by Jonathan Paugh,
-Steven Bethard, paul j3 and Daniel Eriksson in :issue:`14910`.)
+Steven Bethard, paul j3 and Daniel Eriksson in :gh:`59115`.)
 
 
 asyncio
@@ -783,11 +783,11 @@ Notable changes in the :mod:`asyncio` module since Python 3.4.0:
   (Contributed by Victor Stinner.)
 
 * The proactor event loop now supports SSL.
-  (Contributed by Antoine Pitrou and Victor Stinner in :issue:`22560`.)
+  (Contributed by Antoine Pitrou and Victor Stinner in :gh:`66750`.)
 
 * A new :meth:`loop.is_closed() <asyncio.loop.is_closed>` method to
   check if the event loop is closed.
-  (Contributed by Victor Stinner in :issue:`21326`.)
+  (Contributed by Victor Stinner in :gh:`65525`.)
 
 * A new :meth:`loop.create_task() <asyncio.loop.create_task>`
   to conveniently create and schedule a new :class:`~asyncio.Task`
@@ -873,21 +873,21 @@ bz2
 
 The :meth:`BZ2Decompressor.decompress <bz2.BZ2Decompressor.decompress>`
 method now accepts an optional *max_length* argument to limit the maximum
-size of decompressed data. (Contributed by Nikolaus Rath in :issue:`15955`.)
+size of decompressed data. (Contributed by Nikolaus Rath in :gh:`60159`.)
 
 
 cgi
 ---
 
 The :class:`!FieldStorage` class now supports the :term:`context manager`
-protocol.  (Contributed by Berker Peksag in :issue:`20289`.)
+protocol.  (Contributed by Berker Peksag in :gh:`64488`.)
 
 
 cmath
 -----
 
 A new function :func:`~cmath.isclose` provides a way to test for approximate
-equality.  (Contributed by Chris Barker and Tal Einat in :issue:`24270`.)
+equality.  (Contributed by Chris Barker and Tal Einat in :gh:`68458`.)
 
 
 code
@@ -895,7 +895,7 @@ code
 
 The :func:`InteractiveInterpreter.showtraceback() <code.InteractiveInterpreter.showtraceback>`
 method now prints the full chained traceback, just like the interactive
-interpreter.  (Contributed by Claudiu Popa in :issue:`17442`.)
+interpreter.  (Contributed by Claudiu Popa in :gh:`61644`.)
 
 
 collections
@@ -904,18 +904,18 @@ collections
 .. _whatsnew-ordereddict:
 
 The :class:`~collections.OrderedDict` class is now implemented in C, which
-makes it 4 to 100 times faster.  (Contributed by Eric Snow in :issue:`16991`.)
+makes it 4 to 100 times faster.  (Contributed by Eric Snow in :gh:`61195`.)
 
 :meth:`!OrderedDict.items`, :meth:`!OrderedDict.keys`,
 and :meth:`!OrderedDict.values` views now support :func:`reversed` iteration.
-(Contributed by Serhiy Storchaka in :issue:`19505`.)
+(Contributed by Serhiy Storchaka in :gh:`63704`.)
 
 The :class:`~collections.deque` class now defines
 :meth:`~collections.deque.index`, :meth:`~collections.deque.insert`, and
 :meth:`~collections.deque.copy`, and supports the ``+`` and ``*`` operators.
 This allows deques to be recognized as a :class:`~collections.abc.MutableSequence`
 and improves their substitutability for lists.
-(Contributed by Raymond Hettinger in :issue:`23704`.)
+(Contributed by Raymond Hettinger in :gh:`67892`.)
 
 Docstrings produced by :func:`~collections.namedtuple` can now be updated::
 
@@ -924,13 +924,13 @@ Docstrings produced by :func:`~collections.namedtuple` can now be updated::
     Point.x.__doc__ = 'abscissa'
     Point.y.__doc__ = 'ordinate'
 
-(Contributed by Berker Peksag in :issue:`24064`.)
+(Contributed by Berker Peksag in :gh:`68252`.)
 
 The :class:`~collections.UserString` class now implements the
 :meth:`~object.__getnewargs__`, :meth:`~object.__rmod__`, :meth:`~str.casefold`,
 :meth:`~str.format_map`, :meth:`~str.isprintable`, and :meth:`~str.maketrans`
 methods to match the corresponding methods of :class:`str`.
-(Contributed by Joe Jevnik in :issue:`22189`.)
+(Contributed by Joe Jevnik in :gh:`66385`.)
 
 
 collections.abc
@@ -939,15 +939,15 @@ collections.abc
 The :meth:`!Sequence.index` method now
 accepts *start* and *stop* arguments to match the corresponding methods
 of :class:`tuple`, :class:`list`, etc.
-(Contributed by Devin Jeanpierre in :issue:`23086`.)
+(Contributed by Devin Jeanpierre in :gh:`67275`.)
 
 A new :class:`~collections.abc.Generator` abstract base class. (Contributed
-by Stefan Behnel in :issue:`24018`.)
+by Stefan Behnel in :gh:`68206`.)
 
 New :class:`~collections.abc.Awaitable`, :class:`~collections.abc.Coroutine`,
 :class:`~collections.abc.AsyncIterator`, and
 :class:`~collections.abc.AsyncIterable` abstract base classes.
-(Contributed by Yury Selivanov in :issue:`24184`.)
+(Contributed by Yury Selivanov in :gh:`68372`.)
 
 For earlier Python versions, a backport of the new ABCs is available in an
 external :pypi:`PyPI package <backports_abc>`.
@@ -959,17 +959,17 @@ compileall
 A new :mod:`compileall` option, :samp:`-j {N}`, allows running *N* workers
 simultaneously to perform parallel bytecode compilation.
 The :func:`~compileall.compile_dir` function has a corresponding ``workers``
-parameter.  (Contributed by Claudiu Popa in :issue:`16104`.)
+parameter.  (Contributed by Claudiu Popa in :gh:`60308`.)
 
 Another new option, ``-r``, allows controlling the maximum recursion
-level for subdirectories.  (Contributed by Claudiu Popa in :issue:`19628`.)
+level for subdirectories.  (Contributed by Claudiu Popa in :gh:`63827`.)
 
 The ``-q`` command line option can now be specified more than once, in
 which case all output, including errors, will be suppressed.  The corresponding
 ``quiet`` parameter in :func:`~compileall.compile_dir`,
 :func:`~compileall.compile_file`, and :func:`~compileall.compile_path` can now
 accept an integer value indicating the level of output suppression.
-(Contributed by Thomas Kluyver in :issue:`21338`.)
+(Contributed by Thomas Kluyver in :gh:`65537`.)
 
 
 concurrent.futures
@@ -978,11 +978,11 @@ concurrent.futures
 The :meth:`Executor.map() <concurrent.futures.Executor.map>` method now accepts a
 *chunksize* argument to allow batching of tasks to improve performance when
 :meth:`~concurrent.futures.ProcessPoolExecutor` is used.
-(Contributed by Dan O'Reilly in :issue:`11271`.)
+(Contributed by Dan O'Reilly in :gh:`55480`.)
 
 The number of workers in the :class:`~concurrent.futures.ThreadPoolExecutor`
 constructor is optional now.  The default value is 5 times the number of CPUs.
-(Contributed by Claudiu Popa in :issue:`21527`.)
+(Contributed by Claudiu Popa in :gh:`65726`.)
 
 
 configparser
@@ -1012,7 +1012,7 @@ Example::
     >>> section.getlist('list')
     ['a', 'b', 'c', 'd', 'e', 'f', 'g']
 
-(Contributed by Łukasz Langa in :issue:`18159`.)
+(Contributed by Łukasz Langa in :gh:`62359`.)
 
 
 contextlib
@@ -1031,14 +1031,14 @@ don't provide any options to redirect it::
     >>> f.getvalue()
     'WARNING:root:warning\n'
 
-(Contributed by Berker Peksag in :issue:`22389`.)
+(Contributed by Berker Peksag in :gh:`66583`.)
 
 
 csv
 ---
 
 The :meth:`~csv.csvwriter.writerow` method now supports arbitrary iterables,
-not just sequences.  (Contributed by Serhiy Storchaka in :issue:`23171`.)
+not just sequences.  (Contributed by Serhiy Storchaka in :gh:`67360`.)
 
 
 curses
@@ -1046,14 +1046,14 @@ curses
 
 The new :func:`~curses.update_lines_cols` function updates the :data:`~curses.LINES`
 and :data:`~curses.COLS` module variables.  This is useful for detecting
-manual screen resizing.  (Contributed by Arnon Yaari in :issue:`4254`.)
+manual screen resizing.  (Contributed by Arnon Yaari in :gh:`48504`.)
 
 
 dbm
 ---
 
 :func:`dumb.open <dbm.dumb.open>` always creates a new database when the flag
-has the value ``"n"``.  (Contributed by Claudiu Popa in :issue:`18039`.)
+has the value ``"n"``.  (Contributed by Claudiu Popa in :gh:`62239`.)
 
 
 difflib
@@ -1064,11 +1064,11 @@ The charset of HTML documents generated by
 can now be customized by using a new *charset* keyword-only argument.
 The default charset of HTML document changed from ``"ISO-8859-1"``
 to ``"utf-8"``.
-(Contributed by Berker Peksag in :issue:`2052`.)
+(Contributed by Berker Peksag in :gh:`46328`.)
 
 The :func:`~difflib.diff_bytes` function can now compare lists of byte
 strings.  This fixes a regression from Python 2.
-(Contributed by Terry J. Reedy and Greg Ward in :issue:`17445`.)
+(Contributed by Terry J. Reedy and Greg Ward in :gh:`61647`.)
 
 
 distutils
@@ -1076,11 +1076,11 @@ distutils
 
 Both the ``build`` and ``build_ext`` commands now accept a ``-j`` option to
 enable parallel building of extension modules.
-(Contributed by Antoine Pitrou in :issue:`5309`.)
+(Contributed by Antoine Pitrou in :gh:`49559`.)
 
 The ``distutils`` module now supports ``xz`` compression, and can be
 enabled by passing ``xztar`` as an argument to ``bdist --format``.
-(Contributed by Serhiy Storchaka in :issue:`16314`.)
+(Contributed by Serhiy Storchaka in :gh:`60518`.)
 
 
 doctest
@@ -1088,7 +1088,7 @@ doctest
 
 The :func:`~doctest.DocTestSuite` function returns an empty
 :class:`unittest.TestSuite` if *module* contains no docstrings, instead of
-raising :exc:`ValueError`.  (Contributed by Glenn Jones in :issue:`15916`.)
+raising :exc:`ValueError`.  (Contributed by Glenn Jones in :gh:`60120`.)
 
 
 email
@@ -1098,24 +1098,24 @@ A new policy option :attr:`Policy.mangle_from_ <email.policy.Policy.mangle_from_
 controls whether or not lines that start with ``"From "`` in email bodies are
 prefixed with a ``">"`` character by generators.  The default is ``True`` for
 :attr:`~email.policy.compat32` and ``False`` for all other policies.
-(Contributed by Milan Oberkirch in :issue:`20098`.)
+(Contributed by Milan Oberkirch in :gh:`64297`.)
 
 A new
 :meth:`Message.get_content_disposition() <email.message.Message.get_content_disposition>`
 method provides easy access to a canonical value for the
 :mailheader:`Content-Disposition` header.
-(Contributed by Abhilash Raj in :issue:`21083`.)
+(Contributed by Abhilash Raj in :gh:`65282`.)
 
 A new policy option :attr:`EmailPolicy.utf8 <email.policy.EmailPolicy.utf8>`
 can be set to ``True`` to encode email headers using the UTF-8 charset instead
 of using encoded words.  This allows ``Messages`` to be formatted according to
 :rfc:`6532` and used with an SMTP server that supports the :rfc:`6531`
 ``SMTPUTF8`` extension.  (Contributed by R. David Murray in
-:issue:`24211`.)
+:gh:`68399`.)
 
 The :class:`mime.text.MIMEText <email.mime.text.MIMEText>` constructor now
 accepts a :class:`charset.Charset <email.charset.Charset>` instance.
-(Contributed by Claude Paroz and Berker Peksag in :issue:`16324`.)
+(Contributed by Claude Paroz and Berker Peksag in :gh:`60528`.)
 
 
 enum
@@ -1130,7 +1130,7 @@ specify the initial number of enum values if only *names* are provided::
     >>> Animal.dog
     <Animal.dog: 11>
 
-(Contributed by Ethan Furman in :issue:`21706`.)
+(Contributed by Ethan Furman in :gh:`65905`.)
 
 
 faulthandler
@@ -1140,7 +1140,7 @@ The :func:`~faulthandler.enable`, :func:`~faulthandler.register`,
 :func:`~faulthandler.dump_traceback` and
 :func:`~faulthandler.dump_traceback_later` functions now accept file
 descriptors in addition to file-like objects.
-(Contributed by Wei Wu in :issue:`23566`.)
+(Contributed by Wei Wu in :gh:`67754`.)
 
 
 functools
@@ -1150,7 +1150,7 @@ functools
 
 Most of the :deco:`~functools.lru_cache` machinery is now implemented in C, making
 it significantly faster.  (Contributed by Matt Joiner, Alexey Kachayev, and
-Serhiy Storchaka in :issue:`14373`.)
+Serhiy Storchaka in :gh:`58581`.)
 
 
 glob
@@ -1158,7 +1158,7 @@ glob
 
 The :func:`~glob.iglob` and :func:`~glob.glob` functions now support recursive
 search in subdirectories, using the ``"**"`` pattern.
-(Contributed by Serhiy Storchaka in :issue:`13968`.)
+(Contributed by Serhiy Storchaka in :gh:`58176`.)
 
 
 gzip
@@ -1166,7 +1166,7 @@ gzip
 
 The *mode* argument of the :class:`~gzip.GzipFile` constructor now
 accepts ``"x"`` to request exclusive creation.
-(Contributed by Tim Heaney in :issue:`19222`.)
+(Contributed by Tim Heaney in :gh:`63421`.)
 
 
 heapq
@@ -1185,7 +1185,7 @@ comparison::
     >>> list(heapq.merge(reversed(a), reversed(b), key=len, reverse=True))
     ['55555', '6666', '777', '88', '9']
 
-(Contributed by Raymond Hettinger in :issue:`13742`.)
+(Contributed by Raymond Hettinger in :gh:`57951`.)
 
 
 http
@@ -1193,7 +1193,7 @@ http
 
 A new :class:`HTTPStatus <http.HTTPStatus>` enum that defines a set of
 HTTP status codes, reason phrases and long descriptions written in English.
-(Contributed by Demian Brecht in :issue:`21793`.)
+(Contributed by Demian Brecht in :gh:`65992`.)
 
 
 http.client
@@ -1215,7 +1215,7 @@ and will reconnect on the next request::
         except http.client.RemoteDisconnected:
             pass
 
-(Contributed by Martin Panter in :issue:`3566`.)
+(Contributed by Martin Panter in :gh:`47816`.)
 
 
 idlelib and IDLE
@@ -1234,18 +1234,18 @@ imaplib
 The :class:`~imaplib.IMAP4` class now supports the :term:`context manager` protocol.
 When used in a :keyword:`with` statement, the IMAP4 ``LOGOUT``
 command will be called automatically at the end of the block.
-(Contributed by Tarek Ziadé and Serhiy Storchaka in :issue:`4972`.)
+(Contributed by Tarek Ziadé and Serhiy Storchaka in :gh:`49222`.)
 
 The :mod:`imaplib` module now supports :rfc:`5161` (ENABLE Extension)
 and :rfc:`6855` (UTF-8 Support) via the :meth:`IMAP4.enable() <imaplib.IMAP4.enable>`
 method.  A new :attr:`IMAP4.utf8_enabled <imaplib.IMAP4.utf8_enabled>`
 attribute tracks whether or not :rfc:`6855` support is enabled.
 (Contributed by Milan Oberkirch, R. David Murray, and Maciej Szulik in
-:issue:`21800`.)
+:gh:`65999`.)
 
 The :mod:`imaplib` module now automatically encodes non-ASCII string usernames
 and passwords using UTF-8, as recommended by the RFCs.  (Contributed by Milan
-Oberkirch in :issue:`21800`.)
+Oberkirch in :gh:`65999`.)
 
 
 imghdr
@@ -1253,9 +1253,9 @@ imghdr
 
 The :func:`!what` function now recognizes the
 `OpenEXR <https://www.openexr.com>`_ format
-(contributed by Martin Vignali and Claudiu Popa in :issue:`20295`),
+(contributed by Martin Vignali and Claudiu Popa in :gh:`64494`),
 and the `WebP <https://en.wikipedia.org/wiki/WebP>`_ format
-(contributed by Fabrice Aneche and Claudiu Popa in :issue:`20197`.)
+(contributed by Fabrice Aneche and Claudiu Popa in :gh:`64396`.)
 
 
 importlib
@@ -1263,27 +1263,27 @@ importlib
 
 The :class:`util.LazyLoader <importlib.util.LazyLoader>` class allows for
 lazy loading of modules in applications where startup time is important.
-(Contributed by Brett Cannon in :issue:`17621`.)
+(Contributed by Brett Cannon in :gh:`61821`.)
 
 The :func:`abc.InspectLoader.source_to_code() <importlib.abc.InspectLoader.source_to_code>`
 method is now a static method.  This makes it easier to initialize a module
 object with code compiled from a string by running
 ``exec(code, module.__dict__)``.
-(Contributed by Brett Cannon in :issue:`21156`.)
+(Contributed by Brett Cannon in :gh:`65355`.)
 
 The new :func:`util.module_from_spec() <importlib.util.module_from_spec>`
 function is now the preferred way to create a new module.  As opposed to
 creating a :class:`types.ModuleType` instance directly, this new function
 will set the various import-controlled attributes based on the passed-in
-spec object.  (Contributed by Brett Cannon in :issue:`20383`.)
+spec object.  (Contributed by Brett Cannon in :gh:`64582`.)
 
 
 inspect
 -------
 
 Both the :class:`~inspect.Signature` and :class:`~inspect.Parameter` classes are
-now picklable and hashable.  (Contributed by Yury Selivanov in :issue:`20726`
-and :issue:`20334`.)
+now picklable and hashable.  (Contributed by Yury Selivanov in :gh:`64925`
+and :gh:`64533`.)
 
 A new
 :meth:`BoundArguments.apply_defaults() <inspect.BoundArguments.apply_defaults>`
@@ -1295,17 +1295,17 @@ method provides a way to set default values for missing arguments::
     >>> ba.arguments
     OrderedDict([('a', 'spam'), ('b', 'ham'), ('args', ())])
 
-(Contributed by Yury Selivanov in :issue:`24190`.)
+(Contributed by Yury Selivanov in :gh:`68378`.)
 
 A new class method
 :meth:`Signature.from_callable() <inspect.Signature.from_callable>` makes
 subclassing of :class:`~inspect.Signature` easier.  (Contributed
-by Yury Selivanov and Eric Snow in :issue:`17373`.)
+by Yury Selivanov and Eric Snow in :gh:`61575`.)
 
 The :func:`~inspect.signature` function now accepts a *follow_wrapped*
 optional keyword argument, which, when set to ``False``, disables automatic
 following of ``__wrapped__`` links.
-(Contributed by Yury Selivanov in :issue:`20691`.)
+(Contributed by Yury Selivanov in :gh:`64890`.)
 
 A set of new functions to inspect
 :term:`coroutine functions <coroutine function>` and
@@ -1313,12 +1313,12 @@ A set of new functions to inspect
 :func:`~inspect.iscoroutine`, :func:`~inspect.iscoroutinefunction`,
 :func:`~inspect.isawaitable`, :func:`~inspect.getcoroutinelocals`,
 and :func:`~inspect.getcoroutinestate`.
-(Contributed by Yury Selivanov in :issue:`24017` and :issue:`24400`.)
+(Contributed by Yury Selivanov in :gh:`68205` and :gh:`68588`.)
 
 The :func:`~inspect.stack`, :func:`~inspect.trace`,
 :func:`~inspect.getouterframes`, and :func:`~inspect.getinnerframes`
 functions now return a list of named tuples.
-(Contributed by Daniel Shahaf in :issue:`16808`.)
+(Contributed by Daniel Shahaf in :gh:`61012`.)
 
 
 io
@@ -1328,7 +1328,7 @@ A new :meth:`BufferedIOBase.readinto1() <io.BufferedIOBase.readinto1>`
 method, that uses at most one call to the underlying raw stream's
 :meth:`RawIOBase.read() <io.RawIOBase.read>` or
 :meth:`RawIOBase.readinto() <io.RawIOBase.readinto>` methods.
-(Contributed by Nikolaus Rath in :issue:`20578`.)
+(Contributed by Nikolaus Rath in :gh:`64777`.)
 
 
 ipaddress
@@ -1344,7 +1344,7 @@ network objects from existing addresses::
     >>> ipaddress.IPv4Network(('127.0.0.0', '255.0.0.0'))
     IPv4Network('127.0.0.0/8')
 
-(Contributed by Peter Moody and Antoine Pitrou in :issue:`16531`.)
+(Contributed by Peter Moody and Antoine Pitrou in :gh:`60735`.)
 
 A new :attr:`~ipaddress.IPv4Address.reverse_pointer` attribute for the
 :class:`~ipaddress.IPv4Address` and :class:`~ipaddress.IPv6Address` classes
@@ -1358,7 +1358,7 @@ returns the name of the reverse DNS PTR record::
     >>> addr6.reverse_pointer
     '1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa'
 
-(Contributed by Leon Weber in :issue:`20480`.)
+(Contributed by Leon Weber in :gh:`64679`.)
 
 
 json
@@ -1367,11 +1367,11 @@ json
 The :mod:`json.tool` command line interface now preserves the order of keys in
 JSON objects passed in input.  The new ``--sort-keys`` option can be used
 to sort the keys alphabetically. (Contributed by Berker Peksag
-in :issue:`21650`.)
+in :gh:`65849`.)
 
 JSON decoder now raises :exc:`~json.JSONDecodeError` instead of
 :exc:`ValueError` to provide better context information about the error.
-(Contributed by Serhiy Storchaka in :issue:`19361`.)
+(Contributed by Serhiy Storchaka in :gh:`63560`.)
 
 
 linecache
@@ -1381,7 +1381,7 @@ A new :func:`~linecache.lazycache` function can be used to capture information
 about a non-file-based module to permit getting its lines later via
 :func:`~linecache.getline`. This avoids doing I/O until a line is actually
 needed, without having to carry the module globals around indefinitely.
-(Contributed by Robert Collins in :issue:`17911`.)
+(Contributed by Robert Collins in :gh:`62111`.)
 
 
 locale
@@ -1400,7 +1400,7 @@ a normalized number string, taking the ``LC_NUMERIC`` settings into account::
     >>> locale.delocalize('1,234.56')
     '1234.56'
 
-(Contributed by Cédric Krier in :issue:`13918`.)
+(Contributed by Cédric Krier in :gh:`58126`.)
 
 
 logging
@@ -1419,12 +1419,12 @@ tuples::
     ...     logging.error('exception', exc_info=ex)
     ERROR:root:exception
 
-(Contributed by Yury Selivanov in :issue:`20537`.)
+(Contributed by Yury Selivanov in :gh:`64736`.)
 
 The :class:`handlers.HTTPHandler <logging.handlers.HTTPHandler>` class now
 accepts an optional :class:`ssl.SSLContext` instance to configure SSL
 settings used in an HTTP connection.
-(Contributed by Alex Gaynor in :issue:`22788`.)
+(Contributed by Alex Gaynor in :gh:`66977`.)
 
 The :class:`handlers.QueueListener <logging.handlers.QueueListener>` class now
 takes a *respect_handler_level* keyword argument which, if set to ``True``,
@@ -1438,21 +1438,21 @@ lzma
 The :meth:`LZMADecompressor.decompress() <lzma.LZMADecompressor.decompress>`
 method now accepts an optional *max_length* argument to limit the maximum
 size of decompressed data.
-(Contributed by Martin Panter in :issue:`15955`.)
+(Contributed by Martin Panter in :gh:`60159`.)
 
 
 math
 ----
 
 Two new constants have been added to the :mod:`math` module: :data:`~math.inf`
-and :data:`~math.nan`.  (Contributed by Mark Dickinson in :issue:`23185`.)
+and :data:`~math.nan`.  (Contributed by Mark Dickinson in :gh:`67374`.)
 
 A new function :func:`~math.isclose` provides a way to test for approximate
-equality. (Contributed by Chris Barker and Tal Einat in :issue:`24270`.)
+equality. (Contributed by Chris Barker and Tal Einat in :gh:`68458`.)
 
 A new :func:`~math.gcd` function has been added.  The :func:`!fractions.gcd`
 function is now deprecated. (Contributed by Mark Dickinson and Serhiy
-Storchaka in :issue:`22486`.)
+Storchaka in :gh:`66676`.)
 
 
 multiprocessing
@@ -1460,7 +1460,7 @@ multiprocessing
 
 :func:`sharedctypes.synchronized() <multiprocessing.sharedctypes.synchronized>`
 objects now support the :term:`context manager` protocol.
-(Contributed by Charles-François Natali in :issue:`21565`.)
+(Contributed by Charles-François Natali in :gh:`65764`.)
 
 
 operator
@@ -1468,11 +1468,11 @@ operator
 
 :func:`~operator.attrgetter`, :func:`~operator.itemgetter`,
 and :func:`~operator.methodcaller` objects now support pickling.
-(Contributed by Josh Rosenberg and Serhiy Storchaka in :issue:`22955`.)
+(Contributed by Josh Rosenberg and Serhiy Storchaka in :gh:`67144`.)
 
 New :func:`~operator.matmul` and :func:`~operator.imatmul` functions
 to perform matrix multiplication.
-(Contributed by Benjamin Peterson in :issue:`21176`.)
+(Contributed by Benjamin Peterson in :gh:`65375`.)
 
 
 os
@@ -1483,25 +1483,25 @@ The new :func:`~os.scandir` function returning an iterator of
 extracts file attributes while scanning a directory, removing the need to
 perform subsequent system calls to determine file type or attributes, which may
 significantly improve performance.  (Contributed by Ben Hoyt with the help
-of Victor Stinner in :issue:`22524`.)
+of Victor Stinner in :gh:`66714`.)
 
 On Windows, a new
 :attr:`stat_result.st_file_attributes <os.stat_result.st_file_attributes>`
 attribute is now available.  It corresponds to the ``dwFileAttributes`` member
 of the ``BY_HANDLE_FILE_INFORMATION`` structure returned by
-``GetFileInformationByHandle()``.  (Contributed by Ben Hoyt in :issue:`21719`.)
+``GetFileInformationByHandle()``.  (Contributed by Ben Hoyt in :gh:`65918`.)
 
 The :func:`~os.urandom` function now uses the ``getrandom()`` syscall on Linux 3.17
 or newer, and ``getentropy()`` on OpenBSD 5.6 and newer, removing the need to
 use ``/dev/urandom`` and avoiding failures due to potential file descriptor
-exhaustion.  (Contributed by Victor Stinner in :issue:`22181`.)
+exhaustion.  (Contributed by Victor Stinner in :gh:`66377`.)
 
 New :func:`~os.get_blocking` and :func:`~os.set_blocking` functions allow
 getting and setting a file descriptor's blocking mode (:const:`~os.O_NONBLOCK`.)
-(Contributed by Victor Stinner in :issue:`22054`.)
+(Contributed by Victor Stinner in :gh:`66253`.)
 
 The :func:`~os.truncate` and :func:`~os.ftruncate` functions are now supported
-on Windows.  (Contributed by Steve Dower in :issue:`23668`.)
+on Windows.  (Contributed by Steve Dower in :gh:`67856`.)
 
 There is a new :func:`os.path.commonpath` function returning the longest
 common sub-path of each passed pathname.  Unlike the
@@ -1514,7 +1514,7 @@ path::
     >>> os.path.commonpath(['/usr/lib', '/usr/local/lib'])
     '/usr'
 
-(Contributed by Rafik Draoui and Serhiy Storchaka in :issue:`10395`.)
+(Contributed by Rafik Draoui and Serhiy Storchaka in :gh:`54604`.)
 
 
 pathlib
@@ -1530,20 +1530,20 @@ be either another :class:`~pathlib.Path` object, or a string::
     >>> p1.samefile(p2)
     True
 
-(Contributed by Vajrasky Kok and Antoine Pitrou in :issue:`19775`.)
+(Contributed by Vajrasky Kok and Antoine Pitrou in :gh:`63974`.)
 
 The :meth:`Path.mkdir() <pathlib.Path.mkdir>` method now accepts a new optional
 *exist_ok* argument to match ``mkdir -p`` and :func:`os.makedirs`
-functionality.  (Contributed by Berker Peksag in :issue:`21539`.)
+functionality.  (Contributed by Berker Peksag in :gh:`65738`.)
 
 There is a new :meth:`Path.expanduser() <pathlib.Path.expanduser>` method to
 expand ``~`` and ``~user`` prefixes.  (Contributed by Serhiy Storchaka and
-Claudiu Popa in :issue:`19776`.)
+Claudiu Popa in :gh:`63975`.)
 
 A new :meth:`Path.home() <pathlib.Path.home>` class method can be used to get
 a :class:`~pathlib.Path` instance representing the user’s home
 directory.
-(Contributed by Victor Salgado and Mayank Tripathi in :issue:`19777`.)
+(Contributed by Victor Salgado and Mayank Tripathi in :gh:`63976`.)
 
 New :meth:`Path.write_text() <pathlib.Path.write_text>`,
 :meth:`Path.read_text() <pathlib.Path.read_text>`,
@@ -1559,7 +1559,7 @@ The following code snippet will create or rewrite existing file
     >>> p.expanduser().write_text('ham')
     3
 
-(Contributed by Christopher Welborn in :issue:`20218`.)
+(Contributed by Christopher Welborn in :gh:`64417`.)
 
 
 pickle
@@ -1568,7 +1568,7 @@ pickle
 Nested objects, such as unbound methods or nested classes, can now be pickled
 using :ref:`pickle protocols <pickle-protocols>` older than protocol version 4.
 Protocol version 4 already supports these cases.  (Contributed by Serhiy
-Storchaka in :issue:`23611`.)
+Storchaka in :gh:`67799`.)
 
 
 poplib
@@ -1576,7 +1576,7 @@ poplib
 
 A new :meth:`POP3.utf8() <poplib.POP3.utf8>` command enables :rfc:`6856`
 (Internationalized Email) support, if a POP server supports it.
-(Contributed by Milan OberKirch in :issue:`21804`.)
+(Contributed by Milan OberKirch in :gh:`66003`.)
 
 
 re
@@ -1592,14 +1592,14 @@ allowed in lookbehind assertions::
     >>> pat.match('bbc')
     <_sre.SRE_Match object; span=(0, 3), match='bbc'>
 
-(Contributed by Serhiy Storchaka in :issue:`9179`.)
+(Contributed by Serhiy Storchaka in :gh:`53425`.)
 
 The number of capturing groups in regular expressions is no longer limited to
-100.  (Contributed by Serhiy Storchaka in :issue:`22437`.)
+100.  (Contributed by Serhiy Storchaka in :gh:`66627`.)
 
 The :func:`~re.sub` and :func:`~re.subn` functions now replace unmatched
 groups with empty strings instead of raising an exception.
-(Contributed by Serhiy Storchaka in :issue:`1519638`.)
+(Contributed by Serhiy Storchaka in :gh:`43640`.)
 
 The :class:`re.error <re.PatternError>` exceptions have new attributes,
 :attr:`~re.PatternError.msg`, :attr:`~re.PatternError.pattern`,
@@ -1615,7 +1615,7 @@ information about the error::
        ...
     sre_constants.error: multiple repeat at position 16 (line 3, column 7)
 
-(Contributed by Serhiy Storchaka in :issue:`22578`.)
+(Contributed by Serhiy Storchaka in :gh:`66768`.)
 
 
 readline
@@ -1623,7 +1623,7 @@ readline
 
 A new :func:`~readline.append_history_file` function can be used to append
 the specified number of trailing elements in history to the given file.
-(Contributed by Bruno Cauet in :issue:`22940`.)
+(Contributed by Bruno Cauet in :gh:`67129`.)
 
 
 selectors
@@ -1631,7 +1631,7 @@ selectors
 
 The new :class:`~selectors.DevpollSelector` supports efficient
 ``/dev/poll`` polling on Solaris.
-(Contributed by Giampaolo Rodola' in :issue:`18931`.)
+(Contributed by Giampaolo Rodola' in :gh:`63131`.)
 
 
 shutil
@@ -1641,22 +1641,22 @@ The :func:`~shutil.move` function now accepts a *copy_function* argument,
 allowing, for example, the :func:`~shutil.copy` function to be used instead of
 the default :func:`~shutil.copy2` if there is a need to ignore file metadata
 when moving.
-(Contributed by Claudiu Popa in :issue:`19840`.)
+(Contributed by Claudiu Popa in :gh:`64039`.)
 
 The :func:`~shutil.make_archive` function now supports the *xztar* format.
-(Contributed by Serhiy Storchaka in :issue:`5411`.)
+(Contributed by Serhiy Storchaka in :gh:`49661`.)
 
 
 signal
 ------
 
 On Windows, the :func:`~signal.set_wakeup_fd` function now also supports
-socket handles.  (Contributed by Victor Stinner in :issue:`22018`.)
+socket handles.  (Contributed by Victor Stinner in :gh:`66217`.)
 
 Various ``SIG*`` constants in the :mod:`signal` module have been converted into
 :mod:`Enums <enum>`.  This allows meaningful names to be printed
 during debugging, instead of integer "magic numbers".
-(Contributed by Giampaolo Rodola' in :issue:`21076`.)
+(Contributed by Giampaolo Rodola' in :gh:`65275`.)
 
 
 smtpd
@@ -1671,14 +1671,14 @@ method as a byte string.  The default is ``True`` for backward compatibility
 reasons, but will change to ``False`` in Python 3.6.  If *decode_data* is set
 to ``False``, the ``process_message`` method must be prepared to accept keyword
 arguments.
-(Contributed by Maciej Szulik in :issue:`19662`.)
+(Contributed by Maciej Szulik in :gh:`63861`.)
 
 The :class:`!SMTPServer` class now advertises the ``8BITMIME`` extension
 (:rfc:`6152`) if *decode_data* has been set ``True``.  If the client
 specifies ``BODY=8BITMIME`` on the ``MAIL`` command, it is passed to
 :meth:`!SMTPServer.process_message`
 via the *mail_options* keyword.
-(Contributed by Milan Oberkirch and R.  David Murray in :issue:`21795`.)
+(Contributed by Milan Oberkirch and R.  David Murray in :gh:`65994`.)
 
 The :class:`!SMTPServer` class now also supports the ``SMTPUTF8``
 extension (:rfc:`6531`: Internationalized Email).  If the client specified
@@ -1686,11 +1686,11 @@ extension (:rfc:`6531`: Internationalized Email).  If the client specified
 :meth:`!SMTPServer.process_message`
 via the *mail_options* keyword.  It is the responsibility of the
 ``process_message`` method to correctly handle the ``SMTPUTF8`` data.
-(Contributed by Milan Oberkirch in :issue:`21725`.)
+(Contributed by Milan Oberkirch in :gh:`65924`.)
 
 It is now possible to provide, directly or via name resolution, IPv6
 addresses in the :class:`!SMTPServer` constructor, and have it
-successfully connect.  (Contributed by Milan Oberkirch in :issue:`14758`.)
+successfully connect.  (Contributed by Milan Oberkirch in :gh:`58963`.)
 
 
 smtplib
@@ -1698,16 +1698,16 @@ smtplib
 
 A new :meth:`SMTP.auth() <smtplib.SMTP.auth>` method provides a convenient way to
 implement custom authentication mechanisms. (Contributed by Milan
-Oberkirch in :issue:`15014`.)
+Oberkirch in :gh:`59219`.)
 
 The :meth:`SMTP.set_debuglevel() <smtplib.SMTP.set_debuglevel>` method now
 accepts an additional debuglevel (2), which enables timestamps in debug
-messages. (Contributed by Gavin Chappell and Maciej Szulik in :issue:`16914`.)
+messages. (Contributed by Gavin Chappell and Maciej Szulik in :gh:`61118`.)
 
 Both the :meth:`SMTP.sendmail() <smtplib.SMTP.sendmail>` and
 :meth:`SMTP.send_message() <smtplib.SMTP.send_message>` methods now
 support :rfc:`6531` (SMTPUTF8).
-(Contributed by Milan Oberkirch and R. David Murray in :issue:`22027`.)
+(Contributed by Milan Oberkirch and R. David Murray in :gh:`66226`.)
 
 
 sndhdr
@@ -1715,30 +1715,30 @@ sndhdr
 
 The :func:`!what` and :func:`!whathdr` functions  now return
 a :func:`~collections.namedtuple`.  (Contributed by Claudiu Popa in
-:issue:`18615`.)
+:gh:`62815`.)
 
 
 socket
 ------
 
 Functions with timeouts now use a monotonic clock, instead of a system clock.
-(Contributed by Victor Stinner in :issue:`22043`.)
+(Contributed by Victor Stinner in :gh:`66242`.)
 
 A new :meth:`socket.sendfile() <socket.socket.sendfile>` method allows
 sending a file over a socket by using the high-performance :func:`os.sendfile`
 function on UNIX, resulting in uploads being from 2 to 3 times faster than when
 using plain :meth:`socket.send() <socket.socket.send>`.
-(Contributed by Giampaolo Rodola' in :issue:`17552`.)
+(Contributed by Giampaolo Rodola' in :gh:`61752`.)
 
 The :meth:`socket.sendall() <socket.socket.sendall>` method no longer resets the
 socket timeout every time bytes are received or sent.  The socket timeout is
 now the maximum total duration to send all data.
-(Contributed by Victor Stinner in :issue:`23853`.)
+(Contributed by Victor Stinner in :gh:`68041`.)
 
 The *backlog* argument of the :meth:`socket.listen() <socket.socket.listen>`
 method is now optional.  By default it is set to
 :data:`SOMAXCONN <socket.SOMAXCONN>` or to ``128``, whichever is less.
-(Contributed by Charles-François Natali in :issue:`21455`.)
+(Contributed by Charles-François Natali in :gh:`65654`.)
 
 
 ssl
@@ -1749,7 +1749,7 @@ ssl
 Memory BIO Support
 ~~~~~~~~~~~~~~~~~~
 
-(Contributed by Geert Jansen in :issue:`21965`.)
+(Contributed by Geert Jansen in :gh:`66164`.)
 
 The new :class:`~ssl.SSLObject` class has been added to provide SSL protocol
 support for cases when the network I/O capabilities of :class:`~ssl.SSLSocket`
@@ -1769,7 +1769,7 @@ to create a new ``SSLObject`` instance.
 Application-Layer Protocol Negotiation Support
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-(Contributed by Benjamin Peterson in :issue:`20188`.)
+(Contributed by Benjamin Peterson in :gh:`64387`.)
 
 Where OpenSSL support is present, the :mod:`ssl` module now implements
 the *Application-Layer Protocol Negotiation* TLS extension as described
@@ -1790,25 +1790,25 @@ Other Changes
 
 There is a new :meth:`SSLSocket.version() <ssl.SSLSocket.version>` method to
 query the actual protocol version in use.
-(Contributed by Antoine Pitrou in :issue:`20421`.)
+(Contributed by Antoine Pitrou in :gh:`64620`.)
 
 The :class:`~ssl.SSLSocket` class now implements
 a :meth:`!SSLSocket.sendfile` method.
-(Contributed by Giampaolo Rodola' in :issue:`17552`.)
+(Contributed by Giampaolo Rodola' in :gh:`61752`.)
 
 The :meth:`!SSLSocket.send` method now raises either
 the :exc:`ssl.SSLWantReadError` or :exc:`ssl.SSLWantWriteError` exception on a
 non-blocking socket if the operation would block. Previously, it would return
-``0``.  (Contributed by Nikolaus Rath in :issue:`20951`.)
+``0``.  (Contributed by Nikolaus Rath in :gh:`65150`.)
 
 The :func:`~ssl.cert_time_to_seconds` function now interprets the input time
 as UTC and not as local time, per :rfc:`5280`.  Additionally, the return
-value is always an :class:`int`. (Contributed by Akira Li in :issue:`19940`.)
+value is always an :class:`int`. (Contributed by Akira Li in :gh:`64139`.)
 
 New :meth:`!SSLObject.shared_ciphers` and
 :meth:`SSLSocket.shared_ciphers() <ssl.SSLSocket.shared_ciphers>` methods return
 the list of ciphers sent by the client during the handshake.
-(Contributed by Benjamin Peterson in :issue:`23186`.)
+(Contributed by Benjamin Peterson in :gh:`67375`.)
 
 The :meth:`SSLSocket.do_handshake() <ssl.SSLSocket.do_handshake>`,
 :meth:`SSLSocket.read() <ssl.SSLSocket.read>`,
@@ -1816,10 +1816,10 @@ The :meth:`SSLSocket.do_handshake() <ssl.SSLSocket.do_handshake>`,
 :meth:`SSLSocket.write() <ssl.SSLSocket.write>` methods of the :class:`~ssl.SSLSocket`
 class no longer reset the socket timeout every time bytes are received or sent.
 The socket timeout is now the maximum total duration of the method.
-(Contributed by Victor Stinner in :issue:`23853`.)
+(Contributed by Victor Stinner in :gh:`68041`.)
 
 The :func:`!match_hostname` function now supports matching of IP addresses.
-(Contributed by Antoine Pitrou in :issue:`23239`.)
+(Contributed by Antoine Pitrou in :gh:`67428`.)
 
 
 sqlite3
@@ -1827,8 +1827,8 @@ sqlite3
 
 The :class:`~sqlite3.Row` class now fully supports the sequence protocol,
 in particular :func:`reversed` iteration and slice indexing.
-(Contributed by Claudiu Popa in :issue:`10203`; by Lucas Sinclair,
-Jessica McKellar, and  Serhiy Storchaka in :issue:`13583`.)
+(Contributed by Claudiu Popa in :gh:`54412`; by Lucas Sinclair,
+Jessica McKellar, and  Serhiy Storchaka in :gh:`57792`.)
 
 
 .. _whatsnew-subprocess:
@@ -1842,7 +1842,7 @@ It runs the specified command and returns a
 process.  The new API is more consistent and is the recommended approach
 to invoking subprocesses in Python code that does not need to maintain
 compatibility with earlier Python versions.
-(Contributed by Thomas Kluyver in :issue:`23342`.)
+(Contributed by Thomas Kluyver in :gh:`67531`.)
 
 Examples::
 
@@ -1868,11 +1868,11 @@ is created by an :keyword:`async def` function.  A corresponding
 :func:`!get_coroutine_wrapper` can be used to obtain a currently set
 wrapper.  Both functions are :term:`provisional <provisional API>`,
 and are intended for debugging purposes only.  (Contributed by Yury Selivanov
-in :issue:`24017`.)
+in :gh:`68205`.)
 
 A new :func:`~sys.is_finalizing` function can be used to check if the Python
 interpreter is :term:`shutting down <interpreter shutdown>`.
-(Contributed by Antoine Pitrou in :issue:`22696`.)
+(Contributed by Antoine Pitrou in :gh:`66885`.)
 
 
 sysconfig
@@ -1880,14 +1880,14 @@ sysconfig
 
 The name of the user scripts directory on Windows now includes the first
 two components of the Python version. (Contributed by Paul Moore
-in :issue:`23437`.)
+in :gh:`67625`.)
 
 
 tarfile
 -------
 
 The *mode* argument of the :func:`~tarfile.open` function now accepts ``"x"``
-to request exclusive creation.  (Contributed by Berker Peksag in :issue:`21717`.)
+to request exclusive creation.  (Contributed by Berker Peksag in :gh:`65916`.)
 
 The :meth:`TarFile.extractall() <tarfile.TarFile.extractall>` and
 :meth:`TarFile.extract() <tarfile.TarFile.extract>` methods now take a keyword
@@ -1895,12 +1895,12 @@ argument *numeric_owner*.  If set to ``True``, the extracted files and
 directories will be owned by the numeric ``uid`` and ``gid`` from the tarfile.
 If set to ``False`` (the default, and the behavior in versions prior to 3.5),
 they will be owned by the named user and group in the tarfile.
-(Contributed by Michael Vogt and Eric Smith in :issue:`23193`.)
+(Contributed by Michael Vogt and Eric Smith in :gh:`67382`.)
 
 The :meth:`TarFile.list() <tarfile.TarFile.list>` now accepts an optional
 *members* keyword argument that can be set to a subset of the list returned
 by :meth:`TarFile.getmembers() <tarfile.TarFile.getmembers>`.
-(Contributed by Serhiy Storchaka in :issue:`21549`.)
+(Contributed by Serhiy Storchaka in :gh:`65748`.)
 
 
 threading
@@ -1909,14 +1909,14 @@ threading
 Both the :meth:`Lock.acquire() <threading.Lock.acquire>` and
 :meth:`RLock.acquire() <threading.RLock.acquire>` methods
 now use a monotonic clock for timeout management.
-(Contributed by Victor Stinner in :issue:`22043`.)
+(Contributed by Victor Stinner in :gh:`66242`.)
 
 
 time
 ----
 
 The :func:`~time.monotonic` function is now always available.
-(Contributed by Victor Stinner in :issue:`22043`.)
+(Contributed by Victor Stinner in :gh:`66242`.)
 
 
 timeit
@@ -1924,11 +1924,11 @@ timeit
 
 A new command line option ``-u`` or :samp:`--unit={U}` can be used to specify the time
 unit for the timer output.  Supported options are ``usec``, ``msec``,
-or ``sec``.  (Contributed by Julian Gindi in :issue:`18983`.)
+or ``sec``.  (Contributed by Julian Gindi in :gh:`63183`.)
 
 The :func:`~timeit.timeit` function has a new *globals* parameter for
 specifying the namespace in which the code will be running.
-(Contributed by Ben Roberts in :issue:`2527`.)
+(Contributed by Ben Roberts in :gh:`46779`.)
 
 
 tkinter
@@ -1937,7 +1937,7 @@ tkinter
 The :mod:`!tkinter._fix` module used for setting up the Tcl/Tk environment
 on Windows has been replaced by a private function in the :mod:`!_tkinter`
 module which makes no permanent changes to environment variables.
-(Contributed by Zachary Ware in :issue:`20035`.)
+(Contributed by Zachary Ware in :gh:`64234`.)
 
 
 .. _whatsnew-traceback:
@@ -1948,15 +1948,15 @@ traceback
 New :func:`~traceback.walk_stack` and :func:`~traceback.walk_tb`
 functions to conveniently traverse frame and
 :ref:`traceback objects <traceback-objects>`.
-(Contributed by Robert Collins in :issue:`17911`.)
+(Contributed by Robert Collins in :gh:`62111`.)
 
 New lightweight classes: :class:`~traceback.TracebackException`,
 :class:`~traceback.StackSummary`, and :class:`~traceback.FrameSummary`.
-(Contributed by Robert Collins in :issue:`17911`.)
+(Contributed by Robert Collins in :gh:`62111`.)
 
 Both the :func:`~traceback.print_tb` and :func:`~traceback.print_stack` functions
 now support negative values for the *limit* argument.
-(Contributed by Dmitry Kazakov in :issue:`22619`.)
+(Contributed by Dmitry Kazakov in :gh:`66809`.)
 
 
 types
@@ -1966,11 +1966,11 @@ A new :func:`~types.coroutine` function to transform
 :term:`generator <generator iterator>` and
 :class:`generator-like <collections.abc.Generator>` objects into
 :term:`awaitables <awaitable>`.
-(Contributed by Yury Selivanov in :issue:`24017`.)
+(Contributed by Yury Selivanov in :gh:`68205`.)
 
 A new type called :class:`~types.CoroutineType`, which is used for
 :term:`coroutine` objects created by :keyword:`async def` functions.
-(Contributed by Yury Selivanov in :issue:`24400`.)
+(Contributed by Yury Selivanov in :gh:`68588`.)
 
 
 unicodedata
@@ -1988,15 +1988,15 @@ method now accepts a keyword-only argument *pattern* which is passed to
 ``load_tests`` as the third argument.  Found packages are now checked for
 ``load_tests`` regardless of whether their path matches *pattern*, because it
 is impossible for a package name to match the default pattern.
-(Contributed by Robert Collins and Barry A. Warsaw in :issue:`16662`.)
+(Contributed by Robert Collins and Barry A. Warsaw in :gh:`60866`.)
 
 Unittest discovery errors now are exposed in the
 :data:`TestLoader.errors <unittest.TestLoader.errors>` attribute of the
 :class:`~unittest.TestLoader` instance.
-(Contributed by Robert Collins in :issue:`19746`.)
+(Contributed by Robert Collins in :gh:`63945`.)
 
 A new command line option ``--locals`` to show local variables in
-tracebacks.  (Contributed by Robert Collins in :issue:`22936`.)
+tracebacks.  (Contributed by Robert Collins in :gh:`67125`.)
 
 
 unittest.mock
@@ -2007,21 +2007,21 @@ The :class:`~unittest.mock.Mock` class has the following improvements:
 * The class constructor has a new *unsafe* parameter, which causes mock
   objects to raise :exc:`AttributeError` on attribute names starting
   with ``"assert"``.
-  (Contributed by Kushal Das in :issue:`21238`.)
+  (Contributed by Kushal Das in :gh:`65437`.)
 
 * A new :meth:`Mock.assert_not_called() <unittest.mock.Mock.assert_not_called>`
   method to check if the mock object was called.
-  (Contributed by Kushal Das in :issue:`21262`.)
+  (Contributed by Kushal Das in :gh:`65461`.)
 
 The :class:`~unittest.mock.MagicMock` class now supports
 :meth:`~object.__truediv__`, :meth:`~object.__divmod__`
 and :meth:`~object.__matmul__` operators.
-(Contributed by Johannes Baiter in :issue:`20968`, and Håkan Lövdahl
-in :issue:`23581` and :issue:`23568`.)
+(Contributed by Johannes Baiter in :gh:`65167`, and Håkan Lövdahl
+in :gh:`67769` and :gh:`67756`.)
 
 It is no longer necessary to explicitly pass ``create=True`` to the
 :func:`~unittest.mock.patch` function when patching builtin names.
-(Contributed by Kushal Das in :issue:`17660`.)
+(Contributed by Kushal Das in :gh:`61860`.)
 
 
 urllib
@@ -2033,22 +2033,22 @@ class allows HTTP Basic Authentication credentials to be managed so as to
 eliminate unnecessary ``401`` response handling, or to unconditionally send
 credentials on the first request in order to communicate with servers that
 return a ``404`` response instead of a ``401`` if the ``Authorization`` header
-is not sent. (Contributed by Matej Cepl in :issue:`19494` and Akshit Khurana in
-:issue:`7159`.)
+is not sent. (Contributed by Matej Cepl in :gh:`63693` and Akshit Khurana in
+:gh:`51408`.)
 
 A new *quote_via* argument for the
 :func:`parse.urlencode() <urllib.parse.urlencode>`
 function provides a way to control the encoding of query parts if needed.
-(Contributed by Samwyse and Arnon Yaari in :issue:`13866`.)
+(Contributed by Samwyse and Arnon Yaari in :gh:`58074`.)
 
 The :func:`request.urlopen() <urllib.request.urlopen>` function accepts an
 :class:`ssl.SSLContext` object as a *context* argument, which will be used for
-the HTTPS connection.  (Contributed by Alex Gaynor in :issue:`22366`.)
+the HTTPS connection.  (Contributed by Alex Gaynor in :gh:`66562`.)
 
 The :func:`parse.urljoin() <urllib.parse.urljoin>` was updated to use the
 :rfc:`3986` semantics for the resolution of relative URLs, rather than
 :rfc:`1808` and :rfc:`2396`.
-(Contributed by Demian Brecht and Senthil Kumaran in :issue:`22118`.)
+(Contributed by Demian Brecht and Senthil Kumaran in :gh:`66316`.)
 
 
 wsgiref
@@ -2056,7 +2056,7 @@ wsgiref
 
 The *headers* argument of the :class:`headers.Headers <wsgiref.headers.Headers>`
 class constructor is now optional.
-(Contributed by Pablo Torres Navarrete and SilentGhost in :issue:`5800`.)
+(Contributed by Pablo Torres Navarrete and SilentGhost in :gh:`50050`.)
 
 
 xmlrpc
@@ -2064,11 +2064,11 @@ xmlrpc
 
 The :class:`client.ServerProxy <xmlrpc.client.ServerProxy>` class now supports
 the :term:`context manager` protocol.
-(Contributed by Claudiu Popa in :issue:`20627`.)
+(Contributed by Claudiu Popa in :gh:`64826`.)
 
 The :class:`client.ServerProxy <xmlrpc.client.ServerProxy>` constructor now accepts
 an optional :class:`ssl.SSLContext` instance.
-(Contributed by Alex Gaynor in :issue:`22960`.)
+(Contributed by Alex Gaynor in :gh:`67149`.)
 
 
 xml.sax
@@ -2076,21 +2076,21 @@ xml.sax
 
 SAX parsers now support a character stream of the
 :class:`xmlreader.InputSource <xml.sax.xmlreader.InputSource>` object.
-(Contributed by Serhiy Storchaka in :issue:`2175`.)
+(Contributed by Serhiy Storchaka in :gh:`46428`.)
 
 :func:`~xml.sax.parseString` now accepts a :class:`str` instance.
-(Contributed by Serhiy Storchaka in :issue:`10590`.)
+(Contributed by Serhiy Storchaka in :gh:`54799`.)
 
 
 zipfile
 -------
 
 ZIP output can now be written to unseekable streams.
-(Contributed by Serhiy Storchaka in :issue:`23252`.)
+(Contributed by Serhiy Storchaka in :gh:`67441`.)
 
 The *mode* argument of :meth:`ZipFile.open() <zipfile.ZipFile.open>` method now
 accepts ``"x"`` to request exclusive creation.
-(Contributed by Serhiy Storchaka in :issue:`21717`.)
+(Contributed by Serhiy Storchaka in :gh:`65916`.)
 
 
 Other module-level changes
@@ -2099,7 +2099,7 @@ Other module-level changes
 Many functions in the :mod:`mmap`, :mod:`!ossaudiodev`, :mod:`socket`,
 :mod:`ssl`, and :mod:`codecs` modules now accept writable
 :term:`bytes-like objects <bytes-like object>`.
-(Contributed by Serhiy Storchaka in :issue:`23001`.)
+(Contributed by Serhiy Storchaka in :gh:`67190`.)
 
 
 Optimizations
@@ -2109,12 +2109,12 @@ The :func:`os.walk` function has been sped up by 3 to 5 times on POSIX systems,
 and by 7 to 20 times on Windows.  This was done using the new :func:`os.scandir`
 function, which exposes file information from the underlying ``readdir`` or
 ``FindFirstFile``/``FindNextFile`` system calls.  (Contributed by
-Ben Hoyt with help from Victor Stinner in :issue:`23605`.)
+Ben Hoyt with help from Victor Stinner in :gh:`67793`.)
 
 Construction of ``bytes(int)`` (filled by zero bytes) is faster and uses less
 memory for large objects. ``calloc()`` is used instead of ``malloc()`` to
 allocate memory for these objects.
-(Contributed by Victor Stinner in :issue:`21233`.)
+(Contributed by Victor Stinner in :gh:`65432`.)
 
 Some operations on :mod:`ipaddress` :class:`~ipaddress.IPv4Network` and
 :class:`~ipaddress.IPv6Network` have been massively sped up, such as
@@ -2122,52 +2122,52 @@ Some operations on :mod:`ipaddress` :class:`~ipaddress.IPv4Network` and
 :func:`~ipaddress.summarize_address_range`, :func:`~ipaddress.collapse_addresses`.
 The speed up can range from 3 to 15 times.
 (Contributed by Antoine Pitrou, Michel Albert, and Markus in
-:issue:`21486`, :issue:`21487`, :issue:`20826`, :issue:`23266`.)
+:gh:`65685`, :gh:`65686`, :gh:`65025`, :gh:`67455`.)
 
 Pickling of :mod:`ipaddress` objects was optimized to produce significantly
-smaller output.  (Contributed by Serhiy Storchaka in :issue:`23133`.)
+smaller output.  (Contributed by Serhiy Storchaka in :gh:`67322`.)
 
 Many operations on :class:`io.BytesIO` are now 50% to 100% faster.
-(Contributed by Serhiy Storchaka in :issue:`15381` and David Wilson in
-:issue:`22003`.)
+(Contributed by Serhiy Storchaka in :gh:`59586` and David Wilson in
+:gh:`66202`.)
 
 The :func:`marshal.dumps` function is now faster: 65--85% with versions 3
 and 4, 20--25% with versions 0 to 2 on typical data, and up to 5 times in
 best cases.
-(Contributed by Serhiy Storchaka in :issue:`20416` and :issue:`23344`.)
+(Contributed by Serhiy Storchaka in :gh:`64615` and :gh:`67533`.)
 
 The UTF-32 encoder is now 3 to 7 times faster.
-(Contributed by Serhiy Storchaka in :issue:`15027`.)
+(Contributed by Serhiy Storchaka in :gh:`59232`.)
 
 Regular expressions are now parsed up to 10% faster.
-(Contributed by Serhiy Storchaka in :issue:`19380`.)
+(Contributed by Serhiy Storchaka in :gh:`63579`.)
 
 The :func:`json.dumps` function was optimized to run with
 ``ensure_ascii=False`` as fast as with ``ensure_ascii=True``.
-(Contributed by Naoki Inada in :issue:`23206`.)
+(Contributed by Naoki Inada in :gh:`67395`.)
 
 The :c:func:`PyObject_IsInstance` and :c:func:`PyObject_IsSubclass`
 functions have been sped up in the common case that the second argument
 has :class:`type` as its metaclass.
-(Contributed Georg Brandl by in :issue:`22540`.)
+(Contributed Georg Brandl by in :gh:`66730`.)
 
 Method caching was slightly improved, yielding up to 5% performance
 improvement in some benchmarks.
-(Contributed by Antoine Pitrou in :issue:`22847`.)
+(Contributed by Antoine Pitrou in :gh:`67036`.)
 
 Objects from the :mod:`random` module now use 50% less memory on 64-bit
-builds.  (Contributed by Serhiy Storchaka in :issue:`23488`.)
+builds.  (Contributed by Serhiy Storchaka in :gh:`67676`.)
 
 The :deco:`property` getter calls are up to 25% faster.
-(Contributed by Joe Jevnik in :issue:`23910`.)
+(Contributed by Joe Jevnik in :gh:`68098`.)
 
 Instantiation of :class:`fractions.Fraction` is now up to 30% faster.
-(Contributed by Stefan Behnel in :issue:`22464`.)
+(Contributed by Stefan Behnel in :gh:`66654`.)
 
 String methods :meth:`~str.find`, :meth:`~str.rfind`, :meth:`~str.split`,
 :meth:`~str.partition` and the :keyword:`in` string operator are now significantly
 faster for searching 1-character substrings.
-(Contributed by Serhiy Storchaka in :issue:`23573`.)
+(Contributed by Serhiy Storchaka in :gh:`67761`.)
 
 
 Build and C API Changes
@@ -2179,35 +2179,35 @@ New ``calloc`` functions were added:
 * :c:func:`PyMem_Calloc`,
 * :c:func:`PyObject_Calloc`.
 
-(Contributed by Victor Stinner in :issue:`21233`.)
+(Contributed by Victor Stinner in :gh:`65432`.)
 
 New encoding/decoding helper functions:
 
 * :c:func:`Py_DecodeLocale` (replaced ``_Py_char2wchar()``),
 * :c:func:`Py_EncodeLocale` (replaced ``_Py_wchar2char()``).
 
-(Contributed by Victor Stinner in :issue:`18395`.)
+(Contributed by Victor Stinner in :gh:`62595`.)
 
 A new :c:func:`PyCodec_NameReplaceErrors` function to replace the unicode
 encode error with ``\N{...}`` escapes.
-(Contributed by Serhiy Storchaka in :issue:`19676`.)
+(Contributed by Serhiy Storchaka in :gh:`63875`.)
 
 A new :c:func:`PyErr_FormatV` function similar to :c:func:`PyErr_Format`,
 but accepts a :c:type:`va_list` argument.
-(Contributed by Antoine Pitrou in :issue:`18711`.)
+(Contributed by Antoine Pitrou in :gh:`62911`.)
 
 A new :c:data:`PyExc_RecursionError` exception.
-(Contributed by Georg Brandl in :issue:`19235`.)
+(Contributed by Georg Brandl in :gh:`63434`.)
 
 New :c:func:`PyModule_FromDefAndSpec`, :c:func:`PyModule_FromDefAndSpec2`,
 and :c:func:`PyModule_ExecDef` functions introduced by :pep:`489` --
 multi-phase extension module initialization.
-(Contributed by Petr Viktorin in :issue:`24268`.)
+(Contributed by Petr Viktorin in :gh:`68456`.)
 
 New :c:func:`PyNumber_MatrixMultiply` and
 :c:func:`PyNumber_InPlaceMatrixMultiply` functions to perform matrix
 multiplication.
-(Contributed by Benjamin Peterson in :issue:`21176`.  See also :pep:`465`
+(Contributed by Benjamin Peterson in :gh:`65375`.  See also :pep:`465`
 for details.)
 
 The :c:member:`PyTypeObject.tp_finalize` slot is now part of the stable ABI.
@@ -2312,41 +2312,41 @@ instead.  In addition, the undocumented *LegalChars* parameter of
 Passing a format string as keyword argument *format_string* to the
 :meth:`~string.Formatter.format` method of the :class:`string.Formatter`
 class has been deprecated.
-(Contributed by Serhiy Storchaka in :issue:`23671`.)
+(Contributed by Serhiy Storchaka in :gh:`67859`.)
 
 The :func:`!platform.dist` and :func:`!platform.linux_distribution` functions
 are now deprecated.  Linux distributions use too many different ways of
 describing themselves, so the functionality is left to a package.
-(Contributed by Vajrasky Kok and Berker Peksag in :issue:`1322`.)
+(Contributed by Vajrasky Kok and Berker Peksag in :gh:`45663`.)
 
 The previously undocumented ``from_function`` and ``from_builtin`` methods of
 :class:`inspect.Signature` are deprecated.  Use the new
 :meth:`Signature.from_callable() <inspect.Signature.from_callable>`
-method instead. (Contributed by Yury Selivanov in :issue:`24248`.)
+method instead. (Contributed by Yury Selivanov in :gh:`68436`.)
 
 The :func:`!inspect.getargspec` function is deprecated and scheduled to be
-removed in Python 3.6.  (See :issue:`20438` for details.)
+removed in Python 3.6.  (See :gh:`64637` for details.)
 
 The :mod:`inspect` :func:`~inspect.getfullargspec`,
 :func:`~inspect.getcallargs`, and :func:`!formatargspec` functions are
 deprecated in favor of the :func:`inspect.signature` API. (Contributed by Yury
-Selivanov in :issue:`20438`.)
+Selivanov in :gh:`64637`.)
 
 :func:`~inspect.getargvalues` and :func:`~inspect.formatargvalues` functions
 were inadvertently marked as deprecated with the release of Python 3.5.0.
 
 Use of :const:`re.LOCALE` flag with str patterns or :const:`re.ASCII` is now
-deprecated.  (Contributed by Serhiy Storchaka in :issue:`22407`.)
+deprecated.  (Contributed by Serhiy Storchaka in :gh:`66597`.)
 
 Use of unrecognized special sequences consisting of ``'\'`` and an ASCII letter
 in regular expression patterns and replacement patterns now raises a
 deprecation warning and will be forbidden in Python 3.6.
-(Contributed by Serhiy Storchaka in :issue:`23622`.)
+(Contributed by Serhiy Storchaka in :gh:`67810`.)
 
 The undocumented and unofficial *use_load_tests* default argument of the
 :meth:`unittest.TestLoader.loadTestsFromModule` method now is
 deprecated and ignored.
-(Contributed by Robert Collins and Barry A. Warsaw in :issue:`16662`.)
+(Contributed by Robert Collins and Barry A. Warsaw in :gh:`60866`.)
 
 
 Removed
@@ -2364,13 +2364,13 @@ removed:
 
 * The internal ``Netrc`` class in the :mod:`ftplib` module was deprecated in
   3.4, and has now been removed.
-  (Contributed by Matt Chaput in :issue:`6623`.)
+  (Contributed by Matt Chaput in :gh:`50872`.)
 
 * The concept of ``.pyo`` files has been removed.
 
 * The JoinableQueue class in the provisional :mod:`asyncio` module was
   deprecated in 3.4.4 and is now removed.
-  (Contributed by A. Jesse Jiryu Davis in :issue:`23464`.)
+  (Contributed by A. Jesse Jiryu Davis in :gh:`67652`.)
 
 
 Porting to Python 3.5
@@ -2402,43 +2402,43 @@ Changes in the Python API
 
 * Before Python 3.5, a :class:`datetime.time` object was considered to be false
   if it represented midnight in UTC.  This behavior was considered obscure and
-  error-prone and has been removed in Python 3.5.  See :issue:`13936` for full
+  error-prone and has been removed in Python 3.5.  See :gh:`58144` for full
   details.
 
 * The :meth:`!ssl.SSLSocket.send` method now raises either
   :exc:`ssl.SSLWantReadError` or :exc:`ssl.SSLWantWriteError`
   on a non-blocking socket if the operation would block.  Previously,
-  it would return ``0``.  (Contributed by Nikolaus Rath in :issue:`20951`.)
+  it would return ``0``.  (Contributed by Nikolaus Rath in :gh:`65150`.)
 
 * The ``__name__`` attribute of generators is now set from the function name,
   instead of being set from the code name. Use ``gen.gi_code.co_name`` to
   retrieve the code name. Generators also have a new ``__qualname__``
   attribute, the qualified name, which is now used for the representation
   of a generator (``repr(gen)``).
-  (Contributed by Victor Stinner in :issue:`21205`.)
+  (Contributed by Victor Stinner in :gh:`65404`.)
 
 * The deprecated "strict" mode and argument of :class:`~html.parser.HTMLParser`,
   :meth:`!HTMLParser.error`, and the :exc:`!HTMLParserError` exception have been
-  removed.  (Contributed by Ezio Melotti in :issue:`15114`.)
+  removed.  (Contributed by Ezio Melotti in :gh:`59319`.)
   The *convert_charrefs* argument of :class:`~html.parser.HTMLParser` is
-  now ``True`` by default.  (Contributed by Berker Peksag in :issue:`21047`.)
+  now ``True`` by default.  (Contributed by Berker Peksag in :gh:`65246`.)
 
 * Although it is not formally part of the API, it is worth noting for porting
   purposes (ie: fixing tests) that error messages that were previously of the
   form "'sometype' does not support the buffer protocol" are now of the form "a
   :term:`bytes-like object` is required, not 'sometype'".
-  (Contributed by Ezio Melotti in :issue:`16518`.)
+  (Contributed by Ezio Melotti in :gh:`60722`.)
 
 * If the current directory is set to a directory that no longer exists then
   :exc:`FileNotFoundError` will no longer be raised and instead
   :meth:`~importlib.machinery.FileFinder.find_spec` will return ``None``
   **without** caching ``None`` in :data:`sys.path_importer_cache`, which is
-  different than the typical case (:issue:`22834`).
+  different than the typical case (:gh:`67023`).
 
 * HTTP status code and messages from :mod:`http.client` and :mod:`http.server`
   were refactored into a common :class:`~http.HTTPStatus` enum.  The values in
   :mod:`http.client` and :mod:`http.server` remain available for backwards
-  compatibility.  (Contributed by Demian Brecht in :issue:`21793`.)
+  compatibility.  (Contributed by Demian Brecht in :gh:`65992`.)
 
 * When an import loader defines :meth:`~importlib.abc.Loader.exec_module`
   it is now expected to also define
@@ -2446,7 +2446,7 @@ Changes in the Python API
   :exc:`DeprecationWarning` now, will be an error in Python 3.6). If the loader
   inherits from :class:`importlib.abc.Loader` then there is nothing to do, else
   simply define :meth:`~importlib.abc.Loader.create_module` to return
-  ``None``.  (Contributed by Brett Cannon in :issue:`23014`.)
+  ``None``.  (Contributed by Brett Cannon in :gh:`67203`.)
 
 * The :func:`re.split` function always ignored empty pattern matches, so the
   ``"x*"`` pattern worked the same as ``"x+"``, and the ``"\b"`` pattern never
@@ -2454,7 +2454,7 @@ Changes in the Python API
   an empty string.  For compatibility, use patterns that never match an empty
   string (e.g. ``"x+"`` instead of ``"x*"``).  Patterns that could only match
   an empty string (such as ``"\b"``) now raise an error.
-  (Contributed by Serhiy Storchaka in :issue:`22818`.)
+  (Contributed by Serhiy Storchaka in :gh:`67007`.)
 
 * The :class:`http.cookies.Morsel` dict-like interface has been made self
   consistent:  morsel comparison now takes the :attr:`~http.cookies.Morsel.key`
@@ -2464,7 +2464,7 @@ Changes in the Python API
   :meth:`~http.cookies.Morsel.update` will now raise an exception if any of the
   keys in the update dictionary are invalid.  In addition, the undocumented
   *LegalChars* parameter of :func:`~http.cookies.Morsel.set` is deprecated and
-  is now ignored.  (Contributed by Demian Brecht in :issue:`2211`.)
+  is now ignored.  (Contributed by Demian Brecht in :gh:`46464`.)
 
 * :pep:`488` has removed ``.pyo`` files from Python and introduced the optional
   ``opt-`` tag in ``.pyc`` file names. The
@@ -2482,7 +2482,7 @@ Changes in the Python API
 
 * The :func:`ssl.cert_time_to_seconds` function now interprets the input time
   as UTC and not as local time, per :rfc:`5280`.  Additionally, the return
-  value is always an :class:`int`. (Contributed by Akira Li in :issue:`19940`.)
+  value is always an :class:`int`. (Contributed by Akira Li in :gh:`64139`.)
 
 * The ``pygettext.py`` Tool now uses the standard +NNNN format for timezones in
   the POT-Creation-Date header.
@@ -2494,7 +2494,7 @@ Changes in the Python API
 
 * The :meth:`str.startswith` and :meth:`str.endswith` methods no longer return
   ``True`` when finding the empty string and the indexes are completely out of
-  range.  (Contributed by Serhiy Storchaka in :issue:`24284`.)
+  range.  (Contributed by Serhiy Storchaka in :gh:`68472`.)
 
 * The :func:`inspect.getdoc` function now returns documentation strings
   inherited from base classes.  Documentation strings no longer need to be
@@ -2502,13 +2502,13 @@ Changes in the Python API
   inherited string, an empty string must be specified (or the documentation
   may be filled in).  This change affects the output of the :mod:`pydoc`
   module and the :func:`help` function.
-  (Contributed by Serhiy Storchaka in :issue:`15582`.)
+  (Contributed by Serhiy Storchaka in :gh:`59787`.)
 
 * Nested :func:`functools.partial` calls are now flattened.  If you were
   relying on the previous behavior, you can now either add an attribute to a
   :func:`functools.partial` object or you can create a subclass of
   :func:`functools.partial`.
-  (Contributed by Alexander Belopolsky in :issue:`7830`.)
+  (Contributed by Alexander Belopolsky in :gh:`52078`.)
 
 Changes in the C API
 --------------------
@@ -2524,13 +2524,13 @@ Changes in the C API
 * Removed non-documented macro :c:macro:`!PyObject_REPR()` which leaked references.
   Use format character ``%R`` in :c:func:`PyUnicode_FromFormat`-like functions
   to format the :func:`repr` of the object.
-  (Contributed by Serhiy Storchaka in :issue:`22453`.)
+  (Contributed by Serhiy Storchaka in :gh:`66643`.)
 
 * Because the lack of the :attr:`~type.__module__` attribute breaks pickling and
   introspection, a deprecation warning is now raised for builtin types without
   the :attr:`~type.__module__` attribute.  This will be an :exc:`AttributeError` in
   the future.
-  (Contributed by Serhiy Storchaka in :issue:`20204`.)
+  (Contributed by Serhiy Storchaka in :gh:`64403`.)
 
 * As part of the :pep:`492` implementation, the ``tp_reserved`` slot of
   :c:type:`PyTypeObject` was replaced with a
@@ -2556,7 +2556,7 @@ already been built based on the pregenerated versions).
 More selective regeneration targets are also defined - see
 :source:`Makefile.pre.in` for details.
 
-(Contributed by Victor Stinner in :issue:`23404`.)
+(Contributed by Victor Stinner in :gh:`67593`.)
 
 .. versionadded:: 3.5.4
 
@@ -2569,7 +2569,7 @@ of generated files by updating their modification times has been removed.
 
 It has been replaced by the new ``make regen-all`` target.
 
-(Contributed by Victor Stinner in :issue:`23404`.)
+(Contributed by Victor Stinner in :gh:`67593`.)
 
 .. versionchanged:: 3.5.4
 
