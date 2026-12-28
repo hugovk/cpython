@@ -52,7 +52,7 @@
    * It's helpful to add the bug/patch number as a comment:
 
    The :ref:`~socket.transmogrify()` function was added to the
-   :mod:`socket` module.  (Contributed by P.Y. Developer in :issue:`12345`.)
+   :mod:`socket` module.  (Contributed by P.Y. Developer in :gh:`12345`.)
 
    This saves the maintainer the effort of going through the Mercurial log
    when researching a change.

@@ -44,7 +44,7 @@
 
    XXX Describe the transmogrify() function added to the socket
    module.
-   (Contributed by P.Y. Developer; :issue:`12345`.)
+   (Contributed by P.Y. Developer; :gh:`12345`.)
 
    This saves the maintainer some effort going through the SVN logs
    when researching a change.
