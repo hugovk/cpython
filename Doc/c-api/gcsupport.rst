@@ -353,8 +353,7 @@ The :c:member:`~PyTypeObject.tp_traverse` handler must have the following type:
 
       Heap-allocated types are expected to visit ``Py_TYPE(self)`` in
       ``tp_traverse``.  In earlier versions of Python, due to
-      `bug 40217 <https://bugs.python.org/issue40217>`_, doing this
-      may lead to crashes in subclasses.
+      :gh:`84398`, doing this may lead to crashes in subclasses.
 
 To simplify writing :c:member:`~PyTypeObject.tp_traverse` handlers,
 a :c:func:`Py_VISIT` macro is provided.
