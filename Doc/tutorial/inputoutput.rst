@@ -370,7 +370,7 @@ resources used by it.
    program exits successfully.
 
 ..
-   See also https://bugs.python.org/issue17852
+   See also https://github.com/python/cpython/issues/62052
 
 After a file object is closed, either by a :keyword:`with` statement
 or by calling ``f.close()``, attempts to use the file object will
